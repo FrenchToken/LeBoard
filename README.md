@@ -6,13 +6,17 @@ Stop babysitting 28 terminals, skimming walls of markdown, and losing your own m
 
 Local-first · Loopback-only (`127.0.0.1`) · Your native tools keep their permissions and history · MIT License
 
+### 2m40s Walkthrough (1080p, plays inline)
+
+https://github.com/user-attachments/assets/66cdaa58-3c54-4adf-8e1a-e7bb5c7a2b74
+
+*(28 terminals vs. LeBoard · Visual Decision Inbox · Living Artifacts · Personal LLM Wiki · Agent Groups · Work Board · Hey Clicky · [Full interactive essay & 397-prompt audit](https://frenchtoken-tpmirtw4mq-ew.a.run.app/article-1/))*
+
 <p align="center">
   <img src="docs/screenshots/inbox.png" alt="LeBoard Visual Decision Inbox showing live option previews and trade-offs" width="100%" />
   <br />
-  <em>Visual Decision Inbox (synthetic demo data) · <a href="https://github.com/FrenchToken/LeBoard/releases/download/v0.1.0/leboard-launch-v7-1080p.mp4">Watch the 2m40s walkthrough (1080p MP4)</a></em>
+  <em>Visual Decision Inbox (synthetic demo data)</em>
 </p>
-
-> **Full walkthrough:** [2m40s 1080p MP4](https://github.com/FrenchToken/LeBoard/releases/download/v0.1.0/leboard-launch-v7-1080p.mp4) *(28 terminals vs. LeBoard · Visual Decision Inbox · Living Artifacts · Personal LLM Wiki · Agent Groups · Work Board · Hey Clicky)*
 
 ---
 
