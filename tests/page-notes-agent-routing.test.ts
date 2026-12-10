@@ -193,7 +193,7 @@ test('#724 non-private localOnly page keeps default page-agent routing while pri
   const f = fixture();
   try {
     const localPage = f.service.pages.publish(
-      { id: 'local-visual', title: 'LeHealth Visual Architecture', project: 'none', localOnly: true, purpose: 'explain', origin: 'work', reason: 'asked', html: '<!doctype html><html><body><h1>Visual</h1><p>Local only.</p></body></html>' } as never,
+      { id: 'local-visual', title: 'Sample Visual Architecture', project: 'none', localOnly: true, purpose: 'explain', origin: 'work', reason: 'asked', html: '<!doctype html><html><body><h1>Visual</h1><p>Local only.</p></body></html>' } as never,
       { provider: 'claude', sessionId: f.creatorId, path: null },
       new Date(),
     );

@@ -1,17 +1,18 @@
 # LeBoard
 
-**The open-source control room to run 20+ coding agents — and actually learn while you build.**
+**The open-source control room to run 20+ coding agents and actually learn while you build.**
 
 Stop babysitting 28 terminals, skimming walls of markdown, and losing your own mental model while agents ship code faster than you can read. **LeBoard** brings Claude Code, Codex, and multi-agent workflows into one calm, local-first control room: visual decisions, living artifacts, a personal LLM wiki that compounds as you work, agent groups, a live work board, and embedded voice/overlay control.
 
 Local-first · Loopback-only (`127.0.0.1`) · Your native tools keep their permissions and history · MIT License
 
----
+<p align="center">
+  <img src="docs/screenshots/inbox.png" alt="LeBoard Visual Decision Inbox showing live option previews and trade-offs" width="100%" />
+  <br />
+  <em>Visual Decision Inbox (synthetic demo data) · <a href="https://github.com/FrenchToken/LeBoard/releases/download/v0.1.0/leboard-launch-v7-1080p.mp4">Watch the 2m40s walkthrough (1080p MP4)</a></em>
+</p>
 
-### Demo
-
-> **[Watch the 2m40s walkthrough (1080p MP4)](https://github.com/FrenchToken/LeBoard/releases/download/v0.1.0/leboard-launch-v7-1080p.mp4)**
-> *(28 terminals vs. LeBoard · Visual Decision Inbox · Living Artifacts · Personal LLM Wiki · Agent Groups · Work Board · Hey Clicky)*
+> **Full walkthrough:** [2m40s 1080p MP4](https://github.com/FrenchToken/LeBoard/releases/download/v0.1.0/leboard-launch-v7-1080p.mp4) *(28 terminals vs. LeBoard · Visual Decision Inbox · Living Artifacts · Personal LLM Wiki · Agent Groups · Work Board · Hey Clicky)*
 
 ---
 
@@ -31,18 +32,18 @@ LeBoard is built around **Learn While You Build**: agents run in parallel, surfa
 ### 1. Visual Decision Inbox
 Instead of answering plain-text prompts across 20 terminals, agents send structured decision cards to one **Inbox**:
 - **Compare options live** with inline HTML previews, architecture diagrams, benchmarks, and explicit trade-offs.
-- **Open-ended & Predict modes** with **progressive hints** — test your own mental model on architecture, ML, or system-design calls before revealing the agent's recommendation.
+- **Open-ended & Predict modes** with **progressive hints**: test your own mental model on architecture, ML, or system-design calls before revealing the agent's recommendation.
 - Answer once and the decision routes straight back to the waiting agent run.
 
 ### 2. Living Artifacts
 Agents publish rich, interactive **Living Artifacts** (explainers, audits, architecture reviews, run replays) generated with composable skills:
 - **Highlight any sentence or diagram** to cite, ask a follow-up, or request a targeted modification in place.
-- **Inline comments & feedback loop** — every annotation routes back to the owning agent without losing context.
+- **Inline comments & feedback loop:** every annotation routes back to the owning agent without losing context.
 
 ### 3. Personal LLM Wiki & Consolidation
 Most knowledge bases rot because nobody maintains them. LeBoard's **Personal LLM Wiki** compounds **only what you actually read, decide, and build**:
 - Links concepts directly to the real PRs, artifacts, and sources where you encountered them.
-- **Consolidation** distills your decisions, explanations, and takeaways into clean, cross-linked reference pages — zero auto-generated fluff.
+- **Consolidation** distills your decisions, explanations, and takeaways into clean, cross-linked reference pages, with zero auto-generated fluff.
 
 ### 4. Agent Chat, WhatsApp-style Agent Groups & Live Notifications
 - **Agent Chat** gives you direct, unified threads with your local Claude Code and Codex runs without touching your native CLI history.
@@ -51,7 +52,7 @@ Most knowledge bases rot because nobody maintains them. LeBoard's **Personal LLM
 
 ### 5. Work Board & Hey Clicky (Embedded Voice + Overlay)
 - **Work Board** tracks issues, specs, and agent runs across repositories in a clean Kanban / board view with before/after verification.
-- **Hey Clicky** (powered by the **embedded LeClicky SDK**) adds voice interaction and screen/DOM overlay inspection directly inside LeBoard — talk to your agents or circle anything on screen to ask about it.
+- **Hey Clicky** (powered by the **embedded LeClicky SDK**) adds voice interaction and screen/DOM overlay inspection directly inside LeBoard: talk to your agents or circle anything on screen to ask about it.
 
 ---
 
@@ -59,7 +60,7 @@ Most knowledge bases rot because nobody maintains them. LeBoard's **Personal LLM
 
 Requires **Node.js 22.13+** and **npm** (macOS Apple Silicon or Linux x64/arm64).
 
-### Option A — Terminal (macOS & Linux)
+### Option A: Terminal (macOS & Linux)
 
 ```sh
 git clone https://github.com/FrenchToken/LeBoard.git
@@ -67,7 +68,7 @@ cd LeBoard
 ./install.sh
 ```
 
-### Option B — macOS Finder
+### Option B: macOS Finder
 
 Double-click **`Install.command`** in the downloaded folder.
 
@@ -77,7 +78,7 @@ The installer installs dependencies, builds LeBoard, chooses an available loopba
 
 - **Standalone out of the box (pinned T3 Code headless runtime):** On first launch, LeBoard automatically downloads and verifies the pinned T3 Code headless runtime for your platform, starts it on loopback, pairs automatically, and stops it when LeBoard closes. No separate T3 desktop app or manual T3 install is needed.
   - Already running an external T3 server? Set `MB_T3_ENGINE_URL` to its loopback origin before running `./install.sh` and LeBoard will pair with it without taking over its lifecycle.
-- **LeClicky SDK is already embedded:** Voice and overlay UI (`@leclicky/core`, `@leclicky/server`, `@leclicky/web`) ship vendored inside the repository — **no separate LeClicky download is required**.
+- **LeClicky SDK is already embedded:** Voice and overlay UI (`@leclicky/core`, `@leclicky/server`, `@leclicky/web`) ship vendored inside the repository, so **no separate LeClicky download is required**.
 - **OpenAI API key is strictly optional:** You only need an [OpenAI Platform API key](https://platform.openai.com/api-keys) if you choose to enable **Hey Clicky GPT Realtime voice**. Everything else works without it.
 
 ### Useful installer commands
@@ -101,7 +102,7 @@ npm start
 1. Open **Agents → Providers** in LeBoard.
 2. Pick your provider (Claude Code, Codex, etc.), click **Install provider** if prompted, and **Sign in**.
 3. OAuth opens the provider's official sign-in flow in your browser; LeBoard refreshes your accounts automatically.
-4. **Claude Code:** install Claude Code, run `claude auth login`, click **Refresh from T3** in **Agents → Providers**, and run `npm run setup -- --detected-clients` if you want `/regie-setup` and the 34 Board MCP tools linked in Claude Code.
+4. **Claude Code:** install Claude Code, run `claude auth login`, click **Refresh from T3** in **Agents → Providers**, and run `npm run setup -- --detected-clients` if you want the setup skill (`/regie-setup`) and the 34 Board MCP tools linked in Claude Code.
 
 ---
 
@@ -164,6 +165,6 @@ npx playwright install chromium
 
 ## License & citation
 
-Licensed under the **MIT License** — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Licensed under the **MIT License**: see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 If you use LeBoard in a project or publication, please credit **FrenchToken** and cite [CITATION.cff](CITATION.cff).
