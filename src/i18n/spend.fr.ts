@@ -1,0 +1,62 @@
+/* #555 : dépenses des modèles en dollars sur la page Usage, lues dans T3 Code. */
+import type { SpendMessages } from './spend.en';
+
+const s = (n: number) => (n > 1 ? 's' : '');
+
+export const spendFr: SpendMessages = {
+  title: (days: number) => `Dépenses · ${days} derniers jours`,
+  titleHours: 'Dépenses · 2 derniers jours, par heure',
+  atListPrice: 'au prix catalogue',
+  day: 'Jour',
+  hour: 'Heure',
+  resolution: 'Résolution du graphique',
+  loading: 'Lecture des dépenses dans T3 Code…',
+  failed: (reason: string) => `Les dépenses n'ont pas pu être lues : ${reason}`,
+  calculating: 'En cours de calcul',
+  calculatingText: 'T3 Code lit encore les journaux. Ces chiffres peuvent changer ; le Board les relit dans quelques secondes.',
+  notConnected: 'Les dollars apparaissent une fois le Board connecté à T3 Code.',
+  reason: {
+    'no-token': 'Aucun jeton T3 Code n\'est encore enregistré.',
+    'auth-refused': 'T3 Code a refusé le jeton du Board.',
+    unreachable: 'T3 Code n\'est pas lancé.',
+    timeout: 'T3 Code n\'a pas répondu à temps.',
+    failed: 'T3 Code n\'a pas pu envoyer le résumé d\'usage.',
+  },
+  tokensStay: 'Les tokens ci-dessous viennent du Board et marchent comme avant.',
+  stale: (time: string) => `T3 Code n'a pas répondu maintenant. Ces chiffres ont été lus à ${time}.`,
+  contract: (version: number | null, expected: number) => version === null
+    ? `T3 Code n'a envoyé aucune version de contrat d'usage. Ce Board lit les versions 4 à ${expected}. Aucun montant n'est affiché.`
+    : `T3 Code a envoyé le contrat d'usage ${version}. Ce Board lit les versions 4 à ${expected}. Mettez T3 Code à jour pour voir les dollars.`,
+  skipped: (n: number) => `${n} ligne${s(n)} d'usage de T3 Code n'${n > 1 ? 'ont' : 'a'} pas pu être lue${s(n)} et ne ${n > 1 ? 'sont' : 'est'} pas dans ce total. La dépense réelle est plus haute.`,
+  unpricedWarn: (n: number) => `${n > 1 ? 'absents' : 'absent'} de ce total`,
+  none: 'Aucun usage dans T3 Code pour ces jours.',
+  notFiltered: 'Les dépenses couvrent tous les modèles : les filtres fournisseur et modèle ne s\'appliquent pas ici.',
+  share: 'Part par outil',
+  chartTitle: (days: number) => `Dépenses par jour, ${days} derniers jours, par outil`,
+  chartTitleHours: 'Dépenses par heure, 2 derniers jours, par outil',
+  noBars: 'Aucune dépense sur cette période.',
+  sourceLabel: 'Source du prix :',
+  sourceShort: { providerReported: 'Déclaré', modelPriced: 'Au tarif', unpriced: 'Sans prix' },
+  source: { providerReported: 'Coût donné par l\'outil', modelPriced: 'Calculé au tarif', unpriced: 'Sans prix' },
+  sourceTitle: {
+    providerReported: 'Le journal de l\'outil donne le coût de chaque appel.',
+    modelPriced: 'Tokens × tarif catalogue du modèle, d\'après la table de prix de T3 Code.',
+    unpriced: 'Aucun tarif trouvé pour ces enregistrements : leur coût est inconnu, pas nul.',
+  },
+  records: (n: number) => `${n} enregistrement${s(n)}`,
+  ratesLabel: 'Tarifs :',
+  ratesTable: 'table de prix LiteLLM',
+  ratesFetched: (time: string) => `, lus à ${time}`,
+  ratesUnavailable: 'Tarifs : indisponibles',
+  listPriceNote: 'Le coût est le prix catalogue de ce travail, pas une facture d\'abonnement : un forfait Max ou Pro paie un prix fixe.',
+  cost: 'Coût',
+  priceSource: 'Source du prix',
+  noRow: 'T3 Code n\'a aucune ligne pour ce nom de modèle.',
+  costPeriod: 'Le coût couvre toute la période, pas le jour choisi.',
+  total: 'Total',
+  unpricedCount: (n: number) => `${n} sans prix`,
+  costUnknown: 'Inconnu',
+  allUnpriced: 'aucun enregistrement n\'a encore de prix',
+  unpricedNotice: (n: number) => `${n} enregistrement${s(n)} sans prix ne ${n > 1 ? 'sont' : 'est'} pas dans ce total.`,
+  costDayNote: 'Le coût n\'existe que pour toute la période : revenez à la période pour le voir.',
+};

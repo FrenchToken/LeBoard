@@ -1,0 +1,101 @@
+/* La Régie tokens. Glass belongs to navigation, menus and panes. Page layouts stay in their own stylesheets. */
+/* #152 (13 Nov 2026): one token set for every page, taken from the Work page (#209), which took the old warm palette
+   (commit 9337788). Warm paper, white rows, an orange signal, green/amber/red states, a serif page title. */
+:root {
+  color-scheme: light;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-display: "New York", "Iowan Old Style", Charter, Georgia, ui-serif, serif;
+  --font-title: var(--font-display);
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --fs-large: 28px; --fs-title: 22px; --fs-head: 16px; --fs-body: 16px; --fs-call: 14.5px; --fs-cap: 13.5px;
+  --fs-page: 30px;
+  --track-display: -.022em; --track-text: -.01em;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+  --ease: cubic-bezier(.22, .9, .3, 1); --spring: cubic-bezier(.3, 1.25, .45, 1);
+  --d-1: 110ms; --d-2: 160ms; --d-3: 210ms;
+  --sidebar-w: var(--column-sidebar-w, 272px); --header-h: 64px;
+  --sidebar-hover-bg: #e7e4dc;
+  --page-x: 28px;
+  --bg: #f7f6f2; --surface-solid: #ffffff; --surface: #ffffff;
+  --surface-muted: #eeece6; --surface-raised: #ffffff; --sidebar-bg: #f1efe9;
+  --rail-bg-inner: #f4f2ec;
+  --hover: rgba(28, 25, 23, .045); --press: rgba(28, 25, 23, .078); --lane: rgba(28, 25, 23, .03);
+  --text: #1c1917; --text-2: #57534e; --text-3: #6b655e; --on-ink: #faf9f6;
+  /* --ink-4 is text (WCAG AA, #152 review); --ink-faint is only for borders, hollow dots and rails. */
+  --ink-4: var(--text-3); --ink-faint: #c1bbb2;
+  --line: rgba(28, 25, 23, .08); --line-2: rgba(28, 25, 23, .145);
+  --accent: #b5401a; --accent-soft: rgba(181, 64, 26, .10); --on-accent: #ffffff;
+  /* Text in the accent reaches 4.5:1 on white, paper and its own soft tint (#152 review); --signal keeps the bright fill. */
+  --badge: #b5401a; --signal: #d94e23; --signal-ink: #a33a17; --signal-soft: rgba(181, 64, 26, .10);
+  --live: #2e9d6a; --live-ink: #1b6a48; --live-soft: rgba(46, 157, 106, .12);
+  --danger: #d33a3a; --danger-ink: #a92b2b; --danger-soft: rgba(211, 58, 58, .09);
+  --caution: #b7791f; --caution-ink: #8a5a12; --caution-soft: rgba(183, 121, 31, .11);
+  --focus: #4c6ef5;
+  --claude: #9a4422; --claude-soft: rgba(180, 84, 47, .09); --codex: #355b8c; --codex-soft: rgba(63, 110, 168, .09); --gemini: #2f6f5e; --gemini-soft: rgba(47, 111, 94, .09);
+  --other: var(--text-3); --other-soft: var(--hover);
+  --glass: rgb(255 253 249 / .76); --glass-strong: rgb(247 246 242 / .92);
+  --glass-blur: blur(24px) saturate(1.15);
+  --glass-edge: 0 8px 30px rgba(28, 25, 23, .07);
+  --shadow-1: 0 1px 2px rgba(28, 25, 23, .04);
+  --shadow-2: 0 1px 2px rgba(28, 25, 23, .04), 0 4px 14px -4px rgba(28, 25, 23, .09);
+  --card-edge: none; --card-lift: var(--shadow-2);
+  --focus-ring: 0 0 0 3px rgba(76, 110, 245, .26);
+  /* Quiet aliases so downstream views stay calm and never render hard bevels or aqua chrome. */
+  --aqua: var(--text); --aqua-hi: var(--text); --aqua-lo: var(--text-2); --aqua-ink: var(--accent);
+  --aqua-soft: var(--accent-soft); --aqua-ring: var(--focus-ring); --aqua-shadow: none;
+  --rim: 0 0 0 transparent; --shadow-lift: var(--shadow-2); --studio-dots: none;
+  --rail-bg: none; --rail-pill: var(--press);
+  /* Shapes inside rows: a dot stays round, a tag keeps a small radius, whatever the Display style. */
+  --w-dot: 50%; --w-tag: 4px; --w-none: 0;
+  --w-top: var(--r-control) var(--r-control) 0 0; --w-bottom: 0 0 var(--r-control) var(--r-control);
+  /* Older names, kept for the pages that still read them. */
+  --font-sans: var(--font); --font-serif: var(--font-display); --font-mono: var(--mono);
+  --canvas: var(--bg); --sidebar: var(--sidebar-bg); --active: var(--press);
+  --ink: var(--text); --ink-2: var(--text-2); --ink-3: var(--text-3);
+  --line-strong: var(--line-2);
+  --shadow-pop: 0 0 0 1px var(--line), 0 2px 6px rgba(28, 25, 23, .05), 0 18px 42px -12px rgba(28, 25, 23, .18);
+  --shadow-sheet: -1px 0 0 var(--line), -24px 0 48px -24px rgba(28, 25, 23, .18);
+  --tok-string: var(--text-2); --tok-number: var(--text-2); --tok-keyword: var(--text); --tok-function: var(--text); --tok-type: var(--text-2);
+  --chat-size: 16px; --chat-leading: 1.6; --chat-column: 680px;
+  --bubble: #eae7e0; --composer: var(--surface); --composer-line: rgba(28, 25, 23, .12);
+  --composer-shadow: 0 1px 2px rgba(28, 25, 23, .04), 0 8px 24px -12px rgba(28, 25, 23, .14);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #181715; --surface-solid: #201f1d; --surface: #201f1d;
+  --surface-muted: #242320; --surface-raised: #292724; --sidebar-bg: #141311;
+  --rail-bg-inner: #161513;
+  --sidebar-hover-bg: #242320;
+  --hover: rgba(255, 248, 235, .048); --press: rgba(255, 248, 235, .085); --lane: rgba(255, 248, 235, .025);
+  --text: #f0ece5; --text-2: #ada79d; --text-3: #969087; --ink-faint: #4d4943; --on-ink: #141311;
+  --line: rgba(255, 248, 235, .075); --line-2: rgba(255, 248, 235, .14);
+  --accent: #e05a2b; --accent-soft: rgba(224, 90, 43, .15); --on-accent: #141311;
+  --signal: #ef6436; --signal-ink: #ff946e; --signal-soft: rgba(239, 100, 54, .14);
+  --live: #3fbf83; --live-ink: #63d59f; --live-soft: rgba(63, 191, 131, .14);
+  --danger: #f06262; --danger-ink: #ff8f8f; --danger-soft: rgba(240, 98, 98, .13);
+  --caution: #e0a84a; --caution-ink: #ebbd6c; --caution-soft: rgba(224, 168, 74, .13);
+  --focus: #8199ff; --focus-ring: 0 0 0 3px rgba(129, 153, 255, .32);
+  --claude: #e48b66; --claude-soft: rgba(228, 139, 102, .12); --codex: #8aaee0; --codex-soft: rgba(138, 174, 224, .12); --gemini: #7cc4ae; --gemini-soft: rgba(124, 196, 174, .12);
+  --glass: rgb(32 31 29 / .76); --glass-strong: rgb(24 23 21 / .94);
+  --glass-edge: 0 8px 24px rgb(0 0 0 / .24), 0 24px 64px rgb(0 0 0 / .34);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .32);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, .32), 0 6px 16px -6px rgba(0, 0, 0, .52);
+  --shadow-pop: 0 0 0 1px var(--line-2), 0 22px 52px -12px rgba(0, 0, 0, .72);
+  --shadow-sheet: -1px 0 0 var(--line), -28px 0 56px -24px rgba(0, 0, 0, .72);
+  --bubble: #2b2926; --composer-line: rgba(255, 248, 235, .11);
+  --composer-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 10px 28px -14px rgba(0, 0, 0, .62);
+}
+:root, :root[data-shape="square"] {
+  --r-sm: 6px; --r-control: 8px; --r-card: 10px; --r-pane: var(--r-square);
+  --r-square: 0px; --r-circle: 50%; --r-pill: 999px;
+  --r-hairline: 1px; --r-mark: 2px; --r-compact: 5px; --r-inset-offset: 2px;
+  --r-xs: var(--r-sm); --r-md: var(--r-control); --r: var(--r-card);
+  --r-lg: var(--r-card); --r-xl: var(--r-card); --r-full: var(--r-control);
+  --panel-gap: 0px; --sidebar-radius: var(--r-pane); --pane-line: 1px solid var(--line);
+}
+:root[data-shape="sharp"] { --r-control: 2px; --r-card: 2px; --r-compact: 2px; }
+:root[data-shape="soft"] {
+  --r-control: 12px; --r-card: 18px; --r-compact: 8px;
+  --panel-gap: 10px; --sidebar-radius: 26px;
+}
+@media (prefers-reduced-motion: reduce) { :root { --d-1: 0ms; --d-2: 0ms; --d-3: 0ms; } }

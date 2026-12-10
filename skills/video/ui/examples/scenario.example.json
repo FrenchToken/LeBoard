@@ -1,0 +1,59 @@
+{
+  "name": "export-results",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "expect_base": "fail",
+  "failure_caption": "Not available before this PR",
+  "login": [
+    {
+      "goto": "/login"
+    },
+    {
+      "fill": "#username",
+      "text": "<test user from the project's seed file>"
+    },
+    {
+      "fill": "#password",
+      "text": "<test password from the project's seed file>"
+    },
+    {
+      "press": "Enter"
+    },
+    {
+      "waitFor": {
+        "text": "Projects"
+      }
+    }
+  ],
+  "mocks": [],
+  "steps": [
+    {
+      "goto": "/"
+    },
+    {
+      "caption": "Open the report of run 42"
+    },
+    {
+      "caption": "Export the results",
+      "hold": 900
+    },
+    {
+      "click": {
+        "role": "button",
+        "name": "Export results"
+      },
+      "timeout": 2500
+    },
+    {
+      "expect": {
+        "text": "Export ready"
+      },
+      "timeout": 2500
+    },
+    {
+      "caption": "The CSV is ready to share"
+    }
+  ]
+}

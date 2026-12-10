@@ -1,0 +1,582 @@
+.work-board, .work-request, .work-postit { font-size: 17px; line-height: 1.5; color: var(--ink); }
+.work-board__inner { max-width: 1320px; margin: auto; padding: 32px 40px 56px; }
+.work-board__nav { display: flex; justify-content: flex-end; gap: 20px; margin-bottom: 28px; font-size: 17px; }
+.work-board__nav a { color: inherit; text-underline-offset: 4px; }
+.work-board h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
+.work-board header p { margin: 0; color: var(--ink-2); }
+.work-board__counts { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0; font-size: 14px; }
+.work-board__filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.work-board__filters label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); font-size: 14px; }
+.work-board :where(input, select, button), .work-request :where(input, select, button), .work-date :where(input, button) {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 7px 10px; min-height: 36px; }
+.work-board__filters select { min-width: 130px; max-width: 280px; }
+.work-board__switch { margin-left: auto; display: flex; gap: 4px; }
+.work-board__switch [aria-pressed="true"] { background: var(--surface-muted); font-weight: 600; }
+.work-board__create { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.work-board__create > input:first-child { flex: 1 1 200px; font-size: 17px; min-width: 0; }
+.work-board__create > input[aria-label="New domain"] { width: 135px; }
+.work-board h2 { font-size: 19px; margin: 28px 0 0; padding: 0 0 10px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.work-board h2 > span { font-size: 14px; color: var(--ink-2); font-weight: 400; margin-left: 8px; }
+.work-request { display: grid; grid-template-columns: 24px minmax(160px, 1fr) minmax(100px, 180px) minmax(100px, 150px) minmax(140px, 200px); gap: 14px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.work-request__control { padding-top: 3px; }
+.work-request input[type="checkbox"] { width: 19px; height: 19px; min-height: 0; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.work-request__ring { display: inline-block; width: 18px; height: 18px; border: 1px dashed var(--ink-2); border-radius: var(--r-sm); }
+.work-request__ring--in-progress { border-style: solid; background: linear-gradient(90deg, var(--ink-2) 50%, transparent 50%); }
+.work-request__ring--done { border-style: solid; background: var(--ink-2); }
+.work-request__title { font-weight: 600; overflow-wrap: anywhere; }
+.work-request.is-done .work-request__title { text-decoration: line-through; color: var(--ink-2); }
+.work-request__edit { margin-left: 8px; opacity: 0; min-height: 0; padding: 1px 8px; vertical-align: 1px; }
+.work-request:hover .work-request__edit, .work-request:focus-within .work-request__edit { opacity: 1; }
+.work-board__meta, .work-request__owner, .work-request__date, .work-request__eta { font-size: 14px; color: var(--ink-2); }
+.work-request__eta { display: block; font-weight: 400; margin-top: 5px; }
+.work-request__date { text-align: right; }
+.work-request__date.is-late { font-weight: 700; color: var(--ink); }
+.work-request a { color: inherit; text-underline-offset: 3px; }
+.ticket-chip { display: inline-block; background: var(--surface-muted); color: var(--ink-2); font-size: 14px; font-weight: 600; line-height: 1.4; padding: 2px 7px; border-radius: var(--r-sm); overflow-wrap: anywhere; }
+:root[data-theme="dark"] .ticket-chip { background: var(--surface-muted); color: var(--ink-2); }
+.work-date { position: relative; }
+.work-date > summary { cursor: pointer; list-style: none; }
+.work-date > summary::-webkit-details-marker { display: none; }
+.work-date > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.work-date__menu { position: absolute; right: 0; z-index: 4; display: flex; flex-direction: column; gap: 4px; min-width: 190px; padding: 8px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); text-align: left; font-size: 14px; font-weight: 400; }
+.work-date__menu label { display: flex; flex-direction: column; gap: 4px; }
+.work-board__columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.work-board__columns > section { min-height: 240px; }
+/* A sticky reads like the mock-up: ticket chip on top, then the title, then owner left and date right. */
+.work-request.work-request--sticky { position: relative; grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "ticket ticket ticket" "control body body" "owner owner date";
+  gap: 8px 10px; padding: 14px 16px; margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.work-request--sticky[draggable="true"] { cursor: grab; }
+.work-request--sticky .work-request__control { grid-area: control; padding-top: 2px; }
+.work-request--sticky .work-request__body { grid-area: body; }
+.work-request--sticky .work-request__ticket { grid-area: ticket; }
+.work-request--sticky .work-request__owner { grid-area: owner; align-self: end; }
+.work-request--sticky .work-request__date { grid-area: date; align-self: end; text-align: right; }
+/* An agent's sticky carries an owner and an ETA sentence: each takes its own full line, never a squeezed column. */
+.work-request.work-request--sticky:not([data-kind="todo"]) { grid-template-areas: "ticket ticket ticket" "control body body" "owner owner owner" "date date date"; }
+.work-request--sticky:not([data-kind="todo"]) .work-request__date { text-align: left; }
+.work-request--sticky .work-request__edit { position: absolute; top: 10px; right: 10px; }
+.work-request--sticky:has(.work-request__edit) .work-request__ticket { padding-right: 56px; }
+.work-request--sticky .work-request__body > label { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+.work-request--paper { background: var(--surface); }
+:root[data-theme="dark"] .work-request--paper { background: var(--surface); }
+.work-board__notes { margin-top: 24px; }
+.work-postit { border: 1px dashed var(--ink-2); border-radius: var(--r-sm); padding: 18px; margin-top: 14px; }
+.work-postit h3 { font-size: 17px; margin: 0; }
+.work-postit p { margin: 8px 0; }
+.work-postit button { margin-left: 14px; }
+.work-board footer { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 18px; font-size: 14px; color: var(--ink-2); }
+.work-note-lines { padding: 18px 0; border-top: 1px solid var(--line); font-size: 17px; }
+.notes-editor__inner:has(.work-note-lines) { overflow-y: auto; }
+.notes-editor__inner:has(.work-note-lines) .notes-editor__text { min-height: 260px; flex: 0 0 auto; font-size: 17px; }
+.notes-editor__inner .work-note-lines { margin: 0 32px 24px; flex: 0 0 auto; }
+.notes-app :where(.notes-row__line,.notes-list__search input,.notes-list__hint,.notes-list__send-count,.notes-list__error,.notes-editor__state,.notes-editor__date,.notes-editor__sent) { font-size: 14px; }
+.notes-app .notes-editor__text { font-family: var(--font-sans); }
+.work-note-lines h3 { font-size: 17px; margin: 0 0 12px; }
+.work-note-line { display: flex; gap: 12px; justify-content: space-between; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.work-note-line > span { min-width: 0; white-space: pre-wrap; }
+.work-note-line > button { opacity: 0; flex-shrink: 0; }
+.work-note-line:hover > button, .work-note-line:focus-within > button { opacity: 1; }
+.work-note-line :where(a,button) { font-size: 14px; color: inherit; }
+/* Today: Late, then today's to-dos, in the Today zone. One row = box and title, then one grey line (about 52 px). */
+.work-late { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.work-late h3 { font-size: 14px; font-weight: 600; margin: 0; color: var(--ink); }
+.work-late > details > summary { cursor: pointer; padding: 6px 0; font-size: 14px; color: var(--ink-2); }
+.work-request.work-request--compact { grid-template-columns: 20px minmax(0, 1fr); gap: 1px 10px; padding: 5px 0; border-bottom: 0; align-items: baseline; }
+.work-request--compact .work-request__control { padding-top: 3px; align-self: start; grid-row: 1; }
+.work-request--compact .work-request__title { line-height: 1.35; }
+.work-request--compact .work-request__line { grid-column: 2; font-size: 14px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.work-request--compact .work-request__line .is-late { font-weight: 700; color: var(--ink); }
+.work-request--compact .ticket-chip { padding: 0 5px; line-height: inherit; }
+.work-request--compact input[type="checkbox"] { width: 17px; height: 17px; }
+.today-work-requests { margin-bottom: 12px; }
+.work-request--compact .work-request__line > span:last-of-type { white-space: nowrap; }
+/* With to-dos in it, the Today column is wide enough for one meta line: "#23 Ticket · Due Wed 4 Nov · 2 days late". */
+@media (min-width: 901px) { .today-zones__top:has(.work-late, .today-work-requests) { grid-template-columns: minmax(0, 3fr) minmax(360px, 2fr); } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ticket-chip { background: var(--surface-muted); color: var(--ink-2); }
+  :root:not([data-theme="light"]) .work-request--paper { background: var(--surface); }
+}
+@media (max-width: 1100px) {
+  .work-request { grid-template-columns: 24px minmax(0, 1fr) minmax(140px, 200px); gap: 8px 14px; }
+  .work-request__body { grid-column: 2 / 4; }
+  .work-request__ticket { grid-column: 2; }
+  .work-request__owner { grid-column: 2; }
+  .work-request__date { grid-column: 3; grid-row: 2 / 4; }
+}
+@media (max-width: 760px) {
+  .work-board__inner { padding: 20px 18px 40px; }
+  .work-board h1 { font-size: 25px; }
+  .work-board__filters { gap: 12px; }
+  .work-board__filters label { flex: 1 1 40%; min-width: 0; }
+  .work-board__filters select { width: 100%; min-width: 0; }
+  .work-board__switch { margin-left: 0; }
+  .work-board__create > input { max-width: 100%; }
+  .work-board__columns { display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x proximity; }
+  .work-board__columns > section { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
+  .work-request { grid-template-columns: 22px minmax(0, 1fr); }
+  .work-request__body { grid-column: 2; }
+  .work-request__ticket, .work-request__owner, .work-request__date { grid-column: 2; grid-row: auto; text-align: left; }
+  .work-request__edit, .work-note-line > button { opacity: 1; }
+  .work-date__menu { left: 0; right: auto; }
+}
+@media (hover: none) { .work-request__edit, .work-note-line > button { opacity: 1; } }
+
+/* ========== Work Board 2.0 UX Upgrades (swimlanes, live activity, agent filter, card polish) ========== */
+
+/* ---------- 1. Compact Scrollable Project Swimlanes (~6 cards visible + 1-click Expand) ---------- */
+.wb-lane__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  min-height: 38px;
+  padding-right: 4px;
+}
+.wb-lane__bar > .wp-lane__h {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top: 0;
+  height: 36px;
+}
+.wb-lane__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text-2);
+  font: 500 12.5px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--d-1) var(--ease), border-color var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+.wb-lane__expand:hover {
+  background: var(--hover);
+  border-color: var(--line-2);
+  color: var(--text);
+}
+.wb-lane__expand.has-overflow {
+  border-color: var(--line-2);
+  color: var(--text);
+}
+.wb-lane__expand.is-expanded {
+  background: var(--press);
+  border-color: var(--line-2);
+  color: var(--text);
+}
+.wb-lane__expand-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--surface-muted);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-col__scroll-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wp-page .wb-lane--compact .wp-lane__row .wb-col--compact .wp-cards {
+  max-height: 540px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  padding-right: 2px;
+}
+.wp-page .wb-lane--compact .wp-lane__row .wb-col--overflow .wp-cards {
+  padding-bottom: 20px;
+}
+.wp-page .wb-lane--expanded .wp-lane__row .wp-cards {
+  max-height: none;
+  overflow-y: visible;
+}
+.wb-col__fade {
+  position: absolute;
+  left: 0;
+  right: 2px;
+  bottom: 0;
+  height: 30px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, var(--lane)) 88%,
+    color-mix(in srgb, var(--bg) 96%, var(--lane)) 100%
+  );
+  border-radius: 0 0 var(--r-card) var(--r-card);
+}
+.wp-page .wb-col--compact.is-over .wb-col__fade {
+  opacity: .35;
+}
+
+/* ---------- 2. Board Top Status Strip (Working / Needs you / Finished) ---------- */
+.wp-page .wp-meta.wb-status-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding-right: 0;
+}
+.wb-stat-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wp-page .wsq-summary .wb-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text-3);
+  font: 500 13px/1 var(--font);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--d-1) var(--ease), border-color var(--d-1) var(--ease), color var(--d-1) var(--ease), box-shadow var(--d-1) var(--ease);
+}
+.wp-page .wsq-summary .wb-stat-pill:hover {
+  background: var(--hover);
+  border-color: var(--line-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.wb-stat-pill__n {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 12.5px;
+  opacity: .92;
+}
+.wb-dot--muted {
+  background: var(--ink-faint);
+}
+
+.wp-page .wsq-summary .wb-stat-pill--working.has-count {
+  background: var(--live-soft);
+  border-color: color-mix(in srgb, var(--live) 32%, transparent);
+  color: var(--live-ink);
+}
+.wp-page .wsq-summary .wb-stat-pill--working.is-active {
+  background: var(--live-soft);
+  border-color: var(--live);
+  color: var(--live-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--live) 40%, transparent);
+}
+
+.wp-page .wsq-summary .wb-stat-pill--needs.has-count {
+  background: var(--caution-soft);
+  border-color: color-mix(in srgb, var(--signal) 32%, transparent);
+  color: var(--signal-ink);
+}
+.wp-page .wsq-summary .wb-stat-pill--needs.is-active {
+  background: var(--signal-soft);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 40%, transparent);
+}
+
+.wp-page .wsq-summary .wb-stat-pill--finished.has-count {
+  background: color-mix(in srgb, var(--live) 8%, var(--surface));
+  border-color: color-mix(in srgb, var(--live) 26%, var(--line));
+  color: var(--live-ink);
+}
+.wp-page .wsq-summary .wb-stat-pill--finished.is-active {
+  background: var(--live-soft);
+  border-color: var(--live);
+  color: var(--live-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--live) 36%, transparent);
+}
+
+.wp-page .wsq-summary .wb-strip-toggle {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.wp-page .wsq-summary .wb-strip-toggle:hover,
+.wp-page .wsq-summary .wb-strip-toggle[aria-expanded='true'] {
+  background: var(--hover);
+  border-color: var(--line);
+  text-decoration: none;
+}
+
+/* ---------- 3. First-Class Agent Filter Picker & Popover ---------- */
+.wp-page .wb-agent-pick {
+  gap: 6px;
+  padding: 0 10px;
+  max-width: 220px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.wp-page .wb-agent-pick.is-on {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow-1);
+  color: var(--text);
+  font-weight: 600;
+}
+.wb-agent-pick__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wb-prov-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--w-dot);
+  display: inline-block;
+  flex: none;
+}
+.wb-prov-dot--claude { background: var(--claude); }
+.wb-prov-dot--codex { background: var(--codex); }
+.wb-prov-dot--gemini { background: var(--gemini); }
+.wb-ic--finished { color: var(--live-ink); flex: none; }
+.wb-ic--blocked { color: var(--danger-ink); flex: none; }
+
+.wb-agent-pop {
+  width: 288px;
+  padding: 6px;
+}
+.wb-agent-pop__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.wb-agent-pop__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 230px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.wb-agent-pop__search {
+  margin: 4px 4px 6px;
+}
+.wb-agent-pop .wp-mi {
+  min-height: 32px;
+  font-size: 14px;
+  gap: 8px;
+}
+.wb-agent-pop .wp-mi.is-zero {
+  opacity: .52;
+}
+.wb-agent-pop .wp-mi__n {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 4. Refined Card Visual Polish & Linear-Style Agent Footer Badges ---------- */
+.wp-page .wp-col {
+  border: 1px solid var(--line);
+}
+.wp-page .wp-card {
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
+  transition: box-shadow var(--d-1) var(--ease), background var(--d-1) var(--ease);
+}
+.wp-page .wp-card:hover {
+  box-shadow: 0 0 0 1px var(--line-2), var(--shadow-2);
+}
+.wp-page .wp-card.has-you {
+  box-shadow: inset 3px 0 0 var(--signal), 0 0 0 1px color-mix(in srgb, var(--signal) 26%, var(--line)), var(--shadow-1);
+}
+.wp-page .wp-card.has-you:hover {
+  box-shadow: inset 3px 0 0 var(--signal), 0 0 0 1px color-mix(in srgb, var(--signal) 42%, var(--line)), var(--shadow-2);
+}
+.wp-page .wp-card.wb-card--working {
+  box-shadow: inset 3px 0 0 var(--live), 0 0 0 1px color-mix(in srgb, var(--live) 24%, var(--line)), var(--shadow-1);
+}
+.wp-page .wp-card.wb-card--working:hover {
+  box-shadow: inset 3px 0 0 var(--live), 0 0 0 1px color-mix(in srgb, var(--live) 42%, var(--line)), var(--shadow-2);
+}
+.wp-page .wp-card.wb-card--blocked {
+  box-shadow: inset 3px 0 0 var(--danger), 0 0 0 1px color-mix(in srgb, var(--danger) 28%, var(--line)), var(--shadow-1);
+}
+.wp-page .wp-card .wp-card__open {
+  padding: 10px 12px 10px;
+  gap: 6px;
+}
+
+.wb-card-agent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.wb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 8px 2px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+.wb-badge__state {
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+.wb-badge__sep {
+  opacity: .55;
+  flex: none;
+}
+.wb-badge__who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+}
+.wb-badge__meta {
+  flex: none;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.wb-badge__elapsed {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: .85;
+}
+
+.wb-badge--working {
+  background: var(--live-soft);
+  border-color: color-mix(in srgb, var(--live) 28%, transparent);
+  color: var(--live-ink);
+}
+.wb-badge--finished {
+  background: color-mix(in srgb, var(--live) 9%, var(--surface-muted));
+  border-color: color-mix(in srgb, var(--live) 22%, var(--line));
+  color: var(--live-ink);
+}
+.wb-badge--finished .wb-badge__who {
+  color: var(--text-2);
+}
+.wb-badge--needs_you {
+  background: var(--caution-soft);
+  border-color: color-mix(in srgb, var(--signal) 30%, transparent);
+  color: var(--signal-ink);
+}
+.wb-badge--blocked {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  color: var(--danger-ink);
+}
+.wb-badge--none {
+  background: var(--surface-muted);
+  border-color: var(--line);
+  color: var(--text-2);
+}
+
+/* Harmonize multi-agent CardAgentStack & List state pills with the same crisp Linear-style badges. */
+.wp-page .wp-st {
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.wp-page .wp-st--working {
+  background: var(--live-soft);
+  border: 1px solid color-mix(in srgb, var(--live) 26%, transparent);
+  color: var(--live-ink);
+  font-weight: 600;
+}
+.wp-page .wp-st--waiting {
+  background: var(--caution-soft);
+  border: 1px solid color-mix(in srgb, var(--signal) 28%, transparent);
+  color: var(--signal-ink);
+}
+.wp-page .wp-st--finished {
+  background: color-mix(in srgb, var(--live) 9%, var(--surface-muted));
+  border: 1px solid color-mix(in srgb, var(--live) 22%, var(--line));
+  color: var(--live-ink);
+  font-weight: 500;
+}
+.wp-page .wp-st--blocked {
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+.wp-page .wp-card__run-badge.is-running {
+  background: var(--live-soft);
+  border: 1px solid color-mix(in srgb, var(--live) 28%, transparent);
+  color: var(--live-ink);
+}
+.wp-page .wp-card__run-badge.is-failed {
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  color: var(--danger-ink);
+}
+
+/* Hover 1-click "Quote in chat" button on cards. */
+.wp-page .wb-card__quote {
+  color: var(--text-2);
+}
+.wp-page .wb-card__quote:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Compact density adjustment. */
+.wp-page.work-page--compact .wb-card-agent {
+  padding-top: 4px;
+  margin-top: 1px;
+}
+.wp-page.work-page--compact .wb-badge {
+  padding: 1px 7px 1px 6px;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .wb-lane__bar {
+    padding-right: 12px;
+  }
+  .wb-lane__bar .wp-lane__sub {
+    display: none;
+  }
+  .wb-lane__expand {
+    min-height: 30px;
+    padding: 0 10px;
+  }
+  .wp-page .wb-lane--compact .wp-lane__row .wb-col--compact .wp-cards {
+    max-height: 460px;
+  }
+  .wb-agent-pop {
+    width: min(300px, calc(100vw - 24px));
+  }
+}

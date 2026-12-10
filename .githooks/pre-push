@@ -1,0 +1,18 @@
+#!/bin/sh
+# #435: refuse a push that sends a private term, in a commit message or an added line of any pushed commit.
+# Git gives one "<local ref> <local sha> <remote ref> <remote sha>" line per ref on stdin; the scan reads them
+# (npm run privacy:scan -- --pushed). It prints the commit's short sha and file:line, never the term.
+# Without the local list (.local-seed/privacy-terms.txt or MB_PRIVACY_TERMS), it warns in one line and lets the push go.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+out=$(npm run -s privacy:scan -- --pushed 2>&1)
+code=$?
+if [ "$code" -eq 2 ]; then
+  echo "pre-push: privacy scan skipped, no private term list in this checkout." >&2
+  exit 0
+fi
+if [ "$code" -ne 0 ]; then
+  printf '%s\n' "$out" >&2
+  echo "pre-push: push refused. Rewrite the commits above without the private terms, then push again." >&2
+  exit 1
+fi
+exit 0

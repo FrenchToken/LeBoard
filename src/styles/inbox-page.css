@@ -1,0 +1,662 @@
+/* Inbox uses the shared system tokens. Its deck and its dock share one request store. */
+.inbox-workspace { display:flex; flex-direction:column; min-width:0; height:100%; overflow:hidden; font-size:var(--fs-body); }
+.inbox-toolbar { flex:none; display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding:16px 24px 0; border-bottom:var(--pane-line); background:var(--bg); }
+.inbox-toolbar__title { flex:1; min-width:120px; }
+.inbox-toolbar h1 { margin:0; font:600 26px/1.2 var(--font-display); letter-spacing:var(--track-display); }
+.inbox-toolbar__title>span { color:var(--text-3); font-size:14px; }
+.inbox-toolbar__controls { display:flex; gap:8px; align-items:center; }
+.inbox-toolbar__tabs { display:flex; gap:20px; width:100%; overflow:auto; scrollbar-width:none; }
+.inbox-toolbar__tabs>button { flex:none; padding:12px 0; border:0; border-bottom:2px solid transparent; background:none; color:var(--text-2); font:inherit; font-size:14px; cursor:pointer; }
+.inbox-toolbar__tabs>[aria-current] { color:var(--accent); border-bottom-color:var(--accent); }
+.inbox-workspace__body { flex:1; min-height:0; display:flex; overflow:hidden; }
+.inbox-workspace__body.is-docked { display:grid; grid-template-columns:minmax(280px,360px) minmax(0,1fr); }
+.inbox-workspace .inbox { flex:1; min-width:0; height:100%; padding:0; }
+.inbox-workspace .inbox__inner { max-width:none; padding:0; }
+.inbox-workspace .inbox__head,.inbox-workspace .inbox__bar { display:none; }
+.inbox-workspace .inbox__group-head { font:600 15px/1.3 var(--font); padding:20px 24px 10px; border-bottom:1px solid var(--line); color:var(--text-2); }
+.inbox-workspace .qrow { border:0; border-bottom:1px solid var(--line); border-radius: var(--r-control); margin:0; padding:16px 24px; background:none; transition:background var(--d-2) var(--ease); }
+.inbox-workspace .qrow.is-open { background:var(--accent-soft); box-shadow:inset 2px 0 var(--accent); }
+.inbox-workspace .qrow__dot { display:none; }
+.inbox-workspace .qrow__main { grid-column:1 / -1; }
+/* The status-dot column is hidden here. Actions use the full row and wrap before the phone edge. */
+.inbox-workspace .qrow__actions { grid-column:1 / -1; min-width:0; flex-wrap:wrap; }
+.inbox-workspace .qrow__actions > * { min-width:0; max-width:100%; }
+.inbox-workspace .qrow__actions .btn { min-width:0; max-width:100%; height:auto; min-height:36px; white-space:normal; }
+.inbox-workspace .qrow__title { font-size:17px; font-weight:500; }
+.inbox-workspace .qrow__who { font-size:14px; }
+.inbox-workspace .qrow__agent { font-size:14px; }
+.inbox-workspace .qrow__activity,.inbox-workspace .qrow__label,.inbox-workspace .qrow__status,.inbox-workspace .qrow__meta { font-size:14px; border-radius: var(--r-control); background:none; }
+.inbox-card-pane { display:flex; flex:1; flex-direction:column; min-width:0; min-height:0; border-left:var(--pane-line); }
+.inbox-card-nav { display:flex; align-items:center; gap:8px; min-height:50px; padding:8px 24px; border-bottom:1px solid var(--line); font-size:14px; color:var(--text-2); }
+.inbox-card-nav__back { display:none; }
+.inbox-card-stage { flex:1; min-height:0; position:relative; overflow:auto; padding:28px 32px 54px; }
+.inbox-cardbox { position:relative; z-index:2; max-width:760px; margin:0 auto; border:1px solid var(--line-2); border-radius:var(--r-lg); background:color-mix(in srgb,var(--text) 2.5%,var(--bg)); }
+.inbox-card-edge { height:26px; position:relative; z-index:1; max-width:728px; margin:-16px auto 0; border:1px solid var(--line-2); border-top:0; background:var(--surface-muted); border-radius:var(--r-pane) var(--r-pane) var(--r-lg) var(--r-lg); }
+.inbox-card-edge.is-back { z-index:0; max-width:696px; opacity:.6; }
+.inbox-workspace .qpage { padding:0; height:auto; overflow:visible; background:none; }
+.inbox-workspace .qpage__inner { max-width:none; padding:28px 32px; }
+.inbox-workspace .qpage__top { display:none; }
+.inbox-workspace .qpage__frame { padding-bottom:20px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+.inbox-workspace .qpage__layout { display:flex; flex-direction:column; gap:18px; max-width:none; }
+.inbox-workspace .qpage__panel { padding:0; border:0; background:none; }
+.inbox-workspace .qpage__read { min-width:0; }
+.inbox-workspace .question__title { font:600 25px/1.24 var(--font-display); letter-spacing:var(--track-display); }
+.inbox-workspace .qform__text { min-height:100px; }
+.inbox-workspace textarea { font-size:17px; border:1px solid var(--line-2); border-radius:var(--r-md); background:var(--surface); }
+.inbox-workspace .qopts__item { border:1px solid var(--line-2); border-radius:var(--r-md); background:none; }
+.inbox-workspace .qopts__item.is-checked { background:var(--accent-soft); border-color:var(--accent); }
+.inbox-workspace .qform__bar { border-top:1px solid var(--line); padding-top:16px; margin-top:20px; }
+.inbox-workspace .qform__send { font-size:14px; }
+.inbox-workspace .qpage__frame .qfacts,.inbox-workspace .qpage__frame .qactions { font-size:14px; }
+.inbox-workspace .qpage__frame .badge { font-size:14px; border:0; border-radius: var(--r-control); background:none; }
+.inbox-workspace .has-page .inbox-card-stage { padding:0; }
+.inbox-workspace .has-page .inbox-cardbox { max-width:none; border:0; background:none; border-radius: var(--r-card); }
+.inbox-workspace .has-page .inbox-card-edge { display:none; }
+.inbox-workspace .inbox-reader,.inbox-workspace .pages { height:auto; overflow:visible; }
+.inbox-workspace .reader-bar { position:sticky; top:0; z-index:4; background:var(--bg); }
+.inbox-workspace .reader-bar .btn:first-child { display:none; }
+.inbox-workspace .page-card-parts { --qdeck-radius:var(--r-md); }
+.inbox-workspace .page-card-parts .qdeck { --qdeck-radius:var(--r-md); }
+.inbox-workspace .page-card-parts .qdeck__card-title { font-size:15px; }
+.inbox-workspace .reader-side-slot__side { background:var(--bg); }
+.inbox-workspace .inbox-zero { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px; text-align:center; gap:16px; }
+.inbox-zero h2 { font-size:22px; }
+.inbox-send-all { flex:none; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 24px; border-top:var(--pane-line); background:var(--bg); font-size:14px; }
+.inbox-send-all>span { flex:1; }
+.inbox-send-all__hint { display:block; color:var(--text-2); }
+.inbox-send-all .btn { font-size:15px; }
+.inbox-send-all [role=alert] { flex-basis:100%; margin:0; font-size:14px; }
+:root[data-shape=soft] .inbox-cardbox { border:0; background:var(--surface-solid); border-radius:var(--r-xl); box-shadow:var(--card-lift); }
+:root[data-shape=soft] .inbox-workspace__body.is-docked { gap:10px; padding:10px; }
+:root[data-shape=soft] .inbox-workspace .qrow { border:0; border-radius:var(--r-md); margin:0 6px 2px; }
+:root[data-shape=soft] .inbox-workspace .qrow.is-open { box-shadow:inset 0 0 0 1px var(--accent); }
+:root[data-shape=soft] .inbox-card-pane { border-left:0; }
+.inbox-workspace :is(p,span,button,label,a,summary,dt,dd,time,code,kbd,textarea) { font-size:max(14px,1em); }
+@media(min-width:1200px) {
+  .inbox-workspace .reader-side-slot { grid-template-columns:var(--reader-side-width) minmax(0,1fr); }
+  .inbox-workspace .reader-side-slot__side { grid-column:1; grid-row:1; border-left:0; border-right:1px solid var(--line); padding:20px; }
+  .inbox-workspace .reader-side-slot__page { grid-column:2; grid-row:1; }
+  .inbox-workspace .reader-side-slot>.column-resize { left:var(--reader-side-width); }
+}
+@media(max-width:1179px) {
+  .inbox-card-pane { border-left:0; }
+  .inbox-card-nav__back { display:flex; align-items:center; gap:4px; color:var(--accent); margin-right:8px; }
+}
+@media(max-width:760px) {
+  .inbox-toolbar { padding:12px 16px 0; gap:12px; }
+  .inbox-toolbar__title { flex-basis:100%; }
+  .inbox-toolbar__controls { width:100%; }
+  .inbox-toolbar__tabs { gap:16px; }
+  .inbox-card-nav { padding:6px 16px; }
+  .inbox-card-stage { padding:12px 16px 40px; }
+  .inbox-workspace .qpage__inner { padding:20px 16px; }
+  .inbox-card-edge { margin-inline:12px; }
+  .inbox-card-edge.is-back { margin-inline:24px; }
+  .inbox-workspace .qrow { padding:14px 16px; }
+  .inbox-workspace .reader-side-slot { display:flex; flex-direction:column; }
+  .inbox-workspace .reader-side-slot__side { width:100%; }
+  .inbox-workspace .reader-side-slot__page { width:100%; }
+  .inbox-send-all { padding:12px 16px; }
+}
+@media(prefers-reduced-motion:reduce) { .inbox-workspace *, .inbox-workspace *::before, .inbox-workspace *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+.menu-choice__options { display:flex; flex-direction:column; padding:6px; min-width:180px; }
+.menu-choice__options .btn { justify-content:flex-start; font-size:15px; }
+.menu-choice__options [aria-checked=true] { color:var(--accent); background:var(--accent-soft); }
+
+.inbox-workspace .qpage__layout { align-items:stretch; }
+.inbox-workspace .qpage__read .qcard { max-width:none; padding:0; border:0; background:none; box-shadow:none; gap:16px; }
+.inbox-workspace .qpage__read .qcard__title { font:600 25px/1.24 var(--font-display); }
+.inbox-workspace .qcard__recap { order:-2; display:flex; flex-direction:column; padding-bottom:24px; margin:0 0 8px; border-bottom:1px solid var(--line); gap:8px; }
+.inbox-workspace .qcard__recap>div { display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; }
+.inbox-workspace .qcard__recap :is(dt,dd) { font-size:15px; }
+.inbox-workspace .qcard__stakes { font-size:14px; color:var(--text-2); margin:0; }
+.inbox-workspace .inbox-card-source { display:flex; flex-direction:row; align-items:center; justify-content:space-between; font-size:14px; padding:0; border:0; margin-bottom:20px; }
+.inbox-card-info { position:relative; }
+.inbox-card-info>summary { padding:4px 8px; cursor:pointer; list-style:none; font-size:18px; }
+.inbox-card-info[open] { padding:12px; border:1px solid var(--line); background:var(--surface); }
+.inbox-workspace .inbox__tabs,.inbox-workspace .qlabel,.inbox-workspace .qrow__draft { border-radius: var(--r-control); }
+@media(max-width:760px) { .inbox-workspace .qcard__recap>div { grid-template-columns:1fr; gap:2px; } .inbox-workspace .qpage__read .qcard__title { font-size:22px; } }
+
+.inbox-workspace:has(.inbox-send-all) .qform__send:enabled { background:transparent; color:var(--text-2); border:1px solid var(--line-2); box-shadow:none; }
+
+.inbox-workspace .qform { padding:0; border:0; background:none; box-shadow:none; }
+.inbox-workspace .qopts { gap:8px; border:0; }
+.inbox-workspace .qform__bar { flex-wrap:nowrap; }
+.inbox-workspace .qform__send { margin-left:auto; min-height:36px; flex:none; }
+@media(max-width:760px) { .inbox-workspace .qform__bar { flex-wrap:wrap; } .inbox-workspace .qform__send { flex:1; min-width:0; } }
+/* In the question column beside a page, the answer controls wrap and the send button shrinks: nothing runs into the page (#111). */
+.inbox-workspace .reader-side-slot__side .qform__bar { flex-wrap:wrap; row-gap:10px; }
+.inbox-workspace .reader-side-slot__side .qform__bar > * { min-width:0; max-width:100%; }
+.inbox-workspace .reader-side-slot__side .qform__send { flex:1 1 auto; justify-content:center; }
+.inbox-workspace .reader-side-slot__side .qform__send-label { white-space:nowrap; }
+
+.inbox-filter-choices { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:0; border:0; }
+.inbox-filter-choices label { display:flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid var(--line); border-radius:var(--r-sm); color:var(--text-2); font-size:14px; cursor:pointer; }
+.inbox-filter-choices label:has(:checked) { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+.inbox-filter-choices input { appearance:none; width:14px; height:14px; margin:0; border:1px solid currentColor; border-radius: var(--r-control); }
+.inbox-filter-choices input:checked { background:currentColor; box-shadow:inset 0 0 0 3px var(--bg); }
+/* The global assistant remains reachable beside the batch action. */
+.inbox-send-all { padding-right:84px; }
+.inbox-send-all>span { min-width:0; line-height:1.4; }
+.inbox-send-all .btn--primary { flex:none; background:var(--accent); color:var(--on-accent); border-color:var(--accent); white-space:nowrap; }
+@media(max-width:760px) { .inbox-send-all { padding-right:76px; gap:8px; } .inbox-send-all>span { flex:1 1 120px; } }
+@media(max-width:760px) {
+  .inbox-workspace:has(.has-page) .inbox-toolbar { align-items:center; gap:8px; }
+  .inbox-workspace:has(.has-page) .inbox-toolbar__title { flex:1; min-width:0; }
+  .inbox-workspace:has(.has-page) .inbox-toolbar__title h1 { font-size:22px; }
+  .inbox-workspace:has(.has-page) .inbox-toolbar__title>span { display:none; }
+  .inbox-workspace:has(.has-page) .inbox-toolbar__controls { width:auto; }
+  .inbox-workspace:has(.has-page) .inbox-toolbar__controls .system-segmented>button { padding-inline:8px; }
+  .inbox-workspace:has(.has-page) .inbox-toolbar__tabs>button { padding-block:8px; }
+  .inbox-workspace .has-page .inbox-card-nav { min-height:36px; padding-block:3px; }
+}
+/* The phone sheet keeps room for the preview by its own height; it scrolls inside itself (question-deck.css). */
+.inbox-workspace .qdeck .qform__bar { margin-top:0; padding-top:0; border-top:0; }
+
+/* Inbox document layout: the browser owns scrolling, including linked figures. */
+html.inbox-document-scroll, .inbox-document-scroll body, .inbox-document-scroll #root { height:auto; min-height:100%; overflow:visible; }
+.inbox-document-scroll .app { height:auto; min-height:100dvh; align-items:start; }
+.inbox-document-scroll .main { overflow:visible; min-height:100dvh; }
+/* The side bar stays beside the document on wide screens. On a phone it is a top bar and keeps its own height (#221). */
+@media(min-width:861px) { .inbox-document-scroll .sidebar { position:sticky; top:0; height:100dvh; } }
+.inbox-workspace { height:auto; min-height:100dvh; overflow:visible; padding-bottom:130px; }
+.inbox-workspace__body { overflow:visible; align-items:start; }
+.inbox-workspace__body.is-docked { grid-template-columns:288px minmax(0,1fr); }
+.inbox-workspace .inbox { height:auto; overflow:visible; }
+.inbox-workspace__body.is-docked>.inbox { position:sticky; top:0; max-height:100dvh; overflow-y:auto; }
+.inbox-card-pane { border:0; }
+.inbox-card-nav { position:sticky; top:0; z-index:15; background:var(--bg); }
+.inbox-card-nav__back { display:flex; align-items:center; gap:6px; }
+.inbox-card-stage { overflow:visible; padding:32px 28px; }
+.inbox-workspace .has-page .inbox-card-stage { padding:32px 28px; }
+.inbox-workspace .inbox-cardbox, :root[data-shape=soft] .inbox-workspace .inbox-cardbox { max-width:1100px; border:0; border-radius:var(--r-pane); box-shadow:none; background:none; }
+.inbox-card-edge { display:none; }
+.inbox-document { min-width:0; font-size:17px; line-height:1.5; }
+.inbox-document>*, .inbox-document .qform>* { max-width:760px; margin-inline:auto; }
+.inbox-document .inbox-figure,.inbox-document .cdeck--inbox { max-width:1100px; }
+.inbox-document .qform { max-width:none; }
+.inbox-document__source { display:flex; gap:16px; justify-content:space-between; color:var(--text-3); font-size:15px; margin-bottom:12px; }
+.inbox-document__source>span { min-width:0; overflow-wrap:anywhere; }
+.inbox-document__source>details { flex:none; }
+.inbox-document__source summary { cursor:pointer; }
+.inbox-document__source details[open] { max-width:100%; }
+.inbox-document .inbox-question { font:600 30px/1.25 var(--font-serif); margin-block:24px 16px; text-transform:none; letter-spacing:normal; }
+.inbox-deleted-restore { margin:0 0 16px; }
+@media (max-width:640px), (pointer:coarse) { .inbox-deleted-restore .qdispose--restore { min-height:44px; padding:0 14px; } }
+.inbox-context { margin-bottom:24px; font-size:17px; }
+.inbox-context p { margin:8px 0; }
+.inbox-state { display:block; width:fit-content; padding:4px 8px; background:var(--surface-muted); color:var(--text-2); font-size:14px; }
+.inbox-state[data-blocking=true] { color:var(--accent); background:var(--accent-soft); }
+.inbox-document .qopts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+.inbox-document .qopts__item { border:0; border-radius:var(--r-pane); background:var(--surface-muted); padding:16px; }
+.inbox-document .qopts__item.is-checked { outline:2px solid var(--accent); outline-offset:-2px; box-shadow:none; }
+.inbox-document .qopts__label { font-size:17px; font-weight:600; }
+.inbox-document .qopts__line { font-size:15px; }
+.inbox-document .cdeck--inbox { display:flex; flex-direction:column; gap:24px; border:0; }
+.inbox-document .cdeck--inbox>.qopts { width:min(100%,760px); align-self:center; }
+.inbox-document .inbox-note { margin-block:24px; }
+.inbox-note>summary,.inbox-read-more>summary,.inbox-receipt>summary { color:var(--text-2); cursor:pointer; padding:12px 0; font-size:15px; }
+/* #425: where the answer went. A quiet line under the folded receipt; an undelivered answer in the alarm colour, never folded. */
+.inbox-receipt__dest { margin:12px 0 0; border-radius:var(--r-control); }
+.inbox-receipt__dest:focus-visible { outline:2px solid var(--focus); outline-offset:4px; }
+.inbox-receipt__dest--stuck .qdest, .inbox-receipt__dest--stuck .qdest svg { color:var(--danger-ink); }
+/* A touch target is 44 px on a phone (#425). */
+@media (max-width:640px), (pointer:coarse) { .inbox-receipt__dest .qdest-stuck__actions .btn--sm { height:44px; padding:0 14px; } }
+details.inbox-note:not([open])>*:not(summary) { display:none; }
+.inbox-document .qform__bar { position:sticky; bottom:0; z-index:16; background:var(--bg); padding:12px 0; margin-top:24px; flex-wrap:wrap; }
+.inbox-workspace>.inbox-send-all { position:sticky; bottom:0; }
+.inbox-document .qpart { border:0; padding:0; }
+.inbox-document .qpart__heading,.inbox-document .qpart__ask { display:none; }
+.inbox-document .qparts>div[hidden] { display:none; }
+.inbox-stepper { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:14px; margin-block:24px; }
+.inbox-stepper>div { display:flex; gap:4px; margin-right:auto; }
+.inbox-stepper button { padding:6px 10px; border:0; border-radius:var(--r-pane); font:inherit; color:var(--text-2); background:var(--surface-muted); cursor:pointer; }
+.inbox-stepper button[aria-current] { outline:2px solid var(--accent); outline-offset:-2px; }
+.inbox-stepper button[data-state=draft],.inbox-stepper button[data-state=sent] { background:var(--press); font-weight:600; }
+.inbox-document :is(button,textarea,pre,details) { border-radius:var(--r-pane); }
+.inbox-document :is(p,span,label,a,summary,dt,dd,time,code,kbd,textarea) { text-transform:none; }
+.inbox-figure { margin-block:24px; }
+.inbox-figure .notes-margin { position:static; max-height:none; overflow:visible; }
+.inbox-read-more a { display:inline-block; padding:8px; font-size:15px; }
+.inbox-document pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.inbox-workspace .qrow { border-radius:var(--r-pane); transition:none; }
+.inbox-workspace .qrow__title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(max-width:760px) {
+  .inbox-card-stage,.inbox-workspace .has-page .inbox-card-stage { padding:24px 16px; }
+  .inbox-document .qopts { grid-template-columns:minmax(0,1fr); }
+  .inbox-document .inbox-question { font-size:30px; }
+  .inbox-stepper>div { flex-basis:100%; }
+  .inbox-document__source { flex-wrap:wrap; }
+}
+.inbox-actions { position:sticky; bottom:0; z-index:20; background:var(--bg); border-top:1px solid var(--line); margin-top:auto; padding:8px 28px; }
+.inbox-actions:has(>div:empty):not(:has(.inbox-send-all)) { display:none; }
+.inbox-actions .qform__bar { position:static; margin:0; padding:4px 0; border:0; }
+.inbox-actions .inbox-send-all { padding:8px 0; border:0; }
+.inbox-workspace { padding-bottom:0; }
+.inbox-workspace__body { flex:1; }
+.inbox-document { padding-bottom:40px; }
+@media(max-width:760px) { .inbox-actions { padding:8px 16px; } }
+.inbox-focus { display:flex; flex-wrap:wrap; gap:8px; width:100%; padding:8px 0 16px; font-size:14px; }
+.inbox-focus button,.inbox-focus a { border:0; border-radius:var(--r-pane); background:var(--surface-muted); color:var(--text-2); font:inherit; padding:8px 12px; cursor:pointer; }
+.inbox-focus [aria-pressed=true] { background:var(--press); color:var(--text); font-weight:600; }
+.inbox__group-head>button { display:flex; width:100%; justify-content:space-between; border:0; padding:0; font:inherit; color:inherit; background:none; cursor:pointer; }
+.inbox__group .qrows[hidden] { display:none; }
+.inbox-talk { margin-block:24px; border-top:1px solid var(--line); padding-top:16px; }
+.inbox-talk__actions { display:flex; gap:8px; flex-wrap:wrap; }
+.inbox-clarification,.inbox-thread form { display:grid; gap:12px; padding-block:16px; }
+.inbox-thread { margin-block:24px; overflow:visible; }
+.inbox-thread__intro,.inbox-thread-message>span { color:var(--text-3); font-size:15px; }
+.inbox-thread-message { padding:16px 0; }
+.inbox-thread-message--user { background:var(--surface-muted); padding:16px; }
+.inbox-thread-live { margin:0; padding:0; min-width:0; border:0; }
+.inbox-thread .transcript { overflow:visible; height:auto; max-height:none; padding:0; }
+.inbox-added { display:flex; flex-wrap:wrap; gap:8px; border-left:3px solid var(--text-2); padding:12px; margin-block:12px; background:var(--surface-muted); font-size:15px; }
+.inbox-arrival { display:flex; justify-content:flex-end; padding:8px 24px; font-size:15px; }
+.inbox-state-anchor { min-height:30px; }
+.inbox-nav-state { flex:none; }
+.inbox-nav-state .inbox-state { margin:0; font-size:14px; }
+.inbox-read-more .page-outline { display:block; }
+.inbox-read-more .page-outline__rail,.inbox-read-more .page-outline__toggle { display:none; }
+@media(max-width:760px) {
+  .inbox-card-nav { gap:4px; flex-wrap:wrap; }
+  .inbox-nav-state { max-width:140px; }
+  .inbox-nav-state .inbox-state { padding:2px 4px; }
+}
+.inbox-comment-overlay { border:0; padding:0; margin:0; min-width:0; }
+
+/* Compact card (#221, 15 Nov): one quiet source line, a 20 px question, compact choices, Send always in the footer. */
+.inbox-document__source { align-items:center; flex-wrap:wrap; gap:4px 10px; font-size:14px; margin-bottom:6px; }
+.inbox-document__source>span:first-child { flex:0 1 auto; }
+.inbox-document__source>details { margin-left:auto; }
+.inbox-document__source>details[open] { flex-basis:100%; margin-left:0; }
+.inbox-state-anchor { min-height:0; display:inline-flex; }
+.inbox-document__source .inbox-state { padding:1px 6px; background:none; color:var(--text-3); }
+.inbox-document__source .inbox-state[data-blocking=true] { color:var(--accent); background:var(--accent-soft); }
+.inbox-stepper { flex-wrap:nowrap; gap:8px; margin-block:6px 10px; }
+.inbox-stepper__count { flex:none; min-width:30px; color:var(--text-2); font-weight:600; font-variant-numeric:tabular-nums; }
+.inbox-stepper>div { flex-basis:auto; gap:0; margin-right:auto; }
+.inbox-stepper>div>button { position:relative; width:18px; height:24px; padding:0; background:none; outline:0; }
+.inbox-stepper>div>button::before { content:""; position:absolute; left:5px; top:8px; width:8px; height:8px; background:var(--line-2); border-radius:var(--r-pane); }
+.inbox-stepper>div>button[data-state=draft]::before,.inbox-stepper>div>button[data-state=sent]::before { background:var(--text-2); }
+.inbox-stepper>div>button[aria-current]::before { background:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+.inbox-stepper button[aria-current],.inbox-stepper button[data-state=draft] { outline:0; }
+.inbox-stepper .inbox-stepper__move { flex:none; padding:4px 10px; min-height:28px; font-weight:400; background:var(--surface-muted); }
+.inbox-stepper .inbox-stepper__move:disabled { opacity:.45; cursor:default; }
+/* The question is never cut (#350, owner 17 Nov: a part title cut mid-sentence): it wraps, whatever its length. */
+.inbox-document .inbox-question { font:600 20px/1.35 var(--font-serif); margin-block:2px 6px; overflow-wrap:anywhere; text-wrap:pretty; }
+.inbox-context { margin-bottom:14px; font-size:14px; color:var(--text-2); line-height:1.5; }
+.inbox-context p { margin:2px 0; }
+.inbox-link-chip { display:inline-flex; align-items:center; gap:4px; padding:1px 8px; border-radius:var(--r-control); background:var(--surface-muted); color:var(--text); font-size:14px; text-decoration:none; white-space:nowrap; vertical-align:baseline; }
+.inbox-link-chip:hover { background:var(--press); }
+.inbox-document .qopts { display:flex; flex-wrap:wrap; gap:10px 8px; overflow:visible; padding-bottom:2px; }
+.inbox-document .qopts:has(.qopts__line) { flex-direction:column; gap:6px; }
+.inbox-document .qopts__item { display:flex; align-items:center; gap:8px; flex:0 1 auto; min-height:40px; padding:7px 14px; border-radius:var(--r-control); background:var(--surface-muted); text-align:left; }
+.inbox-document .qopts__item:hover { background:var(--press); }
+.inbox-document .qopts__main { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; min-width:0; }
+.inbox-document .qopts__label { font-size:15px; font-weight:600; }
+.inbox-document .qopts__line { font-size:14px; color:var(--text-2); }
+.inbox-document .qopts__item.is-checked { background:var(--accent-soft); outline:2px solid var(--accent); outline-offset:-2px; }
+.inbox-document .qopts__item.is-checked .qopts__label { color:var(--accent); }
+.inbox-document .qopts__item .kbd { margin-left:auto; }
+.inbox-document .inbox-note { margin-block:12px 4px; }
+.inbox-document .inbox-note textarea, .inbox-workspace .inbox-document .qform__text { min-height:40px; max-height:180px; padding:8px 12px; font-size:15px; line-height:1.4; resize:none; field-sizing:content; }
+.inbox-document .qpart__skip { margin-top:4px; }
+.inbox-actions .qform__bar { padding-right:84px; align-items:center; gap:10px; }
+.inbox-actions .qform__bar .qparts__status { display:flex; gap:8px; margin:0 0 0 auto; font-size:14px; color:var(--text-3); }
+.inbox-actions .qform__saved { margin-left:auto; font-size:14px; color:var(--text-3); }
+.inbox-actions .qform__bar:has(.qparts__status,.qform__saved) .qform__send { margin-left:0; }
+.inbox-actions .qform__bar:has(.qparts__status,.qform__saved) .qform__keys { margin-left:0; }
+.inbox-see-page { display:none; }
+
+/* A linked page sits beside the question at its own width, scaled to fit; only the page pane scrolls (#221). */
+.inbox-card-stage:has(.inbox-document--paned), .inbox-workspace .has-page .inbox-card-stage:has(.inbox-document--paned) { padding:16px 20px; }
+.inbox-workspace .inbox-cardbox:has(.inbox-document--paned) { max-width:none; }
+.inbox-document--paned { display:grid; grid-template-columns:minmax(320px,420px) minmax(0,1fr); gap:24px; align-items:start; padding-bottom:0; }
+.inbox-document--paned>*, .inbox-document--paned .inbox-document__question>*, .inbox-document--paned .qform>* { max-width:none; margin-inline:0; }
+.inbox-document--paned>.inbox-document__question { min-width:0; }
+.inbox-page-pane { --pane-top:66px; position:sticky; top:var(--pane-top); display:flex; flex-direction:column; min-width:0; height:calc(100dvh - max(var(--pane-top), var(--inbox-card-top, 0px)) - var(--inbox-actions-h, 72px) - 16px); overflow:hidden; background:var(--surface-muted); }
+.inbox-page-pane__head { flex:none; display:flex; align-items:center; gap:8px; padding:6px 8px 6px 12px; background:var(--surface-muted); border-bottom:1px solid var(--line); font-size:14px; }
+.inbox-page-pane__title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-2); font-weight:600; }
+.inbox-page-pane__head .inbox-link-chip { background:var(--bg); }
+.inbox-page-pane__close { display:none; }
+.inbox-page-pane__status { padding:16px; color:var(--text-3); font-size:14px; }
+/* The page at scale 1 (15 Nov feedback): only this box scrolls, down and sideways; a wide mock-up is never squeezed or clipped. */
+.inbox-page-pane__scroll { position:relative; flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.inbox-page-pane__scroll .pages-frame { display:block; border:0; }
+.inbox-page-pane__foot { flex:none; display:flex; flex-wrap:wrap; gap:8px; padding:8px 12px; }
+.inbox-page-pane__foot .inbox-comment-overlay { flex:1 0 100%; min-width:0; min-height:0; }
+.inbox-page-pane__foot .notes-margin { position:static; margin-top:0; border-left:0; border-top:0; padding:0; max-height:30vh; overflow:auto; flex-basis:100%; min-height:0; }
+@media(max-width:1099px) {
+  .inbox-document--paned { display:block; }
+  .inbox-see-page { display:inline-flex; min-height:36px; margin:0 0 12px; font-size:15px; }
+  .inbox-page-pane { display:none; }
+  .inbox-page-pane.is-open { display:flex; position:fixed; inset:0; z-index:200; height:auto; background:var(--bg); }
+  .inbox-page-pane.is-open .inbox-page-pane__head { background:var(--bg); padding-block:8px; }
+  .inbox-page-pane__close { display:inline-flex; }
+}
+@media(max-width:760px) {
+  .inbox-document .inbox-question { font-size:20px; }
+  .inbox-actions .qform__bar { padding-right:76px; }
+  .inbox-stepper .inbox-stepper__move { padding-inline:8px; }
+  .inbox-stepper>div { flex-basis:auto; }
+}
+.inbox-document .qpart button.qopts__item { width:auto; max-width:100%; }
+.inbox-document .qopts:has(.qopts__line) .qopts__item, .inbox-document .qpart .qopts:has(.qopts__line) button.qopts__item { width:100%; }
+.inbox-document .qpart .qopts { margin-bottom:0; }
+.inbox-document .qpart__show { display:none; }
+.inbox-document :is(.qpart__skip,.qopts__reveal,.inbox-talk__actions .btn,.inbox-talk__actions button) { font-size:14px; }
+.inbox-document .inbox-talk { margin-block:16px; padding-top:10px; }
+.inbox-page-pane__foot .btn { font-size:14px; }
+.inbox-actions .qform__send { white-space:nowrap; }
+@media(max-width:760px) {
+  .inbox-actions .qform__keys { display:none; }
+  .inbox-actions .qform__bar .qparts__status { flex-basis:100%; justify-content:flex-end; }
+  .inbox-workspace .inbox-actions .qform__send { flex:1 0 auto; }
+}
+.inbox-document .qopts { flex-direction:row; width:100%; }
+.inbox-document .qopts:has(.qopts__line) { flex-direction:column; }
+.inbox-document .qopts>legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.inbox-document label.qopts__item { position:relative; cursor:pointer; }
+.inbox-document label.qopts__item>input[type=radio] { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.inbox-document label.qopts__item:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+.inbox-actions .inbox-send-all { padding-right:84px; }
+@media(max-width:760px) { .inbox-actions .inbox-send-all { padding-right:76px; } }
+.inbox-document .qopts, .inbox-document .qpart .qopts { padding:0; background:none; border:0; box-shadow:none; }
+.inbox-document .inbox-note textarea, .inbox-workspace .inbox-document .qform__text { width:100%; box-sizing:border-box; }
+.inbox-document .inbox-note { display:block; width:100%; align-self:stretch; }
+
+/* One layout for every card (15 Nov feedback): the list is a narrow column beside any card, page or not.
+   The List / Card switch folds it and is remembered; the card never jumps between two layouts. */
+/* #425: the list's width is the one he dragged (`--column-size`, set by useColumnResize), bounded by the room left. */
+.inbox-workspace__body.is-docked { grid-template-columns:var(--column-size, 260px) minmax(0,1fr); }
+.inbox-list-toggle { display:inline-flex; align-items:center; gap:6px; }
+/* The footer keeps one size while he types: the saved state has a fixed slot and never wraps the bar. */
+.inbox-actions .qform__bar .qparts__status { flex:none; white-space:nowrap; }
+.inbox-actions .qform__bar .qparts__status>.muted, .inbox-actions .qform__saved { display:inline-block; min-width:9.5em; text-align:right; white-space:nowrap; }
+@media(max-width:760px) { .inbox-actions .qform__bar .qparts__status { flex:1 0 100%; } }
+/* The Send footer is fixed to the screen bottom (useFixedFooter): growing content above it never moves it. */
+.inbox-workspace>.inbox-actions { position:fixed; bottom:0; left:0; right:auto; width:100%; box-sizing:border-box; }
+.inbox-workspace { padding-bottom:var(--inbox-foot-h, 0px); }
+
+/* One identical card layout from 1100 px (owner, 15 Nov): the window never scrolls. The question is its own pane on
+   the left (fixed width, own scroll), the page or the context is the pane on the right (own scroll). Send stays in the
+   fixed footer. Moving between cards or clicking inside one changes no width and no position. */
+.inbox-page-pane--context { display:none; }
+@media(min-width:1100px) {
+  .inbox-workspace[data-detail=true] { flex:none; height:100dvh; max-height:100dvh; min-height:0; overflow:hidden; box-sizing:border-box; padding-bottom:var(--inbox-foot-h, 0px); }
+  .inbox-workspace[data-detail=true]>.inbox-workspace__body { flex:1; min-height:0; overflow:hidden; }
+  .inbox-workspace[data-detail=true]>.inbox-workspace__body.is-docked>.inbox { position:static; height:100%; max-height:none; overflow-y:auto; }
+  .inbox-workspace[data-detail=true] .inbox-card-pane { height:100%; min-height:0; overflow:hidden; }
+  .inbox-workspace[data-detail=true] .inbox-card-stage, .inbox-workspace[data-detail=true] .has-page .inbox-card-stage,
+  .inbox-workspace[data-detail=true] .inbox-card-stage:has(.inbox-document--paned) { flex:1; min-height:0; overflow:hidden; padding:0; }
+  .inbox-workspace[data-detail=true] .inbox-cardbox { height:100%; max-width:none; margin:0; }
+  .inbox-workspace[data-detail=true] .inbox-cardbox>:not(.inbox-document) { padding:24px; }
+  .inbox-document--paned { height:100%; display:grid; grid-template-columns:400px minmax(0,1fr); gap:0; padding:0; align-items:stretch; }
+  .inbox-document--paned>.inbox-document__question { height:100%; min-height:0; overflow-y:auto; overscroll-behavior:contain; box-sizing:border-box; padding:16px 20px 44px; border-right:1px solid var(--line-2); background:var(--bg); }
+  .inbox-document--paned .inbox-page-pane { position:relative; top:auto; height:100%; }
+  .inbox-page-pane--context { display:flex; }
+  .inbox-see-page { display:none; }
+}
+.inbox-context-pane { padding:24px 28px; font-size:16px; line-height:1.6; color:var(--text); }
+.inbox-context-pane>p { margin:0 0 12px; max-width:68ch; }
+/* Choices read as separate cards: label first, its consequence under it. */
+.inbox-document .qopts__item { border:1px solid var(--line-2); }
+/* #537: system/components.css drops the bottom border of the last option (a list separator); here every option is a bordered button. */
+:root .inbox-document .qopts:not(.qcompare) > .qopts__item:last-child { border-bottom:1px solid var(--line-2); }
+.inbox-document .qopts:has(.qopts__line) .qopts__item { align-items:flex-start; padding:10px 14px; }
+.inbox-document .qopts:has(.qopts__line) .qopts__main { flex-direction:column; align-items:flex-start; row-gap:2px; }
+.inbox-document .qopts__item.is-checked { border-color:var(--accent); }
+/* Room after the page, so a region at its very bottom can still sit in the middle of the pane. */
+.inbox-page-pane__scroll:has(.pages-frame)::after { content:""; display:block; height:45dvh; }
+/* From 1100 px the footer is one row of one fixed height: the card's Send on the left, "Send all" beside it, room for
+   the assistant button. It shows even when the card has nothing to send, so the panes above never change height. */
+@media(min-width:1100px) {
+  .inbox-workspace[data-detail=true]>.inbox-actions, .inbox-workspace[data-detail=true]>.inbox-actions:has(>div:empty):not(:has(.inbox-send-all)) {
+    display:flex; align-items:center; gap:16px; height:60px; box-sizing:border-box; padding:0 84px 0 28px; overflow:hidden; }
+  .inbox-workspace[data-detail=true]>.inbox-actions>div:first-child { flex:1; min-width:0; }
+  .inbox-workspace[data-detail=true]>.inbox-actions .qform__bar { flex-wrap:nowrap; padding:0; margin:0; }
+  .inbox-workspace[data-detail=true]>.inbox-actions .inbox-send-all { flex:none; flex-wrap:nowrap; padding:0 0 0 16px; border:0; border-left:1px solid var(--line); }
+  .inbox-workspace[data-detail=true]>.inbox-actions .inbox-send-all>span { flex:none; white-space:nowrap; }
+  .inbox-workspace[data-detail=true]>.inbox-actions .inbox-send-all [role=alert] { display:none; }
+}
+/* One Inbox shell (15 Nov): every tab has this header, the same tabs in the same order with the same quiet counts,
+   and its content starts at the same left edge. */
+.inbox-shell .inbox-toolbar__controls { min-height:36px; }
+.inbox-shell .inbox-toolbar__controls:empty { visibility:hidden; }
+.inbox-shell .inbox-tab { display:inline-flex; align-items:center; gap:6px; }
+.inbox-shell .inbox-tab__count { min-width:0; padding:0; margin:0; background:none; color:var(--text-3); font-size:14px; font-weight:500; font-variant-numeric:tabular-nums; }
+.inbox-shell .inbox-tab[aria-current] .inbox-tab__count { color:var(--accent); }
+.inbox-workspace__body>.inbox-done { margin:0; }
+.inbox-workspace[data-view=mail] .inbox-mail { flex:1; min-width:0; }
+.inbox-workspace>.inbox-focus { flex:none; padding:8px 24px 12px; border-bottom:1px solid var(--line); }
+/* The source line is always one row: the asker's name can arrive late (a raw session id first), and a wrapped line
+   that shrinks when it arrives moved the question and the options under his pointer (guard, 15 Nov). */
+.inbox-document__source { flex-wrap:nowrap; min-height:24px; }
+.inbox-document__source>span:first-child { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.inbox-document__source>.inbox-state-anchor, .inbox-document__source>details>summary { flex:none; white-space:nowrap; }
+.inbox-document__source:has(>details[open]) { flex-wrap:wrap; }
+/* #274: a card without a page keeps the same right pane, filled with its ticket, the agent's last message, or
+   "This question has no page". Same tone as the question column, so it never reads as a large empty grey box. */
+.inbox-page-pane--context, .inbox-page-pane--context .inbox-page-pane__head { background:var(--bg); }
+.inbox-page-pane--context .inbox-page-pane__head .inbox-link-chip { background:var(--surface-muted); }
+.inbox-side { max-width:none; }
+/* #384: text keeps a reading measure; a figure or a real object uses the pane's whole width (a 520 px pane at 1440 px,
+   about 1650 px at 2000 px), at scale 1. */
+.inbox-side :where(.md, p, h2, h3, .qsteps, .qcode, .qfallback, .inbox-side__report) { max-width:640px; }
+.inbox-side>* { margin:0 0 12px; }
+.inbox-side .inbox-side__meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; color:var(--text-2); }
+.inbox-side .inbox-side__meta a { color:inherit; }
+.inbox-side .inbox-side__state { padding:1px 8px; border-radius:var(--r-control); background:var(--surface-muted); color:var(--text); font-size:14px; }
+.inbox-side .inbox-side__title { font-size:20px; line-height:1.35; font-weight:600; margin-bottom:16px; }
+.inbox-side .inbox-side__line { font-size:15px; color:var(--text-2); }
+.inbox-side .inbox-side__report { padding:16px 18px; background:var(--surface-muted); border-radius:var(--r-control); }
+.inbox-side .inbox-side__report h3 { margin:0 0 8px; font-size:14px; font-weight:600; color:var(--text-2); }
+.inbox-side .inbox-side__report h3 span { font-weight:400; }
+.inbox-side .inbox-side__report>.md>:last-child, .inbox-side .inbox-side__report>p:last-child { margin-bottom:0; }
+.inbox-side .inbox-side__prs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; padding:0; list-style:none; font-size:14px; }
+.inbox-side .inbox-side__prs .inbox-link-chip { background:var(--bg); }
+.inbox-side .md { font-size:15px; }
+.inbox-side .inbox-side__none { font-size:16px; font-weight:600; }
+.inbox-side .inbox-side__quiet { font-size:14px; color:var(--text-3); }
+/* #350: a practice question's home, one quiet line above the question: "Programme · lesson · recalls · 6 min". */
+.inbox-document .inbox-course { margin:4px 0 2px; font-size:14px; line-height:1.45; color:var(--text-2); overflow-wrap:anywhere; }
+/* #350: the right pane of a card without a page holds its own context first, then its ticket. */
+.inbox-side .inbox-side__own>* { margin:0 0 12px; }
+.inbox-side .inbox-side__own .inbox-course { margin:0 0 16px; font-size:15px; color:var(--text-2); }
+.inbox-side .inbox-side__ticket { margin-top:24px; padding-top:16px; border-top:1px solid var(--line); }
+/* #367 (owner, 17 Nov): the question on the left, the picture of the question on screen on the right, at the pane's width.
+   A card with no picture, no page, no context block and no ticket has no pane: the question takes the width. Its left
+   edge and its top stay where they are on every card. */
+@media(min-width:1100px) {
+  .inbox-document--paned[data-pane=none] { grid-template-columns:minmax(0,1fr); }
+  .inbox-document--paned[data-pane=none]>.inbox-document__question { border-right:0; }
+  .inbox-document--paned[data-pane=none]>.inbox-document__question>* { max-width:720px; }
+  /* #595: a study (document.decision) uses the card's width for its columns; the text above it keeps its measure. */
+  .inbox-document--paned[data-pane=none]>.inbox-document__question>.qform:has(>.decision-card) { max-width:1100px; }
+  /* On a card with parts, the source line and the stepper keep the width they have beside a pane: Details, the dots,
+     Previous and Next never move when a part without a picture widens the column. */
+  .inbox-document--paned>.inbox-document__question:has(>.inbox-stepper)>:is(.inbox-document__source,.inbox-stepper),
+  .inbox-document--paned[data-pane=none]>.inbox-document__question:has(>.inbox-stepper)>:is(.inbox-document__source,.inbox-stepper) { max-width:calc(400px - 2 * 20px - 1px); }
+}
+.inbox-side__picture { margin:0 0 24px; min-width:0; }
+.inbox-side__picture .inbox-picture { display:grid; gap:16px; min-width:0; }
+/* The pane header already says the figure's title: the figure does not say it twice. */
+.inbox-side__picture[data-titled] .card-content>.decision-bars:first-child>figcaption:first-child,
+.inbox-side__picture[data-titled] .card-content>.cscene:first-child>.cscene__caption { display:none; }
+.inbox-side .inbox-side__after { margin-top:24px; padding-top:16px; border-top:1px solid var(--line); }
+/* Below 1100 px, and beside a page, the picture sits right under the options. */
+.inbox-document .inbox-document__question .inbox-picture { display:grid; gap:12px; margin-block:16px 4px; min-width:0; }
+.inbox-document .inbox-document__question .inbox-free-content { margin-block:12px 4px; }
+/* #367 follow-up: from 761 to 1099 px the sidebar takes 252 px, and the footer's one row did not fit on a card with parts:
+   « Send answer » ran past the window at 900 px. The parts status stacks on two short lines, the ⌘↵ hint hides (as on a
+   phone), and the row may wrap as a last resort, Send kept on the right. Send stays inside the window and clear of the
+   assistant button. */
+@media(min-width:761px) and (max-width:1099px) {
+  .inbox-workspace .inbox-actions .qform__bar { flex-wrap:wrap; row-gap:6px; }
+  .inbox-workspace .inbox-actions .qform__bar:has(.qparts__status) .qform__keys { display:none; }
+  .inbox-workspace .inbox-actions .qform__bar .qparts__status { flex-direction:column; align-items:flex-end; gap:0; line-height:1.3; }
+  .inbox-workspace .inbox-actions .qform__bar:has(.qparts__status) .qform__send { margin-left:auto; }
+}
+/* #367 follow-up: a page the card names that failed to load. One quiet line under the context, never a pane of its own. */
+.inbox-document .inbox-dead-link { margin:8px 0 0; font-size:14px; color:var(--text-3); }
+.inbox-document .inbox-dead-link a { color:var(--text-2); }
+/* #384: a part's own context, beside that part only; the card's context, when there is one, follows under a rule. */
+.inbox-side .inbox-side__part>* { margin:0 0 12px; }
+.inbox-side .inbox-side__part:has(+ *) { padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+.inbox-document .inbox-document__question .inbox-part-context { display:grid; gap:10px; margin-block:12px 4px; }
+
+/* #398: beside an open card the list is narrow; a title wraps to two lines before it is cut. */
+.inbox-workspace__body.is-docked .qrow__title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow:hidden; }
+/* #398: an empty chip links the chips that hold his owed cards. */
+.inbox-chip-elsewhere { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0; font-size:15px; }
+.inbox-chip-elsewhere a { padding:6px 10px; color:var(--text-2); }
+/* #398, second Sol pass. Beside an open card, a ticket chip and the row's source line wrap to two lines before they
+   are cut. On the card, the source line takes its own row of exactly two lines (the state and Details follow on the
+   next row): it shows twice as much text and its height never changes when the asker's name arrives late. */
+/* Third Sol pass: the ticket chip is one flow of text (the number, then the title continuing on the next lines), never
+   cut: it takes the lines it needs in the 212 px column. */
+.inbox-workspace__body.is-docked .qrow .wticket { display:block; width:fit-content; max-width:100%; box-sizing:border-box; }
+.inbox-workspace__body.is-docked .qrow .wticket__num { margin-right:5px; }
+.inbox-workspace__body.is-docked .qrow .wticket__title { display:inline; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+.inbox-workspace__body.is-docked .qrow__agent { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.inbox-document__source { flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 8px; min-height:28px; margin-bottom:8px; }
+.inbox-document__source>.inbox-document__by { flex:1 1 auto; min-width:0; display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 6px; line-height:1.4; height:auto; overflow:visible; }
+.inbox-document__meta-right { flex:none; display:inline-flex; align-items:center; gap:8px; margin-left:auto; }
+.inbox-document__meta-right>details[open] { position:relative; }
+.inbox-document__source:has(details[open])>.inbox-document__meta-right { flex-basis:100%; flex-wrap:wrap; }
+.inbox-document__source:has(details[open]) details[open] { flex-basis:100%; }
+.inbox-sender-badge { display:inline-flex; align-items:center; gap:6px; padding:2px 9px 2px 7px; border-radius:999px; background:var(--surface-muted); border:1px solid var(--line); color:var(--text); font-size:14px; font-weight:600; white-space:nowrap; }
+.inbox-sender-badge[data-provider="gemini"] .provider-glyph { color:#60a5fa; }
+.inbox-sender-badge[data-provider="claude"] .provider-glyph { color:#e07b53; }
+.inbox-sender-badge[data-provider="codex"] .provider-glyph { color:#34d399; }
+.inbox-document__subject, .inbox-document__time { color:var(--text-3); font-size:14px; white-space:nowrap; }
+.inbox-inline-code { font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size:0.86em; font-weight:500; padding:1px 6px; border-radius:5px; background:var(--surface-muted); border:1px solid var(--line); color:var(--text); overflow-wrap:anywhere; }
+.inbox-document .inbox-question .inbox-inline-code { font-size:0.82em; padding:1px 7px; vertical-align:baseline; }
+.inbox-document .qopts__item .kbd { flex:none; align-self:flex-start; margin-top:2px; margin-left:auto; }
+/* #398: the quiet count of blocking decisions on the « Decisions » chip (its tooltip says where they are). */
+/* Third Sol pass: the count is its own small link, after the chip: it opens the first blocking decision, and its label
+   shows beside it on hover and on keyboard focus. */
+.inbox-focus .inbox-focus__blocked { position:relative; margin-left:-4px; padding:4px 8px; color:var(--text-3); font-size:14px; font-weight:400; font-variant-numeric:tabular-nums; text-decoration:none; }
+.inbox-focus .inbox-focus__blocked:hover, .inbox-focus .inbox-focus__blocked:focus-visible { color:var(--text); }
+.inbox-focus .inbox-focus__blocked:hover::after, .inbox-focus .inbox-focus__blocked:focus-visible::after { content:attr(data-label); position:absolute; left:0; top:calc(100% + 4px); z-index:40;
+  padding:4px 8px; white-space:nowrap; font-size:14px; color:var(--text); background:var(--surface-raised); box-shadow:0 0 0 1px var(--line-2); border-radius:var(--r-sm); }
+.inbox-receipt__dest [aria-disabled="true"] { opacity:.65; cursor:wait; }
+.inbox-receipt__dest .qdest-stuck__note { margin:0; padding-left:22px; font-size:14px; color:var(--text-3); }
+/* #463: options side by side. One column per option, one row per dimension; every column keeps one width, so a click
+   selects and nothing moves. A narrow column scrolls the table sideways inside itself, never the window. */
+.inbox-document .qopts.qcompare { display:block; min-width:0; }
+.qcompare__scroll { overflow:hidden; }
+.qcompare__table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:8px 0; font-size:15px; }
+.qcompare__table .qcompare__dim { width:8rem; padding:10px 0; text-align:left; vertical-align:top; color:var(--text-2); font-size:14px; font-weight:600; }
+.qcompare__table thead th { padding:0 0 4px; vertical-align:bottom; font-weight:inherit; text-align:left; }
+.inbox-document .qcompare .qopts__item { width:100%; box-sizing:border-box; }
+.qcompare__table td { padding:10px 12px; vertical-align:top; background:var(--surface-muted); color:var(--text); overflow-wrap:anywhere; }
+.qcompare__table tbody tr+tr :is(td,th) { border-top:1px solid var(--line); }
+.qcompare__table td[data-chosen] { background:var(--accent-soft); }
+.qcompare__table .qopts__rec { margin:0; }
+.qcompare__none { color:var(--text-3); }
+/* #492: under the width the columns need (OptionsCompare.columnsNeed), one block per option: its label, then label: value lines. */
+.qcompare__stack { display:grid; gap:12px; min-width:0; }
+.qcompare__block { display:grid; gap:6px; min-width:0; padding-bottom:4px; }
+.qcompare__block[data-chosen] .qcompare__facts { background:var(--accent-soft); }
+.qcompare__facts { display:grid; gap:8px; margin:0; padding:10px 12px; background:var(--surface-muted); font-size:15px; }
+.qcompare__facts>div { display:grid; gap:2px; min-width:0; }
+.qcompare__facts dt { color:var(--text-2); font-size:14px; font-weight:600; }
+.qcompare__facts dd { margin:0; color:var(--text); overflow-wrap:anywhere; }
+.qcompare__block .qopts__item, .qcompare__table .qopts__item { min-width:0; }
+.qcompare__block .qopts__label, .qcompare__table .qopts__label { overflow-wrap:anywhere; }
+.qcompare__table td { overflow-wrap:anywhere; }
+/* #463: feedback on the form of a card, apart from the answer; the agent's reply and the rule it fixed sit under it. */
+.inbox-feedback { display:grid; gap:12px; padding-block:12px; font-size:15px; }
+.inbox-feedback__thread { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+.inbox-feedback__thread>li { display:grid; gap:4px; padding:10px 12px; background:var(--surface-muted); }
+.inbox-feedback__his { margin:0; color:var(--text); }
+.inbox-feedback__reply { margin:0; color:var(--text-2); }
+.inbox-feedback__rule { display:block; color:var(--text-3); font-size:14px; }
+.inbox-feedback__waiting,.inbox-feedback__count { margin:0; color:var(--text-3); font-size:14px; }
+.inbox-feedback__form { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.inbox-feedback__form textarea { flex:1 1 240px; min-width:0; font-size:15px; }
+.inbox-toolbar__standard a { color:inherit; text-decoration:underline; text-decoration-color:var(--line-2); text-underline-offset:3px; }
+.inbox-toolbar__standard a:hover { color:var(--text); }
+.qcompare__table thead td { background:none; }
+.qcompare__table .qopts__rec { display:inline; -webkit-box-decoration-break:clone; box-decoration-break:clone; line-height:1.6; }
+
+/* #519: from 1100 px the right pane takes all the width the card has left. The soft shape caps `.inbox-cardbox` at 1100 px
+   with one more class than the card's own `max-width:none` (0,4,0 against 0,3,0): the pane stopped at 700 px, with an
+   empty band at the right. The cap stays for the other layouts; the card in the Inbox detail view has none. The question
+   column (400 px) and the list keep their width and x; only the pane grows. An option scene or a figure grows with the
+   pane up to 1200 px, then stays centred on the pane's background; a linked page lays out at the pane's width. */
+@media(min-width:1100px) {
+  .inbox-workspace[data-detail=true] .inbox-cardbox, :root[data-shape=soft] .inbox-workspace[data-detail=true] .inbox-cardbox,
+  :root[data-shape=soft] .inbox-workspace .inbox-cardbox:has(.inbox-document--paned) { max-width:none; }
+  .inbox-context-pane>.inbox-side__picture { max-width:1200px; margin-inline:auto; }
+}
+.qform__note-needed { font-size:14px; color:var(--text-2); }
+
+/* ── Inbox Visual Engine: Live Visual Stage & Auto-Synthesized Visual Decision Matrix ── */
+.inbox-visual-stage { display:flex; flex-direction:column; border:1px solid var(--line-2); border-radius:var(--r-md, 10px); background:var(--surface); overflow:hidden; }
+.inbox-visual-stage .cscene { padding:14px 16px; }
+.inbox-visual-stage .cscene__caption { display:none; }
+.ivm-stage-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--surface-muted); }
+.ivm-stage-bar__caption { font-size:14px; font-weight:600; color:var(--text-2); }
+.ivm-stage-bar__pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-left:auto; }
+.ivm-stage-bar__pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid var(--line-2); background:var(--bg); color:var(--text-2); font-size:14px; font-weight:500; cursor:pointer; transition:border-color 120ms ease, background 120ms ease, color 120ms ease; }
+.ivm-stage-bar__pill:hover { border-color:var(--accent); color:var(--text); }
+.ivm-stage-bar__pill.is-active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:600; }
+.ivm-stage-bar__num { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:4px; background:var(--surface-muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.ivm-stage-bar__pill.is-active .ivm-stage-bar__num { background:var(--accent); color:var(--on-accent, #fff); }
+
+.ivm { display:flex; flex-direction:column; gap:18px; min-width:0; }
+.ivm--compact { gap:12px; }
+.ivm__context { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }
+.ivm__ctx-card { display:flex; flex-direction:column; gap:5px; padding:12px 14px; border-radius:var(--r-md, 10px); background:var(--surface-muted); border:1px solid var(--line); }
+.ivm__ctx-card--why { border-color:var(--line-2); }
+.ivm__ctx-card--now { border-color:var(--line); }
+.ivm__kicker { display:block; font-size:14px; font-weight:600; color:var(--text-3); }
+.ivm__ctx-text { margin:0; font-size:14px; line-height:1.5; color:var(--text); }
+
+.ivm__section { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.ivm__section-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 12px; }
+.ivm__hint { font-size:14px; color:var(--text-3); }
+.ivm__grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; align-items:stretch; }
+.ivm__card { display:flex; flex-direction:column; gap:10px; padding:14px 16px; border-radius:var(--r-md, 10px); border:1px solid var(--line-2); background:var(--surface); color:var(--text); text-align:left; font:inherit; cursor:pointer; transition:border-color 140ms ease, background 140ms ease, box-shadow 140ms ease; }
+.ivm__card:hover, .ivm__card.is-previewed { border-color:var(--accent); background:color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+.ivm__card.is-selected { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+.ivm__card[aria-disabled="true"] { cursor:default; }
+.ivm__card-head { display:flex; align-items:flex-start; gap:8px; width:100%; }
+.ivm__key { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 5px; border-radius:5px; border:1px solid var(--line-2); background:var(--surface-muted); color:var(--text-2); font-family:var(--mono, monospace); font-size:14px; font-weight:600; }
+.ivm__card.is-selected .ivm__key { border-color:var(--accent); background:var(--accent); color:var(--on-accent, #fff); }
+.ivm__card-title { flex:1; min-width:0; font-size:15px; font-weight:600; line-height:1.35; color:var(--text); overflow-wrap:anywhere; }
+.ivm__card.is-selected .ivm__card-title { color:var(--accent); }
+.ivm__badge { flex:none; display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap; }
+.ivm__badge--selected { background:var(--accent); color:var(--on-accent, #fff); }
+.ivm__badge--preview { background:var(--surface-muted); color:var(--accent); border:1px solid var(--accent); }
+.ivm__impact { margin:0; font-size:14px; line-height:1.5; color:var(--text-2); overflow-wrap:anywhere; }
+.ivm__cost { margin:0; font-size:14px; color:var(--text-3); }
+.ivm__cost span { font-weight:600; color:var(--text-2); }
+
+.ivm__metrics { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+.ivm__metric { display:flex; flex-direction:column; gap:1px; padding:6px 10px; border-radius:8px; background:var(--surface-muted); border:1px solid var(--line); min-width:96px; }
+.ivm__metric--good { background:var(--live-soft, rgba(22,163,74,0.12)); border-color:color-mix(in srgb, var(--live, #22c55e) 35%, var(--line)); }
+.ivm__metric--warn { background:var(--caution-soft, rgba(217,119,6,0.12)); border-color:color-mix(in srgb, var(--caution, #f59e0b) 35%, var(--line)); }
+.ivm__metric--bad { background:var(--danger-soft, rgba(220,38,38,0.12)); border-color:color-mix(in srgb, var(--danger, #ef4444) 35%, var(--line)); }
+.ivm__metric-label { font-size:14px; color:var(--text-3); line-height:1.25; }
+.ivm__metric-value { display:inline-flex; align-items:baseline; gap:6px; font-size:15px; font-weight:700; color:var(--text); font-variant-numeric:tabular-nums; }
+.ivm__metric--good .ivm__metric-value { color:var(--live-ink, #16a34a); }
+.ivm__metric--warn .ivm__metric-value { color:var(--caution-ink, #d97706); }
+.ivm__metric--bad .ivm__metric-value { color:var(--danger-ink, #dc2626); }
+.ivm__metric-delta { font-size:14px; font-weight:600; opacity:0.85; }
+
+.ivm__tradeoffs { display:flex; flex-direction:column; gap:5px; padding-top:6px; border-top:1px solid var(--line); }
+.ivm__pill { display:flex; align-items:flex-start; gap:6px; font-size:14px; line-height:1.4; }
+.ivm__pill svg { flex:none; margin-top:4px; }
+.ivm__pill--pro { color:var(--live-ink, #22c55e); }
+.ivm__pill--pro span { color:var(--text-2); }
+.ivm__pill--con { color:var(--danger-ink, #ef4444); }
+.ivm__pill--con span { color:var(--text-2); }
+
+.inbox-side__ref-kicker { margin-bottom:10px; }
+.card-ref__doc { max-height:260px; overflow-y:auto; padding-right:4px; }
+.card-ref__more { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--bg); border:1px solid var(--line); color:var(--text-3); font-size:14px; margin:4px 0; }
+.card-ref__private-note { margin:0; padding:10px 12px; border-radius:8px; background:var(--bg); border:1px dashed var(--line-2); color:var(--text-2); font-size:14px; }

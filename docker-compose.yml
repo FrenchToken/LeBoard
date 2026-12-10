@@ -1,0 +1,40 @@
+services:
+  master-board:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: master-board:saas
+    container_name: master-board
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      MB_AUTH_MODE: oauth
+      MB_HOST: 0.0.0.0
+      PORT: 47831
+      MASTER_BOARD_DATA_DIR: /data
+      MB_TRUST_PROXY: ${MB_TRUST_PROXY:-1}
+      MB_DEV_AUTH: ${MB_DEV_AUTH:-0}
+    ports:
+      # Bind to loopback when terminating TLS with Caddy or Nginx on the same host.
+      # Change to "47831:47831" if exposing directly behind a cloud load balancer.
+      - "127.0.0.1:47831:47831"
+    volumes:
+      - master_board_data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:47831/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  master_board_data:
+    driver: local

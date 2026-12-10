@@ -1,0 +1,894 @@
+/* ── 100x Agentic Artifact Interaction: Zero-Scroll Contextual Portal & Epistemic Badges ── */
+
+.aportal-topbar {
+  height: 40px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  margin: 0 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control, 8px);
+  position: sticky;
+  top: calc(var(--ndoc-notice-h, 0px) + 6px);
+  z-index: 18;
+  box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.14);
+}
+
+.aportal-topbar__left,
+.aportal-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.aportal-ver-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 600 11.5px/1.3 var(--mono, ui-monospace, monospace);
+  background: var(--surface-muted);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.aportal-ver-badge.is-updated {
+  border-color: var(--live);
+  background: var(--live-soft);
+}
+
+.aportal-async-slot {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  max-width: 340px;
+}
+
+.aportal-async-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aportal-async-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 550;
+  border: 1px solid var(--line-2);
+  background: var(--surface-muted);
+  color: var(--ink);
+  white-space: nowrap;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aportal-async-pill.is-running {
+  color: var(--ink-2);
+}
+
+.aportal-async-pill.is-ready {
+  cursor: pointer;
+  border-color: var(--caution);
+  background: var(--caution-soft);
+  color: var(--ink);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.aportal-async-pill.is-ready:hover {
+  border-color: var(--accent);
+}
+
+.aportal-dot-spin {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--accent);
+  animation: aportalSpin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.aportal-dot-warn {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--caution);
+  flex-shrink: 0;
+}
+
+.aportal-dot-ok {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+  flex-shrink: 0;
+}
+
+@keyframes aportalSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Split Layout inside NativeReader: Scale 1 Side Stage beside Reading Column ── */
+/* Step the inner Contents column aside while the Portal is open so the reading column keeps full comfortable measure. */
+.ndoc.is-side.has-portal-open {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.ndoc.is-side.has-portal-open > .ndoc__side {
+  display: none !important;
+}
+
+.ndoc__layout.has-portal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(350px, 0.96fr);
+  gap: 20px;
+  align-items: start;
+  position: relative;
+}
+
+.ndoc__layout.has-portal .ndoc__article > *,
+.ndoc__layout.has-portal .ndoc-section > * {
+  margin-inline: 0;
+}
+
+.aportal-tether {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.aportal-stage {
+  position: sticky;
+  top: calc(var(--ndoc-notice-h, 0px) + 54px);
+  max-height: calc(100vh - var(--ndoc-notice-h, 0px) - 72px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px 16px 76px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: calc(var(--r-control, 8px) + 4px);
+  box-shadow: 0 18px 46px -22px rgba(15, 23, 42, 0.28);
+  z-index: 26;
+  scrollbar-width: thin;
+}
+
+.aportal-stage__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aportal-stage__badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aportal-stage__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.aportal-epistemic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.aportal-epistemic--sketch {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+.aportal-epistemic--measured {
+  background: var(--live-soft);
+  color: var(--live);
+  border-color: color-mix(in srgb, var(--live) 34%, transparent);
+}
+
+.aportal-epistemic--verify {
+  background: var(--caution-soft);
+  color: var(--caution);
+  border-color: color-mix(in srgb, var(--caution) 38%, transparent);
+}
+
+.aportal-epistemic--contradicts {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+}
+
+.aportal-epistemic__sub {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.aportal-stage__title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.aportal-stage__sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+
+/* ── Origin quote + inline "Voir en contexte" (never scrolls main column) ── */
+.aportal-origin {
+  padding: 9px 11px;
+  border-radius: var(--r-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aportal-origin--version {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.aportal-origin__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aportal-origin__quote {
+  color: var(--ink-2);
+  font-style: italic;
+  line-height: 1.45;
+  border-left: 2px solid var(--line-2);
+  padding-left: 8px;
+}
+
+.aportal-origin__context {
+  padding-top: 7px;
+  border-top: 1px dashed var(--line-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.aportal-origin__ctx-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* ── Interactive Chalkboard Sketch (INT8) ── */
+.aportal-chalk {
+  padding: 11px 12px;
+  border-radius: var(--r-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.aportal-chalk__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.aportal-chalk__slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.aportal-chalk__slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.aportal-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aportal-kv {
+  padding: 8px 10px;
+  border-radius: var(--r-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+.aportal-kv__k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.aportal-kv__v {
+  margin-top: 2px;
+  font: 700 13.5px/1.25 var(--mono, ui-monospace, monospace);
+  color: var(--ink);
+}
+
+.aportal-kv__v.is-good { color: var(--live); }
+.aportal-kv__v.is-warn { color: var(--caution); }
+.aportal-kv__v.is-bad { color: var(--danger); }
+
+/* ── Measured Comparison Grid ── */
+.aportal-cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aportal-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.aportal-cmp-card {
+  border-radius: var(--r-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.aportal-cmp-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #111318;
+  overflow: hidden;
+}
+
+.aportal-cmp-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aportal-cmp-bbox {
+  position: absolute;
+  border: 1.5px solid #10b981;
+  background: rgba(16, 185, 129, 0.16);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.aportal-cmp-meta {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+}
+
+.aportal-cmp-mono {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  word-break: break-all;
+}
+
+.aportal-finding {
+  padding: 10px 12px;
+  border-radius: var(--r-control, 8px);
+  border: 1px solid color-mix(in srgb, var(--caution) 28%, var(--line));
+  background: var(--caution-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ── Recompose Diff Tabs (strikethrough ONLY here, never in main reading) ── */
+.aportal-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-control, 8px);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  align-self: flex-start;
+}
+
+.aportal-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.aportal-tab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.aportal-recomp-block {
+  padding: 10px 12px;
+  border-radius: var(--r-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  font-size: 12.5px;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.aportal-recomp-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+}
+
+.aportal-diff-del {
+  text-decoration: line-through;
+  background: var(--danger-soft);
+  color: var(--ink-2);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.aportal-diff-add {
+  background: var(--live-soft);
+  color: var(--ink);
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 550;
+}
+
+.aportal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.aportal-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 500 11px/1.3 var(--mono, ui-monospace, monospace);
+  color: var(--ink-3);
+}
+
+.aportal-probes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aportal-probe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-control, 8px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.aportal-probe-row:hover {
+  border-color: var(--accent);
+}
+
+.aportal-focus-flash {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.aportal-just-updated {
+  box-shadow: 0 0 0 2px var(--live);
+  border-radius: 8px;
+  transition: box-shadow 350ms ease;
+}
+
+/* ── Narrow screens & phones (< 900px): dedicated full-screen Stage view, Escape restores exact scroll ── */
+@media (max-width: 899px) {
+  .ndoc__layout.has-portal {
+    display: block;
+  }
+
+  .aportal-tether {
+    display: none;
+  }
+
+  .aportal-stage {
+    position: fixed;
+    inset: 10px;
+    top: 10px;
+    max-height: none;
+    height: calc(100vh - 20px);
+    z-index: 9520;
+    border-radius: 14px;
+  }
+
+  .aportal-cmp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aportal-kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Semantic Lasso Figure Overlay (pixel -> obsId[] in 0 ms) ── */
+.semfig {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: calc(var(--r-control, 8px) + 2px);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+.semfig__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.semfig__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.semfig__head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.semfig__mono {
+  font: 500 11px/1.2 var(--mono, ui-monospace, monospace);
+  color: var(--ink-3);
+}
+
+.semfig__stage {
+  position: relative;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: var(--r-control, 8px);
+  overflow: hidden;
+}
+
+.semfig__img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  pointer-events: none;
+}
+
+.semfig__region {
+  position: absolute;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+  pointer-events: none;
+}
+
+.semfig__region.is-selected {
+  border-color: var(--live);
+  background: color-mix(in srgb, var(--live) 14%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--live) 35%, transparent);
+}
+
+.semfig__tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--live);
+  color: #fff;
+  font: 650 11px/1.25 var(--mono, ui-monospace, monospace);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.semfig__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.semfig__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.semfig__status {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.semfig__status code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.semfig__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Google Docs Inline Strikethrough Rewrite Traces (~~avant~~ -> après + permanent feedback) ── */
+.rwt-inline {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: calc(var(--r-control, 8px) + 2px);
+  border: 1px solid var(--line-2);
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.rwt-inline__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rwt-inline__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--live-soft);
+  color: var(--live-ink);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.rwt-inline__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rwt-inline__feedback {
+  font-size: 12px;
+  color: var(--ink-2);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.rwt-inline__diff {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.rwt-inline__before,
+.rwt-inline__after {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rwt-inline__tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+
+.rwt-inline__after ins {
+  text-decoration: none;
+}
+
+/* Multi-pass agent edit tokens (Pass 1 = emerald, Pass 2 = true blue, Pass 3+ = amber)
+   Every badge text/bg pair is calibrated >= 5.5:1 (WCAG AA >= 4.5:1) in both light and dark themes. */
+:root {
+  --rwt-p1-ink: #14532d;
+  --rwt-p1-line: #15803d;
+  --rwt-p1-bg: rgba(21, 128, 61, 0.11);
+  --rwt-p2-ink: #1e40af;
+  --rwt-p2-line: #2563eb;
+  --rwt-p2-bg: rgba(37, 99, 235, 0.11);
+  --rwt-p3-ink: #78350f;
+  --rwt-p3-line: #b45309;
+  --rwt-p3-bg: rgba(180, 83, 9, 0.11);
+}
+:root[data-theme="dark"] {
+  --rwt-p1-ink: #86efac;
+  --rwt-p1-line: #34d399;
+  --rwt-p1-bg: rgba(52, 211, 153, 0.15);
+  --rwt-p2-ink: #93c5fd;
+  --rwt-p2-line: #60a5fa;
+  --rwt-p2-bg: rgba(96, 165, 250, 0.15);
+  --rwt-p3-ink: #fcd34d;
+  --rwt-p3-line: #f59e0b;
+  --rwt-p3-bg: rgba(245, 158, 11, 0.15);
+}
+
+.rwt-inline--pass-1 {
+  border-color: color-mix(in srgb, var(--rwt-p1-line) 45%, var(--line));
+}
+.rwt-inline--pass-1 .rwt-inline__badge {
+  background: var(--rwt-p1-bg);
+  color: var(--rwt-p1-ink);
+}
+.rwt-inline--pass-1 .aportal-diff-add {
+  background: var(--rwt-p1-bg);
+  border-left: 2px solid var(--rwt-p1-line);
+}
+
+.rwt-inline--pass-2 {
+  border-color: color-mix(in srgb, var(--rwt-p2-line) 45%, var(--line));
+}
+.rwt-inline--pass-2 .rwt-inline__badge {
+  background: var(--rwt-p2-bg);
+  color: var(--rwt-p2-ink);
+}
+.rwt-inline--pass-2 .aportal-diff-add {
+  background: var(--rwt-p2-bg);
+  border-left: 2px solid var(--rwt-p2-line);
+}
+
+.rwt-inline--pass-3 {
+  border-color: color-mix(in srgb, var(--rwt-p3-line) 45%, var(--line));
+}
+.rwt-inline--pass-3 .rwt-inline__badge {
+  background: var(--rwt-p3-bg);
+  color: var(--rwt-p3-ink);
+}
+.rwt-inline--pass-3 .aportal-diff-add {
+  background: var(--rwt-p3-bg);
+  border-left: 2px solid var(--rwt-p3-line);
+}
+
+.rwt-inline__diff .md--doc > :first-child { margin-top: 0; }
+.rwt-inline__diff .md--doc > :last-child { margin-bottom: 0; }
+.rwt-inline__before .aportal-diff-del .md--doc,
+.rwt-inline__before .aportal-diff-del .md--doc p {
+  text-decoration: line-through;
+}
+
+/* Live streaming caret while fresh agent rewrite types in */
+.rwt-inline__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: rwt-blink 640ms steps(1) infinite;
+}
+@keyframes rwt-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rwt-inline__caret { animation: none; }
+}
+
+/* Subtle left-edge pass indicator on accepted native blocks, editable editor paragraphs, captions, and asides */
+.ndoc-block[data-rewrite-pass],
+.ndoc-aside[data-rewrite-pass] {
+  position: relative;
+  padding-left: 12px;
+  margin-left: -12px;
+  border-left: 2.5px solid var(--rwt-p1-line);
+}
+.ndoc-block[data-rewrite-pass="2"],
+.ndoc-aside[data-rewrite-pass="2"] {
+  border-left-color: var(--rwt-p2-line);
+}
+.ndoc-block[data-rewrite-pass="3"],
+.ndoc-aside[data-rewrite-pass="3"] {
+  border-left-color: var(--rwt-p3-line);
+}
+
+/* Non-error answer box inside Circle menu when Clicky answers without editing */
+.clicky-circle-menu__answer {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  max-height: 160px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+
+

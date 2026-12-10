@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(./**)",
+      "Edit(./**)",
+      "Bash(node ../bin/board-courses *)",
+      "Skill"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,111 @@
+/* Who works on which ticket: one colour per status, always beside its words. */
+:root {
+  --work-working: var(--ink-2); --work-working-ink: var(--ink-2);
+  --work-you: var(--ink-2); --work-you-ink: var(--ink-2); --work-you-bg: var(--surface-muted); --work-you-line: var(--ink-2);
+  --work-waiting: var(--ink-2); --work-waiting-ink: var(--ink-2);
+  --work-blocked: var(--ink-2); --work-blocked-ink: var(--ink-2);
+  --work-idle: #a39f97; --work-idle-ink: var(--ink-3);
+}
+:root[data-theme="dark"] {
+  --work-working: var(--ink-2); --work-working-ink: var(--ink-2);
+  --work-you: var(--ink-2); --work-you-ink: var(--ink-2); --work-you-bg: var(--surface-muted); --work-you-line: var(--ink-2);
+  --work-waiting: var(--ink-2); --work-waiting-ink: var(--ink-2);
+  --work-blocked: var(--ink-2); --work-blocked-ink: var(--ink-2);
+  --work-idle: #8d887f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --work-working: var(--ink-2); --work-working-ink: var(--ink-2);
+    --work-you: var(--ink-2); --work-you-ink: var(--ink-2); --work-you-bg: var(--surface-muted); --work-you-line: var(--ink-2);
+    --work-waiting: var(--ink-2); --work-waiting-ink: var(--ink-2);
+    --work-blocked: var(--ink-2); --work-blocked-ink: var(--ink-2);
+    --work-idle: #8d887f;
+  }
+}
+
+.wdot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: var(--r-sm); background: var(--work-idle); }
+.wdot--working { background: var(--work-working); }
+.wdot--needs-owner { background: var(--work-you); }
+.wdot--waiting-agent { background: var(--work-waiting); }
+.wdot--blocked { background: var(--work-blocked); }
+.wdot--unknown { background: transparent; border: 2px dashed var(--work-idle); box-sizing: border-box; }
+
+.wink--working { color: var(--work-working-ink); }
+.wink--needs-owner { color: var(--work-you-ink); }
+.wink--waiting-agent { color: var(--work-waiting-ink); }
+.wink--blocked { color: var(--work-blocked-ink); }
+.wink--idle, .wink--unknown { color: var(--work-idle-ink); }
+
+/* Agent rows: on a board card and in the ticket sheet. */
+.wagents { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.wagent { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.wagent__open { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 6px; margin: 0 -6px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.wagent__open:hover { background: var(--hover); }
+.wagent__open:disabled { cursor: default; }
+.wagent__text { min-width: 0; display: flex; flex-direction: column; }
+.wagent__name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wagent__status { font-size: 14px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.wagent__answer { flex: 0 0 auto; border: 1px solid var(--work-you-line); background: var(--work-you-bg); color: var(--work-you-ink); font-weight: 600; }
+.wagents__more { font-size: 14px; color: var(--ink-3); padding: 2px 0; }
+
+/* Filter bar above the board. */
+.wbar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 4px; }
+.wbar__chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.wbar__chip:hover { background: var(--hover); }
+.wbar__chip[aria-pressed="true"] { border-color: var(--ink-3); box-shadow: 0 0 0 1px var(--ink-3); }
+.wbar__chip strong { font-weight: 650; }
+.wbar__clear { font-size: 14px; color: var(--ink-3); }
+
+/* Ticket sheet sections. */
+.wsheet { display: flex; flex-direction: column; gap: 22px; margin-top: 22px; }
+.wsheet__section { display: flex; flex-direction: column; gap: 8px; }
+.wsheet__head { margin: 0; font-size: 17px; font-weight: 600; }
+.wsheet__quiet { margin: 0; font-size: 14px; color: var(--ink-3); line-height: 1.5; }
+.wcard { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.wcard--needs-owner { border-color: var(--work-you-line); background: var(--work-you-bg); }
+.wcard__top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.wcard__name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wcard__meta { font-size: 14px; color: var(--ink-3); }
+.wcard__status { font-size: 15px; line-height: 1.45; }
+.wcard__ask { font-size: 15px; line-height: 1.5; }
+.wcard__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wended { font-size: 14px; color: var(--ink-3); }
+.wended > summary { cursor: pointer; padding: 4px 0; }
+.wended__row { display: flex; align-items: center; gap: 8px; padding: 6px 0 0 4px; }
+.wlist { display: flex; flex-direction: column; }
+.wlist__row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; margin: 0 -8px; border: 0; border-radius: var(--r-sm); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; text-decoration: none; }
+.wlist__row:hover { background: var(--hover); }
+.wlist__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wlist__title { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wlist__meta { font-size: 14px; color: var(--ink-3); }
+.wlist__side { flex: 0 0 auto; font-size: 14px; color: var(--ink-3); }
+.wrelated { padding-top: 14px; border-top: 1px solid var(--line); }
+.wrelated .wsheet__head { font-size: 15px; color: var(--ink-2); }
+
+/* Ticket chip on an Inbox row; agent ticket line. */
+.wticket { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; font-size: 14px; color: var(--ink-2); padding: 1px 9px; border: 1px solid var(--line); border-radius: var(--r-sm); text-decoration: none; }
+.wticket:hover { background: var(--hover); }
+.wticket__num { font-family: var(--font-mono); }
+.wticket__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Owner assigns an agent from the ticket sheet. */
+.wassign__open { align-self: flex-start; }
+.wassign { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); }
+.wassign__field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-3); }
+.wassign__field select { font: inherit; font-size: 15px; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); }
+
+.wmini { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* A family is a main agent and its sub-agents: one colour bar on the left, the same on every view. */
+.wfam { position: relative; }
+.wagent.wfam { flex-wrap: wrap; padding-left: 8px; border-left: 1px solid var(--family); }
+.wcard.wfam { border-left: 1px solid var(--family); }
+.wfamily { flex-basis: 100%; padding: 0 0 4px 24px; font-size: 14px; font-weight: 500; text-decoration: none; }
+.wcard .wfamily { padding: 0; }
+.wfamily:hover { text-decoration: underline; }
+
+.wbar__all { align-self: center; margin-left: 4px; color: var(--ink-2); font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
+.wbar__all:hover { color: var(--ink); }
+
+/* Defer off-screen layout/paint for long card lists. */
+.wcard { content-visibility: auto; contain-intrinsic-size: auto 96px; }

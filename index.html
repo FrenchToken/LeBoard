@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>LeBoard</title>
+    <!-- The page's own colour before its code arrives, so a dark board never flashes light (values from src/styles/app.css). -->
+    <style>
+      html { background: #f5f4f0; }
+      @media (prefers-color-scheme: dark) { html { background: #1c1b19; } }
+      html[data-theme="light"] { background: #f5f4f0; }
+      html[data-theme="dark"] { background: #1c1b19; }
+    </style>
+    <!-- The theme you chose, applied before the first paint; the same rule as src/lib/theme.ts, which applies it again. -->
+    <script>
+      try {
+        var choice = localStorage.getItem('master-board.theme');
+        document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+          ? choice
+          : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var shape = localStorage.getItem('master-board:shape');
+        document.documentElement.dataset.shape = ['square', 'sharp', 'soft'].includes(shape) ? shape : 'square';
+      } catch (error) { /* Storage unavailable: the CSS above follows the system. */ }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,298 @@
+/* Sleek zero-chrome-at-rest Bottom-Center Spotlight Voice & Agents bar */
+
+.clicky-spot-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 620;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(640px, calc(100vw - 24px));
+  pointer-events: none;
+  animation: clickySpotIn 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes clickySpotIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.clicky-spot__caption {
+  pointer-events: auto;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--glass-strong, var(--surface));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line-strong, var(--line));
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clicky-spot__caption.is-error {
+  background: var(--danger-soft);
+  color: var(--danger-ink, #b91c1c);
+  border-color: color-mix(in srgb, var(--danger, #dc2626) 40%, transparent);
+}
+
+.clicky-spot {
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 4px 6px 4px 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-solid, var(--surface)) 92%, transparent);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--line-strong, var(--line));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .18), 0 1px 0 rgba(255, 255, 255, .06) inset;
+  color: var(--ink);
+  font-family: var(--font, inherit);
+}
+
+.clicky-spot.is-listening,
+.clicky-spot.is-speaking {
+  border-color: color-mix(in srgb, var(--accent, #0ea5e9) 55%, var(--line-strong, var(--line)));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .20), 0 0 0 2px color-mix(in srgb, var(--accent, #0ea5e9) 22%, transparent);
+}
+
+.clicky-spot__mic {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-muted, var(--hover));
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 580;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.clicky-spot__mic:hover {
+  background: var(--hover);
+}
+
+.clicky-spot__mic.is-listening {
+  background: #059669;
+  color: #ffffff;
+}
+
+.clicky-spot__mic.is-speaking {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.clicky-spot__mic.is-connecting,
+.clicky-spot__mic.is-thinking {
+  background: color-mix(in srgb, var(--accent, #0ea5e9) 18%, var(--surface));
+  color: var(--ink);
+}
+
+.clicky-spot__wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 16px;
+}
+
+.clicky-spot__wave i {
+  display: block;
+  width: 2.5px;
+  min-height: 5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 90ms ease;
+}
+
+.clicky-spot__form {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.clicky-spot__input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.clicky-spot__input::placeholder {
+  color: var(--ink-3);
+}
+
+.clicky-spot__input:focus {
+  outline: none;
+}
+
+.clicky-spot__sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  flex: none;
+}
+
+.clicky-spot__chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 540;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clicky-spot__chip:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.clicky-spot__chip kbd {
+  font: inherit;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  padding-left: 2px;
+}
+
+.clicky-spot__icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.clicky-spot__icon-btn:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.clicky-spot__icon-btn.is-send {
+  background: var(--accent, #0ea5e9);
+  color: #ffffff;
+}
+
+.clicky-spot__icon-btn.is-stop:hover {
+  background: rgba(239, 68, 68, .16);
+  color: #dc2626;
+}
+
+/* Quiet sidebar launcher active state */
+.sidebar__clicky.is-live {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent, #0ea5e9) 12%, transparent);
+}
+
+.sidebar__clicky.is-live > svg {
+  color: #10b981;
+}
+
+.sidebar__clicky-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, .24);
+  flex: none;
+}
+
+/* Keep Spotlight clear of the full-screen Companion sheet's bottom Send button when live voice stays open on phone. */
+body:has(.cdock--narrow) .clicky-spot-wrap {
+  top: 56px;
+  bottom: auto;
+}
+
+@media (max-width: 860px) {
+  .sidebar__search.sidebar__clicky {
+    height: 44px;
+    min-width: 44px;
+    width: 44px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .clicky-spot-wrap {
+    bottom: 12px;
+    width: calc(100vw - 16px);
+  }
+  .clicky-spot {
+    height: 54px;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .clicky-spot__input {
+    height: 44px;
+    font-size: 16px;
+  }
+  .clicky-spot__chip kbd,
+  .clicky-spot__status {
+    display: none;
+  }
+  .clicky-spot__mic {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 11px;
+  }
+  .clicky-spot__chip {
+    height: 44px;
+    padding: 0 10px;
+  }
+  .clicky-spot__icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 460px) {
+  .clicky-spot__icon-btn.is-secondary {
+    display: none;
+  }
+}

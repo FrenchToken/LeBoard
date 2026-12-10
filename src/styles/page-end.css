@@ -1,0 +1,58 @@
+/* The end of a page or a document: Read, understood or not, a last comment. Hairlines only, nothing under 14 px. */
+.pend { width: min(760px, 100% - 32px); margin: 40px auto 56px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; font-size: 15px; color: var(--ink); }
+/* In a document the end follows the reading measure, like its footer. */
+.ndoc .pend { width: 100%; max-width: var(--measure); margin: 48px 0 0; }
+.ndoc:not(.is-wide) .pend { margin-inline: auto; }
+.pend__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.pend__rate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pend__ask { color: var(--ink-3); font-size: 15px; margin-right: 2px; }
+
+.pend-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; font: inherit; font-size: 14px; line-height: 1; border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color .12s var(--ease), border-color .12s var(--ease); }
+.pend-btn:hover:not(:disabled) { background: var(--hover); }
+.pend-btn:focus-visible, .pend-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pend-btn:disabled { opacity: .45; cursor: default; }
+.pend-btn.is-on { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.pend-read svg { opacity: .55; }
+.pend-read.is-on svg { opacity: 1; }
+.pend-btn--quiet { border-color: transparent; background: transparent; color: var(--ink-2); padding: 0 8px; }
+.pend-btn--quiet:hover:not(:disabled) { color: var(--ink); }
+.pend-btn--primary { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.pend-btn--primary:hover:not(:disabled) { background: var(--ink-2); border-color: var(--ink-2); }
+
+.pend__label { margin: 0; font-size: 15px; color: var(--ink-2); }
+.pend__where { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pend__quote { margin: 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-2); font-size: 15px; line-height: 1.5; max-width: 100%; }
+.pend__line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.pend__line .over-limit { flex: 1 0 100%; margin: 0; }
+.pend__line input { flex: 1; min-width: 0; height: 36px; padding: 0 12px; font: inherit; font-size: 15px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); }
+.pend__line input:focus { outline: none; border-color: var(--focus); }
+.pend__saved { font-size: 14px; color: var(--ink-3); }
+
+.pend__comment { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.pend__comment textarea { font: inherit; font-size: 15px; line-height: 1.5; padding: 8px 12px; min-height: 64px; resize: vertical; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); }
+.pend__comment textarea:focus { outline: none; border-color: var(--focus); }
+.pend__actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.pend__comments { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.pend__item { padding: 10px 0; border-top: 1px solid var(--line); }
+.pend__text { margin: 0 0 4px; white-space: pre-wrap; line-height: 1.5; }
+.pend-link { margin-left: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--focus); cursor: pointer; }
+.pend-link:hover { text-decoration: underline; }
+
+.pend__meta { margin: 0; font-size: 14px; color: var(--ink-3); }
+.pend__note { margin: 4px 0 0; font-size: 14px; color: var(--ink-3); }
+.pend__error { margin: 0; font-size: 14px; color: var(--danger-ink); }
+
+/* While he looks for the passage he lost. */
+.pend-pickbar { position: fixed; z-index: 60; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 14px; font-size: 15px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: var(--r-sm); box-shadow: var(--shadow-pop); }
+.pend-pickbar svg { flex: none; color: var(--ink-3); }
+.pend-picking .ndoc__article .ndoc-block, .pend-picking .ndoc__article .ndoc-h { cursor: pointer; }
+.pend-pick-hover { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--r-sm); }
+
+@media (max-width: 560px) {
+  .pend__ask { flex-basis: 100%; }
+  .pend__actions { justify-content: stretch; }
+  .pend__actions .pend-btn { flex: 1; justify-content: center; }
+  .pend-pickbar { border-radius: var(--r); bottom: 12px; }
+}

@@ -1,0 +1,160 @@
+/* Shared primitives. No view-specific layout rules belong here. */
+body { font: 400 var(--fs-body)/1.47 var(--font); letter-spacing: var(--track-text); }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent-soft); }
+::view-transition-group(*) { animation-duration: 200ms; animation-timing-function: var(--ease); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; mix-blend-mode: normal; }
+.system-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: 36px; }
+.system-segmented { position: relative; display: inline-flex; max-width: 100%; padding: 2px; border: 0; border-radius: var(--r-md); }
+.system-segmented__lens { position: absolute; inset-block: 2px; left: 0; background: var(--press); border-radius: var(--r-sm); pointer-events: none;
+  transition: transform var(--d-2) var(--ease), width var(--d-2) var(--ease); }
+.system-segmented > button { position: relative; z-index: 1; flex: 1; border: 0; min-height: 32px; padding: 4px 12px; background: transparent; color: var(--text-2); font-size: var(--fs-call); white-space: nowrap; border-radius: var(--r-sm); }
+.system-segmented > button[aria-checked="true"] { color: var(--text); }
+.system-card { padding: 16px; border: 0; border-radius: var(--r-lg); background: var(--surface); color: var(--text); }
+.system-card.is-selected { background: var(--accent-soft); box-shadow: inset 2px 0 var(--accent); }
+.system-card__title { font-size: var(--fs-head); line-height: 1.4; font-weight: 600; }
+.system-card__meta { font-size: var(--fs-cap); color: var(--text-3); }
+.system-pane { position: relative; min-width: 0; min-height: 0; border-left: var(--pane-line); background: var(--bg); }
+.system-menu, .cmenu, .dialog { color: var(--text); background: var(--surface-solid); border: 0; border-radius: var(--r-lg); box-shadow: var(--shadow-pop); }
+:root[data-shape="soft"] :is(.system-menu, .cmenu, .dialog) { background: var(--glass-strong); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+:root[data-shape="soft"] .system-toolbar { padding: 4px; border-radius: var(--r-lg); background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+:root[data-shape="soft"] .system-pane { margin: 10px; border-radius: var(--r-xl); background: var(--glass-strong); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+/* Existing shared objects adopt straight edges; avatars and labels have no project colour. */
+.avatar { background: var(--surface-muted); color: var(--text-2); border: 0; border-radius: var(--r-sm); min-width: 24px; min-height: 24px; font-size: var(--fs-cap); }
+.chip__dot { display: none; }
+:is(.chip, .tag, .badge, .pchip, .nav__badge, .state-dot, .nav__dot) { border-radius: var(--r-sm); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+:is(.state-dot, .nav__dot, .source__dot, .mainagents-line__dot, .routine__dot) { border-radius: 0; }
+:root[data-shape="soft"] .sheet { margin: 10px; border: 0; border-radius: var(--r-xl); background: var(--glass-strong); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+
+:is(.chip, .tag) { min-height: 24px; height: auto; line-height: 1.4; padding-block: 2px; }
+
+/* Tone separates objects; hairlines separate the regions containing them. */
+body { font-variant-numeric: tabular-nums; }
+h1, .view__title, .dialog__title { letter-spacing: var(--track-display); }
+:root :is(.btn, .icon-btn, .select, .search, .input, .shell-display, .system-segmented) {
+  border-color: transparent; box-shadow: none; background: var(--surface-muted);
+  transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+:root :is(.btn--ghost, .icon-btn) { background: transparent; }
+:root :is(.btn, .icon-btn, .shell-display):hover:not(:disabled) { background: var(--press); }
+:root .btn--primary { background: var(--text); color: var(--bg); }
+:root .btn--primary:hover:not(:disabled) { background: var(--text-2); }
+:root :is(input:not([type=checkbox], [type=radio], [type=range]), textarea) {
+  border-color: transparent; border-radius: var(--r-md); box-shadow: none; background: var(--surface-muted); color: var(--text);
+}
+input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
+:root textarea { resize: none; }
+:root textarea:is(:hover, :focus):not(.notes-editor__title, .notes-editor__text, .composer__input--grow) { resize: vertical; }
+:root :is(.chip, .tag, .pchip, .badge) { border-color: transparent; background: transparent; color: var(--text-2); box-shadow: none; }
+:root :is(.system-card, .today-now-card, .today-zone, .work-card, .work-todo, .qrow, .small-card, .qcard, .focus-band, .cal-mini) { border-color: transparent; box-shadow: none; }
+:root :is(.system-card, .work-card, .work-todo, .small-card, .qcard) { background: var(--surface); }
+:root :is(.system-card, .work-card, .work-todo):hover { background: color-mix(in srgb, var(--surface) 80%, var(--surface-raised)); }
+:root :is(.system-menu, .cmenu, .dialog, [role=tooltip]) {
+  border-color: transparent; background: var(--glass-strong); backdrop-filter: blur(12px); box-shadow: var(--shadow-pop);
+}
+.dialog[open] { animation: system-dialog-in var(--d-2) var(--ease); }
+.dialog::backdrop { background: rgb(0 0 0 / .32); backdrop-filter: blur(3px); }
+@keyframes system-dialog-in { from { opacity: 0; } to { opacity: 1; } }
+* { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: var(--r-sm); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.system-select { display: inline-flex; min-width: 0; max-width: 100%; vertical-align: middle; }
+.system-select__trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; max-width: 100%; min-height: 32px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: var(--surface-muted); color: var(--text); font: inherit; font-size: var(--fs-cap); text-align: left; cursor: pointer; transition: background var(--d-1) var(--ease); }
+.system-select__trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.system-select__trigger > svg { flex: none; color: var(--text-2); }
+.system-select__trigger:hover:not(:disabled), .system-select__trigger[aria-expanded=true] { background: var(--press); }
+.system-select__trigger:disabled { cursor: default; opacity: .55; }
+.system-select__menu { position: fixed; inset: auto; margin: 0; padding: 4px; max-width: calc(100vw - 16px); overflow: auto; font-size: var(--fs-cap); }
+.system-select__menu:popover-open { display: block; }
+.system-select__option { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 34px; padding: 7px 8px; border-radius: var(--r-sm); color: var(--text-2); cursor: pointer; }
+.system-select__option[aria-selected=true] { color: var(--text); font-weight: 500; }
+.system-select__option.is-active { background: var(--press); color: var(--text); }
+.system-select__option[aria-disabled=true] { opacity: .5; cursor: default; }
+.system-select__group { padding: 10px 8px 4px; color: var(--text-3); font-size: var(--fs-cap); }
+:root .private-group { display: flex; flex-direction: row; align-items: center; gap: 6px; grid-column: 1 / -1; min-height: 28px; padding: 4px 8px; border: 0; white-space: nowrap; overflow-wrap: normal; color: var(--text-3); font: 400 var(--fs-cap)/1.4 var(--font); }
+.private-group button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.private-group button:hover { color: var(--text); }
+.private-group svg { flex: none; width: 13px; height: 13px; }
+.source-notice { display: flex; align-items: center; gap: 8px; padding: 6px 16px; color: var(--text-2); font-size: var(--fs-cap); }
+.source-notice details { min-width: 0; flex: 1; }
+.source-notice summary { cursor: pointer; }
+.source-notice p { margin-top: 8px; color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } }
+:root .qopts { gap: 0; background: var(--surface-muted); border-radius: var(--r-md); overflow: hidden; }
+:root .qopts__item { border: 0; border-bottom: 1px solid var(--line); background: transparent; box-shadow: none; transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease); }
+:root .qopts__item:last-child { border-bottom: 0; }
+:root .qopts__item:hover, .qopts__item.is-checked { background: var(--press); box-shadow: none; }
+:root .qopts__radio { border-radius: var(--r-sm); }
+:root .system-select__trigger { background-image: none; }
+:root .qopts__item.is-checked > input[type=radio] { appearance: none; width: 14px; height: 14px; border: 0; background: var(--text); border-radius: var(--r-sm); }
+:root .qopts__item.is-checked > input[type=radio]::after { content: ''; display: block; width: 4px; height: 7px; margin: 2px 5px; border: solid var(--bg); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+:root .private-group button { white-space: nowrap; }
+:root button.qopts__item::after { content: ''; flex: none; width: 14px; height: 14px; margin-left: auto; }
+:root button.qopts__item.is-checked::after { content: '✓'; color: var(--text); }
+.source-notice summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root .qopts legend { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text-2); }
+
+:root :is(.notes-editor__title, .notes-editor__text) { background: transparent; }
+
+/* A single shape choice governs every touch target. Structure stays flush. */
+:root :is(button, input, textarea, [role=combobox], .chip, .tag, .pchip, .badge, .system-segmented, .library-table__row, .qrow, .crow__line) { border-radius: var(--r-control); }
+:root :is(.system-card, .work-card, .work-todo, .small-card, .qcard, .today-now-card, .dialog) { border-radius: var(--r-card); }
+:root :is(.system-menu, .cmenu, .move__menu, .nav__more-list, [role=tooltip]) { border-radius: var(--r-control); }
+:root:not([data-shape=soft]) :is(.sidebar, .system-pane, .sheet) { margin: 0; border-radius: var(--r-pane); }
+/* Topic and scope filters read as text in Library and wherever the same facets appear. */
+:root .alibrary__chip { border: 0; background: transparent; box-shadow: none; padding: 4px 2px; color: var(--text-2); }
+:root .alibrary__chip:hover { color: var(--text); background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+:root .alibrary__chip[aria-pressed=true] { color: var(--text); background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+:root .alibrary__chip[aria-pressed=true] span { opacity: 1; }
+.alib-sources__topics { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
+
+/* #152: the Work page's anatomy is the Board's anatomy. Shared parts here; each page adopts them in system/pages.css.
+   Page title: serif, then one meta line. Filters: chips in view, not menus. Rows: one line on a white surface.
+   Depth: tone and a soft shadow, never a raw border. */
+.page-title { margin: 0; font: 500 var(--fs-page)/1.1 var(--font-title); letter-spacing: -.01em; color: var(--text); }
+.page-meta { margin: 8px 0 0; color: var(--text-3); font-size: 15px; }
+/* Segmented control: a toned track and a raised white choice (Work's area filter and view switch). */
+:root .system-segmented { background: var(--press); gap: 2px; }
+.system-segmented__lens { background: var(--surface); box-shadow: var(--shadow-1); }
+.system-segmented > button[aria-checked="true"] { font-weight: 500; }
+.system-segmented > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.system-segmented__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+/* Chips: one line, scroll sideways on a phone. */
+.sys-chips { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px; }
+.sys-chips::-webkit-scrollbar { display: none; }
+.sys-chip { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 5px 10px; border: 1px solid transparent; border-radius: var(--r-control);
+  background: none; color: var(--text-2); font: 15px var(--font); white-space: nowrap; cursor: pointer; }
+.sys-chip:hover { background: var(--hover); }
+.sys-chip.is-on, .sys-chip[aria-pressed="true"], .sys-chip[aria-checked="true"], .sys-chip[aria-selected="true"], .sys-chip[aria-current] {
+  background: var(--surface); border-color: var(--line-2); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+.sys-chip__count { font-size: 14px; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
+/* Group head and rows (Work's List). */
+.sys-group-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--w-top); background: var(--surface-muted); color: var(--text-2); font-size: 15px; }
+.sys-rows { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-1); }
+.sys-group-head + .sys-rows { border-radius: var(--w-bottom); }
+.sys-row { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-top: 1px solid var(--line); font-size: 16px; color: var(--text); }
+.sys-rows > .sys-row:first-child { border-top: 0; }
+.sys-row:hover { background: var(--lane); }
+/* A strip: a white band with a soft lift (Work's agents strip). */
+.sys-strip { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-2); min-width: 0; }
+/* Private rows: one bounded, striped row like Work's private row, never a lone floating marker. Stays at most 32 px. */
+:root .private-group { border-radius: var(--r-control); background: repeating-linear-gradient(135deg, var(--lane) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* #418: an install hold that cannot be confirmed stops the routines: one red line on Today and Workflows. */
+.install-blocked { margin: 0 0 16px; padding: 10px 14px; border-radius: var(--r-control); background: var(--danger-soft); color: var(--danger-ink); font-size: 14px; line-height: 1.45; }
+.install-blocked code { font-size: 14px; background: transparent; color: inherit; font-weight: 600; }
+
+/* Never draw a boxed card inside a card (Today NowCard, Inbox workspace). */
+:root .today-now-card .qcard,
+:root .today-now-card .qopts,
+:root .inbox-workspace .qpage__read .qcard {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}

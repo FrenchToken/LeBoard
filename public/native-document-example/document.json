@@ -1,0 +1,80 @@
+{
+  "schema": "master-board.document/1",
+  "lang": "en",
+  "lead": "Databases promise that a committed change survives a crash. The write-ahead log is how most of them keep that promise.",
+  "blocks": [
+    { "type": "heading", "id": "the-promise", "level": 2, "text": "The promise" },
+    {
+      "type": "text",
+      "id": "promise-text",
+      "markdown": "When a database says **committed**, it means the change will still be there after a power cut. Writing every data page to disk on each commit would be slow: pages are large and scattered.\n\nInstead, the database appends a small record of the change to one sequential file, the *log*, and makes only that durable before answering."
+    },
+    {
+      "type": "image",
+      "id": "wal-diagram",
+      "src": "media/wal-diagram.svg",
+      "width": 960,
+      "height": 420,
+      "alt": "A change goes first to the log on disk, then to the page cache in memory; pages reach disk later, at a checkpoint.",
+      "caption": "Log first, pages later.",
+      "wide": true
+    },
+    { "type": "heading", "id": "order", "level": 2, "text": "Why the order matters" },
+    {
+      "type": "text",
+      "id": "order-text",
+      "markdown": "The rule has one line: **no data page reaches disk before the log entry that describes it.**\n\n| Step | Where | Durable? |\n| --- | --- | --- |\n| Append log entry | log file | yes, after `fsync` |\n| Change page | memory | no |\n| Write page | data file | later |\n\nA crash can happen between any two steps. Because the log is always ahead, recovery can read it and *redo* what the pages are missing."
+    },
+    { "type": "question", "id": "q-why-first", "questionId": "wal-why-first" },
+    { "type": "heading", "id": "worked-reversed", "level": 3, "text": "Worked case: the order reversed", "requiresFeedbackFor": "wal-why-first" },
+    {
+      "type": "text",
+      "id": "worked-reversed-text",
+      "requiresFeedbackFor": "wal-why-first",
+      "markdown": "Suppose page A is written, then the process stops before log entry #1 is durable.\n\n1. On restart, the log has no entry for A's change.\n2. Recovery can't tell whether the change belonged to a committed transaction.\n3. It can neither redo nor undo it: the data is now inconsistent.\n\nWith the log first, step 1 always finds the entry, and replay decides."
+    },
+    { "type": "heading", "id": "recovery", "level": 2, "text": "Recovery, step by step" },
+    {
+      "type": "text",
+      "id": "recovery-text",
+      "markdown": "After a crash, recovery reads the log from the last checkpoint and *redoes* every logged change a page is missing. Try it below: only changes that reached the log come back. The [static version of the figure](asset:media/replay-static.svg) shows one finished run; [why the order matters](#s-order) explains the rule behind it."
+    },
+    {
+      "type": "interactive",
+      "id": "replay-figure",
+      "entry": "figure/index.html",
+      "title": "Replay a log after a crash",
+      "minHeight": 260,
+      "maxHeight": 560,
+      "aspect": 1.8,
+      "caption": "Write a few changes, crash, then recover: only logged changes come back.",
+      "fallback": {
+        "text": "Three changes are written to the log; the second page write is lost in a crash. Replaying the log restores all three values.",
+        "image": "media/replay-static.svg",
+        "width": 960,
+        "height": 420
+      }
+    },
+    { "type": "heading", "id": "checkpoints", "level": 2, "text": "Keeping the log short" },
+    { "type": "heading", "id": "checkpoint-cost", "level": 3, "text": "What a checkpoint does" },
+    {
+      "type": "text",
+      "id": "checkpoint-text",
+      "markdown": "A log that grows forever makes recovery slow. A **checkpoint** writes dirty pages to disk and records how far the log has been applied.\n\n- Entries before that point are no longer needed for redo.\n- Entries after it, or for transactions still open, must stay."
+    },
+    {
+      "type": "original",
+      "id": "lsn-formula",
+      "reason": "math",
+      "text": "redo_start = min(checkpoint_lsn, oldest_dirty_page_lsn)"
+    },
+    { "type": "question", "id": "q-checkpoint", "questionId": "wal-checkpoint" },
+    { "type": "heading", "id": "together", "level": 2, "text": "Putting it together", "requiresFeedbackFor": ["wal-why-first", "wal-checkpoint"] },
+    {
+      "type": "text",
+      "id": "together-text",
+      "requiresFeedbackFor": ["wal-why-first", "wal-checkpoint"],
+      "markdown": "Both answers describe one contract between the log and the pages:\n\n- **Before** a page is written, its log entry is durable, so redo is always possible.\n- **After** a checkpoint, entries whose pages are durable are no longer needed, so the log stays short.\n\nRecovery time depends on how much log lies after the last checkpoint, not on the size of the database."
+    }
+  ]
+}

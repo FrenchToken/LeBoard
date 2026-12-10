@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replay a log after a crash</title>
+  <link rel="stylesheet" href="figure.css">
+</head>
+<body>
+  <main data-board-figure class="fig">
+    <div class="fig__controls" role="group" aria-labelledby="fig-controls">
+      <span id="fig-controls" class="fig__label"></span>
+      <button type="button" data-action="write"></button>
+      <button type="button" data-action="crash"></button>
+      <button type="button" data-action="recover"></button>
+      <button type="button" data-action="reset" class="is-quiet"></button>
+    </div>
+    <div class="fig__cols">
+      <section aria-labelledby="fig-log-title"><h2 id="fig-log-title"></h2><ol id="fig-log" class="fig__list"></ol></section>
+      <section aria-labelledby="fig-pages-title"><h2 id="fig-pages-title"></h2><ul id="fig-pages" class="fig__list"></ul></section>
+    </div>
+    <p id="fig-status" class="fig__status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="board-figure.js"></script>
+  <script src="figure.js"></script>
+</body>
+</html>

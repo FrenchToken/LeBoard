@@ -1,0 +1,1 @@
+{ "schema": "master-board.document/1", "lang": "en", "lead": "A sample.", "blocks": [ { "type": "heading", "id": "one", "level": 2, "text": "One" }, { "type": "text", "id": "one-text", "markdown": "A sample paragraph." } ] }

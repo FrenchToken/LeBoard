@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "axes": [
+    {
+      "id": "harness",
+      "label": { "fr": "Harness et agents", "en": "Harness and agents" },
+      "skills": ["core:agent-loop", "agents:prompts-tools", "agents:multi-agent", "agents:sandboxing", "agents:observability"]
+    },
+    {
+      "id": "systems-design",
+      "label": { "fr": "Conception de systèmes", "en": "System design" },
+      "skills": ["core:system-design", "core:product-framing", "research:taste", "systems:kubernetes"]
+    },
+    {
+      "id": "ml-systems",
+      "label": { "fr": "Systèmes ML : GPU, parallélisme et inférence", "en": "ML systems: GPUs, parallelism and inference" },
+      "skills": ["systems:inference", "systems:distributed-training", "systems:gpu-kernels"]
+    },
+    {
+      "id": "hardware-economics",
+      "label": { "fr": "Matériel et économie de l'IA", "en": "AI hardware and economics" },
+      "skills": []
+    },
+    {
+      "id": "architectures",
+      "label": { "fr": "Architectures et pré-entraînement", "en": "Architectures and pre-training" },
+      "skills": ["post-training:transformer", "research:literature"]
+    },
+    {
+      "id": "post-training",
+      "label": { "fr": "Post-training", "en": "Post-training" },
+      "skills": ["post-training:rl-fundamentals", "agents:rl-environments", "post-training:rewards-graders", "post-training:synthetic-data", "post-training:agent-alignment"]
+    },
+    {
+      "id": "evals",
+      "label": { "fr": "Évals et analyse d'échecs", "en": "Evals and failure analysis" },
+      "skills": ["core:evals", "core:failure-analysis", "research:ablations", "research:harness-vs-model", "research:statistics"]
+    },
+    {
+      "id": "code",
+      "label": { "fr": "Code et débogage", "en": "Code and debugging" },
+      "skills": ["core:python-pytorch", "core:debugging", "systems:rust"]
+    }
+  ],
+  "pendingSplit": ["post-training:context-memory"]
+}

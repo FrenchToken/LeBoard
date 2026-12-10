@@ -1,0 +1,6 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const tutorGitCommand=(directory:string)=>`node ${JSON.stringify(fileURLToPath(new URL('../scripts/tutor-git.mjs',import.meta.url)))} --root ${JSON.stringify(resolve(directory,'..'))}`;
+
+export const tutorOriginGuidance='Document origin is independent from question context and concept links. Set origin: {kind:"work"} on work explanations and session recaps, including dated work notes. Keep their real conceptIds, project/ticket/author links and course references: they stay in Documents and remain consolidation inputs. Set origin: {kind:"external",url:"the original resource URL"} on pages explaining an external lecture, paper or article; omit url when unavailable. Do not use a citation or a published agent artifact URL as the original. A paper read during work can remain external with context:work; a work recap used for study remains work with context:study. Undeclared material stays in Documents with origin unspecified. Consolidated savoir-* pages keep their existing role. Integrate supported reusable knowledge into the existing concept page, distinguish observations from explanations, and link the supporting artifact via additions.source.artifactId and links[kind:artifact]. Never turn an explanation into learner evidence or mastery.';

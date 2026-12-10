@@ -1,0 +1,17 @@
+{
+  "id": "memory-pack",
+  "title": "Shared memory",
+  "purpose": "Turn approved local captures and filtered conversations into dated notes and a small memory index.",
+  "steps": [
+    {
+      "id": "consolidate",
+      "title": "Consolidate approved memory",
+      "actor": "script:memory-pack",
+      "trigger": "Disabled at installation. Activation belongs to Workflows.",
+      "reads": ["Approved captures", "Explicitly selected conversations"],
+      "writes": ["Dated notes", "Bounded memory index", "Local cursor receipt"],
+      "source": { "kind": "launchd", "id": "local.memory-pack.consolidate" },
+      "does": "Apply the privacy policy, extract observations with the configured small model, validate provenance, and commit local outputs."
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+/*
+ * The same native conversation, continued here as a chat. Quiet by default:
+ * the history stays the page, a turn running here reads like the messages
+ * above it, and the provider's requests are part of the thread, answered where
+ * they were asked.
+ */
+
+/* ───────────── Status ───────────── */
+
+.nchat-status { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: var(--fs-cap); white-space: nowrap; }
+.nchat-status__dot { width: 7px; height: 7px; border-radius: var(--r-sm); background: var(--ink-4); flex: none; }
+.nchat-status--running .nchat-status__dot, .nchat-status--continuing .nchat-status__dot { background: var(--live); }
+.nchat-status--running .nchat-status__dot { animation: nchat-pulse 1.6s var(--ease) infinite; }
+.nchat-status--desktop .nchat-status__dot, .nchat-status--terminal .nchat-status__dot, .nchat-status--background .nchat-status__dot { background: var(--caution); }
+.nchat-status--unknown { color: var(--ink-3); }
+.nchat-status--unknown .nchat-status__dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-4); }
+@keyframes nchat-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .nchat-status--running .nchat-status__dot { animation: none; } }
+
+.nchat-dest { white-space: nowrap; }
+
+/* ───────────── Notes (handoff, lost requests) ───────────── */
+
+.nchat-note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; padding: 6px 10px;
+  border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.45;
+}
+.nchat-note > svg { flex: none; }
+.nchat-note > span { flex: 1 1 200px; min-width: 0; }
+.nchat-note--warn { background: var(--caution-soft); color: var(--caution-ink); }
+.nchat-note.is-refused { background: var(--danger-soft); color: var(--danger-ink); }
+.nchat-wait { display: flex; align-items: center; gap: 8px; padding: 10px 2px; color: var(--ink-3); font-size: var(--fs-cap); }
+
+/* ───────────── The live turn ───────────── */
+
+.reader__inner > .nchat-live { flex: none; padding-top: 0; padding-bottom: 8px; }
+.nchat-reply__status { color: var(--ink-3); font-weight: 500; }
+.nchat-reply__steps { margin: 2px 0 8px; }
+.nchat-reply .md--chat.is-streaming > :last-child::after { content: "▍"; margin-left: 1px; color: var(--ink-3); animation: caret 1s steps(1) infinite; }
+.nchat-reply .cturn__error, .nchat-reply .cturn__note { margin-top: 8px; }
+.nchat-reply .cturn__actions { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .nchat-reply .md--chat.is-streaming > :last-child::after { animation: none; } }
+
+/* The line above the composer says what runs: the folded tools need no second word for it. A failure stays. */
+.ract-run__head .ract__status--active, .ract-run__head .ract__status--done { display: none; }
+
+/* What runs now: one quiet line, the same place whatever you read. */
+.nchat-state { display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 0 6px; color: var(--ink-3); font-size: 14px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.nchat-state__what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nchat-state__time { flex: none; }
+
+/* The next messages: dashed and unfilled, because they are not sent yet. */
+.nchat-queue { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nchat-queued { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 3px 6px 3px 12px; border: 1px solid var(--line); background: var(--surface-muted); border-radius: var(--r-sm); color: var(--ink-2); font-size: var(--fs-cap); }
+.nchat-queued__label { flex: none; color: var(--ink-3); }
+.nchat-queued__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nchat-queued__image, .nchat-queued > .spin { flex: none; color: var(--ink-3); }
+.nchat-queued__why { flex: none; color: var(--caution-ink); }
+.nchat-queued__tool { flex: none; width: 28px; height: 28px; }
+.nchat-queued.is-saving { opacity: .7; }
+.nchat-queue-wrap { display: flex; flex-direction: column; gap: 4px; }
+.nchat-queue-wrap .nchat-note { margin-top: 0; }
+.nchat-queue-button { margin-left: auto; background: var(--active); color: var(--ink); }
+.nchat-queue-button:not(:disabled):hover { background: var(--hover); }
+.nchat-queue-button + .nchat-stop { margin-left: 6px; }
+
+/* ───────────── Footer: before continuing here ───────────── */
+
+.nchat-foot { display: flex; flex-direction: column; gap: 4px; }
+.nchat-start {
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-muted);
+}
+.nchat-start--ready { background: var(--surface); box-shadow: var(--shadow-1); }
+.nchat-start--warn { border-color: color-mix(in srgb, var(--caution) 40%, transparent); background: var(--caution-soft); }
+.nchat-start__title { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; font-size: var(--fs-cap); }
+.nchat-start__title .nchat-status { font-size: var(--fs-cap); font-weight: 600; color: var(--ink); }
+.nchat-start__text { color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.5; }
+.nchat-start__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.nchat-start .nchat-note { margin-top: 2px; }
+.nchat-settings { color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+
+/* ───────────── Composer ───────────── */
+
+/* One card: the text on top, a controls row under it, no helper sentence unless something is wrong. */
+.nchat-composer { position: relative; border: 1px solid var(--composer-line); border-radius: var(--r-sm); background: var(--composer); box-shadow: var(--composer-shadow); }
+.nchat-composer:focus-within { border-color: var(--line-strong); }
+.nchat-composer .composer__input { min-height: 44px; padding: 11px 14px 2px; }
+.nchat-composer .composer__bar { flex-wrap: nowrap; min-height: 44px; padding: 2px 8px 8px 8px; }
+.nchat-composer .composer__hint { flex: 1 1 auto; font-size: 14px; }
+.nchat-composer .composer__bar .composer__send { margin-left: auto; }
+.nchat-picks { display: inline-flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: 2px; }
+.nchat-pick {
+  field-sizing: content; min-width: 0; max-width: 170px; height: 28px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-2); font: inherit; font-size: var(--fs-cap); cursor: pointer; transition: background .12s, color .12s;
+}
+.nchat-pick[data-composer-model] { background: var(--surface-muted); }
+.nchat-primary { position: relative; display: inline-flex; flex: none; margin-left: auto; }
+.nchat-composer .nchat-primary__button { width: auto; min-width: 76px; height: 34px; padding: 0 12px; gap: 6px; border-radius: var(--r); background: var(--ink); color: var(--composer); font: 500 var(--fs-cap) var(--font-sans); }
+.nchat-composer .nchat-primary__button:not(:disabled):hover { background: var(--ink-2); }
+.nchat-composer .nchat-primary__button.is-stop { background: var(--surface-muted); color: var(--ink); }
+.nchat-primary__hint { position: absolute; bottom: calc(100% + 10px); right: 0; z-index: 35; width: max-content; max-width: min(300px, 75vw); padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-raised); box-shadow: var(--shadow-2); color: var(--ink-2); font-size: var(--fs-cap); pointer-events: none; visibility: hidden; opacity: 0; }
+.nchat-primary:hover .nchat-primary__hint, .nchat-primary:focus-within .nchat-primary__hint { visibility: visible; opacity: 1; }
+.nchat-composer .nchat-prompt--approval { margin: 4px 4px 0; padding: 12px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: var(--r-pane); background: transparent; }
+.nchat-composer .nchat-prompt__detail pre { padding: 8px 10px; border: 1px solid var(--line); font-size: var(--fs-cap); }
+.nchat-approval-context { color: var(--ink-3); font-size: var(--fs-cap); }
+.nchat-approval-context > summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 2px 0; list-style: none; }
+.nchat-approval-context > summary::-webkit-details-marker { display: none; }
+.nchat-approval-context > summary svg { transform: rotate(-90deg); transition: transform .12s ease; }
+.nchat-approval-context[open] > summary svg { transform: none; }
+.nchat-approval-context > summary:hover { color: var(--ink-2); }
+.nchat-composer textarea[aria-disabled="true"] { min-height: 36px; color: var(--ink-3); }
+
+/* Work is a quiet disclosure. Only the current native step stays live. */
+.nchat-work { margin: 2px 0 12px; color: var(--ink-3); font-size: var(--fs-cap); }
+.nchat-work__live { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.nchat-work__live > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nchat-work__live > svg { flex: none; }
+.nchat-work__live time { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; }
+.nchat-work__thinking { font-style: italic; }
+.nchat-work__fold { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0; border: 0; border-radius: var(--r-xs); background: transparent; color: var(--ink-3); font: inherit; text-align: left; }
+.nchat-work__fold:hover { color: var(--ink); }
+.nchat-work__fold svg { flex: none; transition: transform .15s; }
+.nchat-work__fold svg.is-open { transform: rotate(90deg); }
+.nchat-work__steps { margin: 4px 0 0; padding: 0 0 0 20px; }
+.nchat-work__steps li { padding: 4px 0; }
+.nchat-work__steps summary { cursor: pointer; overflow-wrap: anywhere; }
+.nchat-work__steps pre { max-height: 260px; overflow: auto; padding: 10px; border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-2); font: var(--fs-cap)/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nchat-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.nchat-files li { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; padding: 3px 7px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-2); }
+.nchat-files code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--fs-cap)/1.5 var(--font-mono); }
+.nchat-files svg { flex: none; }
+.nchat-pick:hover, .nchat-pick:focus-visible { background: var(--hover); color: var(--ink); outline: none; }
+
+/* @ and /: a list above the card. */
+.nchat-menu {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 30; display: flex; flex-direction: column; gap: 1px; max-height: 280px; margin: 0; padding: 4px;
+  overflow-y: auto; list-style: none; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); box-shadow: var(--shadow-2, 0 8px 24px rgba(0, 0, 0, .14));
+}
+.nchat-menu__item { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 8px; border-radius: var(--r-sm); color: var(--ink-2); font-size: 14px; cursor: pointer; }
+.nchat-menu__item.is-active { background: var(--active); color: var(--ink); }
+.nchat-menu__item > svg { flex: none; color: var(--ink-3); }
+.nchat-menu__label { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nchat-menu__detail { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Pasted images. */
+.nchat-images { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 10px 12px 0; list-style: none; }
+.nchat-image { display: inline-flex; align-items: center; gap: 6px; max-width: 240px; height: 36px; padding: 0 4px 0 4px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink-2); font-size: 14px; }
+.nchat-image img { width: 28px; height: 28px; border-radius: var(--r-sm); object-fit: cover; }
+.nchat-image__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nchat-image.is-failed { border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); color: var(--danger-ink); }
+.nchat-image__remove { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3); }
+.nchat-image__remove:hover { background: var(--hover); color: var(--ink); }
+.nchat-stop {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: auto; padding: 0;
+  border: 0; border-radius: var(--r-sm); background: color-mix(in srgb, var(--danger) 90%, transparent); color: #fff; transition: background .15s;
+}
+.nchat-stop:not(:disabled):hover { background: var(--danger); }
+.nchat-stop:disabled { opacity: .75; }
+.nchat-composer .send-status { margin-top: 0; }
+
+/* ───────────── Prompts ───────────── */
+
+/* In the thread, under the reply they belong to: quiet, one hairline, no alarm colour. */
+.nchat-prompts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.nchat-prompt { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--composer-line); border-radius: var(--r-sm); background: var(--composer); scroll-margin: 12px; }
+/* A question reads as the end of the reply: its options, and the box under them for your own words. */
+.nchat-prompt--question { padding: 2px 0 0; border: 0; border-radius: var(--r-pane); background: none; }
+.nchat-prompt--question .nchat-prompt__actions:empty { display: none; }
+.nchat-prompt__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--ink-3); font-size: 14px; }
+.nchat-prompt__kind { font-weight: 500; }
+.nchat-prompt__tool { color: var(--ink-3); }
+.nchat-prompt__title { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nchat-prompt__detail pre {
+  max-height: none; margin: 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-muted);
+  color: var(--ink-2); font: 14px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.nchat-prompt__detail pre.is-clamped { max-height: 9.5em; overflow: hidden; mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.nchat-prompt__detail .btn { margin-top: 2px; margin-left: -8px; }
+.nchat-prompt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nchat-key { margin-left: 6px; min-width: 18px; padding: 0 4px; border-radius: var(--r-sm); background: color-mix(in srgb, currentColor 12%, transparent); border-color: transparent; color: inherit; font-size: 14px; line-height: 18px; text-align: center; opacity: .75; }
+
+/* Questions */
+.nchat-question, .nchat-form { display: flex; flex-direction: column; gap: 8px; }
+.nchat-question__item { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.nchat-question__item legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 2px; padding: 0; }
+.nchat-question__header { color: var(--ink-3); font-size: 14px; }
+.nchat-question__text { color: var(--ink); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nchat-question__multi { color: var(--ink-3); font-size: 14px; }
+.nchat-question__options { display: flex; flex-direction: column; gap: 1px; margin: 0 -6px; }
+.nchat-option { display: flex; align-items: flex-start; gap: 9px; min-height: 32px; padding: 5px 6px; border-radius: var(--r-sm); color: var(--ink-2); cursor: pointer; transition: background .12s; }
+.nchat-option:hover { background: var(--hover); color: var(--ink); }
+.nchat-option:has(input:checked) { color: var(--ink); }
+.nchat-option > input[type="radio"], .nchat-option > input[type="checkbox"] { flex: none; margin-top: 4px; }
+.nchat-option__text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.nchat-option__label { color: inherit; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.nchat-option__description { color: var(--ink-3); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.nchat-option .nchat-key { flex: none; margin-top: 1px; }
+.nchat-option--other { padding: 2px 6px; cursor: auto; }
+.nchat-option--other:hover { background: none; }
+.nchat-option--other .input { width: 100%; font-size: 14px; }
+
+/* Forms and links */
+.nchat-form__field { display: flex; flex-direction: column; gap: 4px; }
+.nchat-form__label { color: var(--ink); font-size: var(--fs-cap); font-weight: 500; }
+.nchat-form__hint { color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.45; }
+.nchat-form__error { color: var(--danger-ink); font-size: var(--fs-cap); }
+.nchat-form__json { min-height: 120px; font-size: var(--fs-cap); }
+.nchat-url { display: flex; flex-direction: column; gap: 8px; }
+.nchat-url__address { padding: 6px 10px; border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-2); font-size: var(--fs-cap); word-break: break-all; }
+
+/* ───────────── Details ───────────── */
+
+.nchat-facts { display: flex; flex-direction: column; gap: 6px; }
+.nchat-facts__list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: var(--fs-cap); }
+.nchat-facts__list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nchat-facts__list svg { flex: none; color: var(--ink-3); }
+
+/* ───────────── Pins import ───────────── */
+
+.npins-button { white-space: nowrap; }
+.npins { display: flex; flex-direction: column; gap: 14px; }
+.npins__sources { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.npins__source { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); cursor: pointer; }
+.npins__sources li.is-off .npins__source { cursor: default; color: var(--ink-3); background: var(--surface-muted); }
+.npins__name { font-weight: 500; }
+.npins__count { margin-left: auto; color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+.npins__reason { margin: 4px 0 0 10px; color: var(--ink-3); font-size: var(--fs-cap); }
+.npins__list { display: flex; flex-direction: column; max-height: min(46vh, 420px); margin: 0; padding: 0; overflow-y: auto; list-style: none; border-top: 1px solid var(--line); }
+.npins__pin { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 2px; border-bottom: 1px solid var(--line); font-size: var(--fs-cap); }
+.npins__pin.is-excluded { opacity: .45; }
+.npins__title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.npins__dir { flex: none; max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); font-size: var(--fs-cap); }
+.npins__state { flex: none; padding: 1px 8px; border-radius: var(--r-sm); background: var(--active); color: var(--ink-2); font-size: var(--fs-cap); white-space: nowrap; }
+.npins__state--willPin { background: var(--live-soft); color: var(--live-ink); }
+.npins__state--archived, .npins__state--notListed { background: transparent; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
+.npins__result { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; }
+.npins__result svg { color: var(--live); }
+.npins__summary { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 23px; color: var(--ink-2); font-size: var(--fs-cap); }
+
+/* ───────────── Narrow ───────────── */
+
+@media (max-width: 860px) {
+  .nchat-start__actions .btn, .nchat-prompt__actions .btn { flex: 1 1 auto; min-height: 44px; justify-content: center; }
+  .nchat-option { min-height: 44px; }
+  .npins__dir { display: none; }
+  .npins-button span { display: none; }
+  /* One line still: the text gives way, the three actions stay where the thumb expects them. */
+  .nchat-queued { gap: 2px; padding-left: 10px; }
+  .nchat-queued [data-queue-send] { padding: 0 8px; }
+  .nchat-queued__tool { width: 32px; height: 32px; }
+  .nchat-pick { max-width: 132px; }
+  .nchat-pick[data-composer-effort] { max-width: 82px; }
+  .nchat-composer .composer__hint:empty { display: none; }
+}
+
+/* Your message on its way, in the thread from the moment you press Enter. */
+.nchat-closed { margin: 4px 0 0; color: var(--ink-3); font-size: 14px; text-align: right; }
+.msg.is-outgoing { position: relative; }
+.nchat-outgoing__tools { display: flex; justify-content: flex-end; gap: 2px; margin-top: 4px; }
+
+/* #471: work hidden by the « Tool calls » display setting: one quiet line that opens in place. */
+.tool-fold { margin: 2px 0; color: var(--ink-3); font-size: 14px; }
+.tool-fold__head { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; margin: 0 -8px; padding: 4px 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: inherit; font: inherit; text-align: left; transition: background .12s, color .12s; }
+.tool-fold__head:hover { background: var(--hover); color: var(--ink-2); }
+.tool-fold__head:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.tool-fold__summary { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tool-fold__rows { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 6px 6px; padding-left: 8px; border-left: 1px solid var(--line-strong); }

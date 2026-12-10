@@ -1,0 +1,82 @@
+/* #449: « Reprendre où tu t'es arrêté » and « Ce qu'il te reste », where the project cards stood. Old palette, Today's sizes. */
+.today-left { margin: 8px 0 28px; min-width: 0; }
+.today-zones .today-left__title { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.today-left__count { font-variant-numeric: tabular-nums; color: var(--ink-3, var(--ink-2)); }
+.today-zones .today-left__quiet { margin: 4px 0 0; color: var(--ink-2); font-size: 17px; }
+.today-left__list { display: grid; max-width: 820px; border-top: 1px solid var(--line); }
+.today-left__list > .work-request--compact,
+.today-left__more > .work-request--compact { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.today-left .work-request__title { font-size: 17px; }
+.today-left__tag { color: var(--ink-2); text-decoration: none; }
+.today-zones .today-left__tag:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.today-left .work-request__line > .today-left__tag { white-space: nowrap; }
+
+/* A NOW row: the to-do row's grid, with Start or Done on the right, like the to-do row's menu. */
+.work-request.work-request--compact.today-left__now { grid-template-columns: 20px minmax(0, 1fr) auto; }
+.today-left__now > .work-request__line { grid-column: 2; }
+.today-left__acts { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+.today-zones .today-left__acts .pl-now__acts { display: flex; align-items: center; gap: 8px; width: auto; }
+.today-left__acts .pl-btn { font-size: 14px; padding: 4px 12px; transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease); }
+.today-left__mark { display: block; width: 9px; height: 9px; margin: 5px 0 0 4px; border-radius: var(--r-circle); border: 2px solid var(--ink-2); }
+.today-left__now[data-task-state="in-progress"] .today-left__mark { background: var(--ink-2); }
+
+.today-left__more > summary { cursor: pointer; padding: 10px 0; font-size: 14px; color: var(--ink-2); list-style: none; }
+.today-left__more > summary::-webkit-details-marker { display: none; }
+.today-left__more > summary::before { content: '+ '; }
+.today-left__more[open] > summary::before { content: '− '; }
+
+/* One line on top: the last unfinished thing, one click back to its place. */
+.today-resume { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'kicker go' 'title go' 'meta go'; column-gap: 16px;
+  max-width: 820px; margin: 0 0 24px; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface-muted); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; transition: background var(--d-1) var(--ease), box-shadow var(--d-1) var(--ease); }
+.today-zones a.today-resume { color: var(--ink); }
+.today-resume:hover { background: var(--hover); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.today-resume:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 2px; }
+.today-resume__kicker { grid-area: kicker; font-size: 14px; color: var(--ink-2); }
+.today-resume__title { grid-area: title; font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.today-resume__meta { grid-area: meta; font-size: 14px; color: var(--ink-2); }
+.today-resume__go { grid-area: go; align-self: center; color: var(--ink-2); }
+.today-resume:hover .today-resume__go { color: var(--ink); }
+
+@media (max-width: 600px) {
+  .today-resume { padding: 12px; }
+  .today-left__acts .pl-btn { min-height: 44px; }
+}
+
+/* Start stays quiet in a list: one outlined button per NOW row, never a column of dark buttons. */
+.today-left__acts .pl-btn.pl-btn--primary { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); box-shadow: none; }
+.today-left__acts .pl-btn.pl-btn--primary:hover:not(:disabled) { background: var(--surface-muted); }
+.today-left__deadline { font-weight: 600; color: var(--ink); }
+.today-resume.is-private, .today-resume.is-private:hover { box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+
+/*
+ * #478: each row has a time column on the left (reserved on every row, so titles keep one edge), a title that opens
+ * the row's peek (the whole row is its target; the box, the links and the menu keep their own), and a ticket link.
+ */
+.today-left .work-request--compact.has-lead { grid-template-columns: 52px 20px minmax(0, 1fr) auto; position: relative; }
+.today-left .has-lead > .work-request__lead { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+.today-left .has-lead > .work-request__control { grid-column: 2; grid-row: 1; }
+.today-left .has-lead > .work-request__title, .today-left .has-lead > .work-request__edit-title { grid-column: 3; grid-row: 1; }
+.today-left .has-lead > .todo-more { grid-column: 4; grid-row: 1 / span 2; align-self: center; }
+.today-left .has-lead > .work-request__line, .today-left .has-lead > .todo-postponed { grid-column: 3; }
+.today-left .today-left__now.has-lead > .today-left__acts { grid-column: 4; }
+.today-left__time { display: inline-block; padding-top: 1px; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.today-zones a.today-left__time { color: var(--ink); }
+.today-zones a.today-left__time:hover { text-decoration: underline; text-underline-offset: 3px; }
+.today-left__time:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 2px; }
+/* The title is a plain button: the row's text, no button look. Its ::after covers the row, under the row's own controls. */
+.work-request .work-request__open { display: inline; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: var(--r-square); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.work-request__open::after { content: ''; position: absolute; inset: 0; }
+.work-request__open:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 2px; }
+.today-left .is-openable { border-radius: var(--r-control); transition: background var(--d-1) var(--ease); }
+.today-left .is-openable:hover { background: var(--hover); }
+.today-left .is-openable > .work-request__lead, .today-left .is-openable > .work-request__control, .today-left .is-openable > .todo-more,
+.today-left .is-openable > .today-left__acts, .today-left .is-openable a, .today-left .is-openable input { position: relative; z-index: 1; }
+.today-left .ticket-chip--link { text-decoration: none; }
+.today-left .ticket-chip--link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .today-left .work-request--compact.has-lead { grid-template-columns: 48px 20px minmax(0, 1fr) auto; }
+  /* 44 px targets on a phone: the time and the box. The row itself is the title's target. */
+  .today-left__time { display: inline-flex; align-items: center; min-height: 44px; margin-top: -12px; }
+  .today-left .has-lead > .work-request__line { padding-bottom: 2px; }
+}

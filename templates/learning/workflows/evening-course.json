@@ -1,0 +1,41 @@
+{
+  "id": "evening-course",
+  "title": "Evening course",
+  "purpose": "Prepare one evidence-linked lesson proposal.",
+  "enabled": false,
+  "trigger": "Only after explicit user activation; no scheduler is installed.",
+  "schedule": {
+    "kind": "daily",
+    "times": [
+      "18:30"
+    ],
+    "timezone": "system"
+  },
+  "execution": {
+    "provider": "claude",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "command": [
+      "python3",
+      "bin/run-routine.py",
+      "evening-course",
+      "--run-once"
+    ]
+  },
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Evening course",
+      "actor": "model:claude-haiku-5-5",
+      "trigger": "Explicit user request; scheduled activation adapter pending",
+      "reads": [
+        "Selected course and attempt packets"
+      ],
+      "writes": [
+        "Lesson proposal"
+      ],
+      "status": "not built",
+      "does": "Prepare one evidence-linked lesson proposal. The explicit Claude runner is available; Workflows activation is pending."
+    }
+  ]
+}

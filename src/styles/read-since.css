@@ -1,0 +1,10 @@
+/* #450: one line above a page he read before: how many sections are new since his last read, and « Reprendre ici ».
+   It is there from the first paint (the read version is known when the page opens), so nothing moves under him. Its
+   left edge is the page's own gutter (24 px, 16 px at 600 px or less), like the page's first line. */
+.page-resume{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;padding:12px var(--board-gutter,24px);font-size:15px;line-height:1.45;color:var(--text-2);background:var(--surface-solid);border-bottom:1px solid var(--line)}
+.page-resume__what{font-weight:600;color:var(--text)}
+.page-resume__go{padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.page-resume__go:hover{text-decoration-color:currentColor}
+.page-resume__go:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media (max-width:600px){.page-resume{padding-inline:16px}}
+.page-caught-up{height:1px;margin-top:-1px}

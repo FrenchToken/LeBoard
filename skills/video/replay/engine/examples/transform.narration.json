@@ -1,0 +1,52 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "dark",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "Start from the three points",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, locate the three points and the model line at zero. Each vertical gap is an error. The curve on the right gives their mean squared error for each possible weight."
+      ]
+    },
+    {
+      "id": "first",
+      "chapter": "The first update changes the object",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The first update {change1}moves the weight to five sixths. The line rotates toward the points. The ball follows the loss curve downward, and the three error gaps shrink."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "second",
+      "chapter": "Use the slope again",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "A second update {change2}uses the new slope, about minus eight point eight nine. The weight reaches twenty three eighteenths. The error drops again, to about one point three two."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: one change, two views",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. One weight controls both views. The line, the three gaps, and the ball change together. The formula names the update after the movement makes its effect visible."
+      ]
+    }
+  ]
+}

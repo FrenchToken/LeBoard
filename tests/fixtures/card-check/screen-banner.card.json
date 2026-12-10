@@ -1,0 +1,73 @@
+{
+  "stakes": "blocker",
+  "mode": "design",
+  "decisionSubject": "ui",
+  "subject": "Synthetic notes screen",
+  "title": "Synthetic notes: what order and what on top?",
+  "importance": "important",
+  "learning": "none",
+  "page": "http://127.0.0.1:47831/artifacts/synthetic-notes-banner",
+  "comesFrom": "Goal: find the latest synthetic note at once.",
+  "standsNow": "Today the list opens sorted by name.",
+  "ask": "How should the synthetic notes screen look?",
+  "goal": "Settle the order and the top of the synthetic notes screen.",
+  "answerUse": "It sets the first screen of the synthetic notes.",
+  "parts": [
+    {
+      "id": "order",
+      "step": "order",
+      "ask": "How is the list ordered?",
+      "options": [
+        {
+          "id": "today",
+          "label": "Keep today",
+          "preview": {
+            "choice": "order=today"
+          }
+        },
+        {
+          "id": "recent",
+          "label": "Latest first",
+          "preview": {
+            "choice": "order=recent"
+          }
+        },
+        {
+          "id": "pinned",
+          "label": "Pinned first",
+          "preview": {
+            "choice": "order=pinned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "step": "top",
+      "ask": "What does the top show?",
+      "options": [
+        {
+          "id": "today",
+          "label": "Keep today",
+          "preview": {
+            "choice": "top=today"
+          }
+        },
+        {
+          "id": "recent",
+          "label": "Latest note big",
+          "preview": {
+            "choice": "top=recent"
+          }
+        },
+        {
+          "id": "pinned",
+          "label": "Two pinned notes",
+          "preview": {
+            "choice": "top=pinned"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a cached request travels</title>
+  <!--
+    La Régie starter document. Synthetic teaching content; replace it freely.
+    Copy the Board's public/artifact-bridge.js into this folder, next to this file.
+    Only own local files: no inline scripts, no remote fonts or assets.
+  -->
+  <link rel="stylesheet" href="starter.css">
+  <script src="artifact-bridge.js" defer></script>
+  <script src="starter.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">Starter document · synthetic example</p>
+      <h1>How a cached request travels</h1>
+      <p class="lede">Step through one request. Switch between a hit and a miss to see which stages it skips.</p>
+    </header>
+
+    <section class="diagram" aria-labelledby="diagram-title">
+      <div class="diagram__bar">
+        <h2 id="diagram-title">The path</h2>
+        <div class="toggle" role="radiogroup" aria-label="Cache result">
+          <button type="button" role="radio" aria-checked="false" data-path="hit">Hit</button>
+          <button type="button" role="radio" aria-checked="true" data-path="miss">Miss</button>
+        </div>
+      </div>
+
+      <div class="nodes" aria-hidden="true">
+        <span class="node" data-node="reader">Reader</span>
+        <span class="wire"></span>
+        <span class="node" data-node="cache">Cache</span>
+        <span class="wire" data-wire="origin"></span>
+        <span class="node" data-node="origin">Origin</span>
+      </div>
+
+      <ol class="stages" id="stages" aria-label="Stages"></ol>
+
+      <div class="detail" aria-live="polite">
+        <h3 id="stage-title"></h3>
+        <p id="stage-text"></p>
+      </div>
+      <div class="detail__nav">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </section>
+
+    <section class="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title">Your turn</h2>
+      <p class="prompt">On a miss, which extra stages run, and what might the reader notice compared with a hit?</p>
+      <label class="sr-only" for="answer-text">Your answer</label>
+      <textarea id="answer-text" rows="5" placeholder="Write in your own words…" aria-describedby="answer-status" disabled></textarea>
+      <div class="answer__foot">
+        <p class="status" id="answer-status" role="status" data-tone="muted">Connecting to the board…</p>
+        <span class="count" id="answer-count"></span>
+      </div>
+      <div class="conflict" id="conflict" hidden>
+        <p><strong>The board holds different saved text.</strong> Yours stays here until you choose.</p>
+        <pre id="conflict-text"></pre>
+        <div class="conflict__actions">
+          <button type="button" id="use-board">Use the board’s text</button>
+          <button type="button" id="keep-mine">Keep mine and save it</button>
+        </div>
+      </div>
+      <p class="response" id="answer-response" hidden></p>
+      <p class="hint">Sending and review happen in the board’s panel, beside this page.</p>
+    </section>
+  </main>
+</body>
+</html>

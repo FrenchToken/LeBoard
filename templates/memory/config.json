@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "root": ".",
+  "user_name": "User",
+  "language": "en",
+  "enabled": false,
+  "models": {
+    "reader": { "provider": "claude", "model": "claude-haiku-5-5", "effort": "medium" },
+    "consolidator": { "provider": "claude", "model": "claude-haiku-5-5", "effort": "medium" },
+    "codex": { "provider": "codex", "model": "gpt-6-luna", "effort": "medium", "enabled": false }
+  },
+  "privacy": {
+    "enabled": true,
+    "exclusions": "exclusions.json",
+    "allowed_project_roots": []
+  },
+  "transcripts": [],
+  "limits": { "input_bytes": 12000, "batches_per_run": 8, "timeout_seconds": 120 },
+  "index": { "target_bytes": 16000, "max_bytes": 20000, "max_lines": 120, "max_line_chars": 350 },
+  "schedule": { "label": "local.memory-pack.consolidate", "interval_seconds": 3600 }
+}

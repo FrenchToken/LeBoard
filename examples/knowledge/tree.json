@@ -1,0 +1,10 @@
+{
+  "schema": "board.library-tree/1",
+  "axes": [
+    { "id": "systems", "label": { "en": "Systems", "fr": "Systèmes" }, "competences": [] }
+  ],
+  "topics": [
+    { "id": "systems", "kind": "group", "title": "Systems", "axis": "systems", "parent": null, "homeArtifactId": null, "homeKind": null, "aliases": [], "learning": null },
+    { "id": "idempotent-retries", "kind": "topic", "title": "Idempotent retries", "axis": "systems", "parent": "systems", "homeArtifactId": "idempotent-retries", "homeKind": "savoir", "aliases": [], "learning": null }
+  ]
+}

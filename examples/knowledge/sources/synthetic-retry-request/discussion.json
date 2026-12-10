@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "dates": [
+    "2026-01-02",
+    "2026-01-03"
+  ],
+  "additions": [
+    {
+      "id": "stable-key",
+      "at": "2026-01-03",
+      "text": "A new key on each retry defeats duplicate protection. Keep the key stable across transmissions of one operation.",
+      "conceptId": "idempotent-retries",
+      "conceptCreatedBecause": "The general notion returned on a second distinct day.",
+      "sourceIds": [
+        "synthetic-retry-request",
+        "synthetic-retry-result"
+      ]
+    }
+  ]
+}

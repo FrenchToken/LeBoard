@@ -1,0 +1,96 @@
+/* Calm reading defaults. :where() lets an author's local styles win. */
+:where(html) { background: var(--paper); }
+:where(body) {
+  margin: 0; padding: 48px 24px 72px; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.55 var(--font-body); font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+:where(*, *::before, *::after) { box-sizing: border-box; }
+:where(h1, h2, h3, h4, h5, h6) { font-family: var(--font-display); font-weight: 600; line-height: 1.25; margin-block: 1.8em .65em; }
+:where(h1) { font-size: 34px; }
+:where(h2) { font-size: 26px; }
+:where(h3) { font-size: 21px; }
+:where(h4, h5, h6) { font-size: 17px; }
+:where(p, ul, ol, pre, table, details) { margin-block: 0 20px; }
+:where(b, strong) { font-weight: 600; }
+:where(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+:where(a:hover) { text-decoration-color: currentColor; }
+:where(a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(code, pre) { font: 400 14px/1.65 var(--font-mono); tab-size: 4; }
+:where(pre) { white-space: pre-wrap; overflow-x: auto; }
+:where(.lede, .dek) { font-size: 19px; color: var(--muted); }
+:where(small, .small) { font-size: 14px; color: var(--muted); }
+:where(.pass) { color: var(--ok); }
+:where(.fail) { color: var(--bad); }
+:where(.warn) { color: var(--warn); }
+:where(table) { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+:where(th, td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+:where(th) { font-weight: 600; }
+:where(details) { border-block: 1px solid var(--line); padding-block: 12px; }
+:where(summary) { cursor: pointer; font-weight: 500; }
+
+/* Code is always literal code. Only the kit adds syntax spans. */
+.code-block { margin-block: 22px; min-width: 0; }
+.code-lang { display: block; margin-block: 0 8px; font: 500 14px/1.5 var(--font-body); color: var(--muted); }
+pre.code { margin: 0; padding: 0; white-space: pre; overflow-x: auto; overflow-wrap: normal; color: var(--ink); }
+.code-line { display: block; min-height: 1.65em; color: var(--ink); }
+.code-text { display: block; width: max-content; min-height: 1.65em; white-space: pre; }
+.code-break { display: none; }
+.code-block.has-notes .code-line { display: grid; grid-template-columns: var(--code-width) minmax(160px, 1fr); column-gap: 24px; }
+.note { font: 400 14px/1.55 var(--font-body); white-space: normal; overflow-wrap: anywhere; }
+.code-note { display: flex; flex-wrap: wrap; align-content: start; gap: 4px 10px; user-select: none; padding-block: 1px; }
+.note.pass::before { content: "\2713\00a0"; }
+.note.fail::before { content: "\00d7\00a0"; }
+.note.warn::before { content: "!\00a0"; }
+.code-block.notes-under .code-line { display: block; }
+.code-block.notes-under .code-note { margin-block: 3px 10px; max-width: 100%; }
+.code-block.notes-under .code-note:empty { display: none; }
+.tok-keyword { color: var(--code-keyword); }
+.tok-string { color: var(--code-string); }
+.tok-comment { color: var(--code-comment); }
+.tok-add { color: var(--ok); }
+.tok-remove { color: var(--bad); }
+
+/* Each case stays in the reading flow, with one result line. */
+.cases-count { font-size: 15px; color: var(--muted); margin-block: 28px 8px; }
+ol.cases { list-style: none; padding: 0; margin-block: 0 32px; }
+.cases > .case { display: block; border-top: 1px solid var(--line); padding-block: 24px; }
+.case-label { font-size: 17px; font-weight: 600; margin-block: 0 12px; }
+.case .code-block { margin-block: 12px; }
+.case-result { margin-block: 16px 0; }
+.case-result .score { font-size: 22px; font-weight: 600; line-height: 1.3; }
+.case-result small { font-size: 14px; }
+
+/* The line is part of the ranked list, directly under the required rank. */
+ol.ranked { margin-block: 12px 0; padding-left: 2.2em; font-size: 15px; }
+.ranked > li { padding-block: 7px; padding-left: 4px; }
+.ranked > li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ranked code { font-size: 14px; overflow-wrap: anywhere; }
+.ranked .note { display: block; color: var(--muted); margin-block: 3px 0; }
+.ranked .note.pass { color: var(--ok); }
+.ranked .note.fail { color: var(--bad); }
+.ranked .note.warn { color: var(--warn); }
+.rank-expected { margin-left: 10px; font: 500 14px/1.5 var(--font-body); color: var(--muted); }
+.rank-rule { display: block; border-top: 1px solid var(--ink); margin-block: 12px 0; padding-top: 5px; font: 500 14px/1.5 var(--font-body); color: var(--ink); }
+.rank-empty { margin-block: 8px; font-size: 15px; color: var(--muted); }
+.rank-placeholder { color: var(--muted); font-size: 14px; }
+.rank-forbid { margin-block: 12px 0; font-size: 14px; }
+.rank-verdict { margin-block: 12px 20px; font: 400 15px/1.55 var(--font-body); color: var(--ink); }
+.rank-verdict strong { font-weight: 600; }
+.ranked details { margin: 0; border: 0; padding: 0; }
+.ranked > li:has(> details) { padding-block: 0; }
+.ranked summary { padding-block: 9px; font-weight: 400; }
+.ranked details > :not(summary) { margin-block: 8px 0; font: 400 14px/1.55 var(--font-body); color: var(--muted); }
+.ranked summary::marker { color: var(--muted); }
+
+@media (max-width: 520px) {
+  :where(body) { padding: 28px 20px 48px; }
+  :where(h1) { font-size: 29px; }
+  :where(h2) { font-size: 24px; }
+  .ranked summary { padding-block: 10px; min-height: 44px; }
+}
+/* Keep this last. Block defaults above change only vertical margins. */
+:where(body > *) { max-width: var(--measure); margin-inline: auto; }
+:where(body > section:has(.wide), body > header:has(.wide), body > [data-mb-fold]:has(> section), body > [data-mb-fold]:has(> .wide)) { max-width: none; }
+:where(body > section:has(.wide) > :not(.wide):not(:has(.wide)), body > header:has(.wide) > :not(.wide):not(:has(.wide)), body > [data-mb-fold] > summary, body > [data-mb-fold] > section:not(:has(.wide)), body > [data-mb-fold] > section:has(.wide) > :not(.wide):not(:has(.wide)), body > [data-mb-fold]:has(> .wide) > :not(.wide):not(:has(.wide))) { max-width: var(--measure); margin-inline: auto; }
+:where(.wide) { max-width: min(1080px, 100%); margin-inline: auto; }

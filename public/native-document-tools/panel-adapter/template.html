@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  Board panel module: ONE self-contained, DOM-driven diagram of a source page
+  (for example a step bar, a legend and a comparison grid driven by the page's
+  own controller script), framed alone. Assembled by Root (see ../README.md).
+  Replace each {{…}} insertion point exactly once, in this order; keep everything else.
+  Insertion points:
+    {{LANG}}            content language, e.g. en (attribute-escaped)
+    {{TITLE}}           plain text title (HTML-escaped)
+    {{SOURCE_STYLES}}   [1] the source style rules the panel's elements need, verbatim, in source order
+    {{PANEL}}           [3] the panel's elements only (e.g. .stepbar, .legend, .cmpgrid), verbatim, in source order
+    {{SOURCE_SCRIPTS}}  [5] the panel's own controller script(s), verbatim, in source order
+-->
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <!-- [1] Source styles: panel rules only. No page layout, article, header, prose, question or copy-control rules are needed. -->
+  {{SOURCE_STYLES}}
+  <!-- [2] Board adapter styles: always after the source styles, so the board's theme tokens and fonts win. -->
+  <link rel="stylesheet" href="_board/panel-adapter.css">
+</head>
+<body>
+  <main data-board-figure class="bpa">
+    <!-- [3] The panel. Nothing else: no article, title, headings, prose, question inputs, draft storage or copy controls. -->
+    {{PANEL}}
+  </main>
+  <!-- [4] Board SDK, then the adapter: before any source script. -->
+  <script src="_board/board-figure.js"></script>
+  <script src="_board/panel-adapter.js"></script>
+  <!-- [5] The panel's own controller, unchanged. -->
+  {{SOURCE_SCRIPTS}}
+</body>
+</html>

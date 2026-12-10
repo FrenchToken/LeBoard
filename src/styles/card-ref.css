@@ -1,0 +1,36 @@
+/* #384: a real object in a card's context, drawn by the Board. One frame per kind: a quiet head (kind, the object's
+   title as a link), the object at real size, a caption. Square, depth by tone (board-ui-design, design direction). */
+.card-ref { margin:0; display:grid; gap:8px; min-width:0; }
+.card-ref__head { display:flex; align-items:baseline; gap:8px; min-width:0; font-size:14px; }
+.card-ref__kind { flex:none; color:var(--text-3); font-weight:600; }
+.card-ref__open, .card-ref__title { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); font-weight:600; }
+.card-ref__open { text-decoration:none; }
+.card-ref__open:hover { text-decoration:underline; }
+.card-ref__status { margin:0; padding:12px 14px; background:var(--surface-muted); color:var(--text-3); font-size:14px; }
+.card-ref__body { min-width:0; background:var(--surface-muted); padding:12px 14px; font-size:15px; line-height:1.5; }
+.card-ref__body>p { margin:0 0 8px; }
+.card-ref__body>:last-child { margin-bottom:0; }
+.card-ref__caption { font-size:14px; color:var(--text-2); }
+.card-ref__meta { color:var(--text-2); font-size:14px; }
+/* The page at its step, at scale 1, in a box of its own: the step is centred in it. */
+.card-ref[data-kind=page-step] .card-ref__body { padding:0; background:var(--bg); border:1px solid var(--line); }
+.card-ref__page { max-height:360px; overflow:auto; overscroll-behavior:contain; }
+.card-ref__page .pages-frame { display:block; border:0; }
+.card-ref__doc { display:grid; gap:8px; }
+.card-ref__doc img { max-width:100%; height:auto; }
+.card-ref__heading { margin:0; font-weight:600; font-size:16px; }
+.card-ref__more { margin:0; color:var(--text-3); font-size:14px; }
+.card-ref__lines { margin:0; font:14px/1.5 ui-monospace, Menlo, monospace; white-space:pre; overflow:auto; max-height:360px; }
+.card-ref__lines b { display:inline-block; min-width:3.5ch; margin-right:12px; text-align:right; color:var(--text-3); font-weight:400; user-select:none; }
+.card-ref__lines .is-around { color:var(--text-3); }
+.card-ref__lines .is-in { color:var(--text); }
+/* The record in its table: the real header, the row lit with the accent, its neighbours dimmed. Wide tables scroll sideways at scale 1. */
+.card-ref[data-kind=table-row] .card-ref__body { padding:0; background:var(--bg); border:1px solid var(--line); }
+.card-ref__table { overflow-x:auto; }
+.card-ref__table table { border-collapse:collapse; min-width:100%; font-size:14px; }
+.card-ref__table th, .card-ref__table td { padding:6px 10px; text-align:left; white-space:nowrap; border-bottom:1px solid var(--line); }
+.card-ref__table thead th { color:var(--text-2); font-weight:600; background:var(--surface-muted); }
+.card-ref__table tbody th { color:var(--text-3); font-weight:400; }
+.card-ref__table tr.is-around td, .card-ref__table tr.is-around th { color:var(--text-3); }
+.card-ref__table tr.is-in td, .card-ref__table tr.is-in th { background:var(--accent-soft); color:var(--text); box-shadow:inset 0 -1px var(--accent), inset 0 1px var(--accent); }
+.card-ref__ticket { max-width:none; }

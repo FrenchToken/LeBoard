@@ -1,0 +1,19 @@
+{
+  "stakes": "blocker",
+  "mode": "design",
+  "kind": "fact",
+  "subject": "Synthetic notes",
+  "title": "Synthetic notes: did the export run?",
+  "importance": "not-important",
+  "learning": "none",
+  "comesFrom": "Goal: know whether the synthetic export ran last night.",
+  "standsNow": "The export log is empty.",
+  "ask": "Did the synthetic export run last night?",
+  "goal": "Know whether the synthetic export ran.",
+  "answerUse": "It decides whether the synthetic export is rerun.",
+  "options": [
+    { "id": "yes", "label": "Yes, it ran" },
+    { "id": "no", "label": "No, it did not run" },
+    { "id": "unknown", "label": "I do not know" }
+  ]
+}

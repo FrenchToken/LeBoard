@@ -1,0 +1,231 @@
+.lmap {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 118px);
+  min-height: 460px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+.lmap__bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2, var(--surface));
+}
+.lmap__group {
+  display: inline-flex;
+  gap: 4px;
+}
+.lmap__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lmap__pill.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.lmap__select {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+.lmap__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink-3);
+}
+.lmap__search input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  width: 140px;
+  outline: none;
+}
+.lmap__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.lmap__stats {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lmap__zoom {
+  display: inline-flex;
+  gap: 2px;
+}
+.lmap__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.lmap__stage--knowledge {
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+}
+.lmap__stage--knowledge > .kgraph {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+.lmap__svg {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+}
+.lmap__svg:active {
+  cursor: grabbing;
+}
+.lmap__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  color: var(--ink-3);
+}
+.lmap__edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+  transition: opacity .15s ease;
+}
+.lmap__edge.is-parent {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.lmap__edge.is-link {
+  stroke: color-mix(in srgb, var(--ink-2) 55%, transparent);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.25;
+}
+.lmap__edge.is-dim {
+  opacity: 0.14;
+}
+.lmap__node {
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+.lmap__node.is-dim {
+  opacity: 0.2;
+}
+.lmap__shape {
+  stroke: var(--surface);
+  stroke-width: 2;
+  fill: var(--accent);
+}
+.lmap__node.is-project .lmap__shape { fill: var(--ink); }
+.lmap__node.is-folder .lmap__shape { fill: color-mix(in srgb, var(--accent) 75%, var(--ink)); }
+.lmap__node.is-decision .lmap__shape { fill: #d97706; }
+.lmap__node.is-course .lmap__shape { fill: #059669; }
+.lmap__node.is-source .lmap__shape { fill: #2563eb; }
+.lmap__node.is-record .lmap__shape { fill: #64748b; }
+.lmap__node.is-selected .lmap__shape,
+.lmap__node.is-match .lmap__shape {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.lmap__label {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.lmap__node.is-project .lmap__label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.lmap__card {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 310px;
+  max-width: calc(100% - 28px);
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lmap__card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.lmap__card-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.lmap__card-links {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lmap__card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lmap__subform {
+  display: flex;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.lmap__subform input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--surface-2, var(--surface));
+  color: var(--ink);
+  font-size: 12px;
+}

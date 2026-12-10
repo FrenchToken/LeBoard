@@ -1,0 +1,66 @@
+{
+  "schema": "master-board.document/1",
+  "lang": "en",
+  "blocks": [
+    {
+      "id": "scope",
+      "type": "text",
+      "markdown": "Synthetic example only. Read with the agent on 2026-01-02; revisited on 2026-01-03. These notes keep the discussion, without retelling the source."
+    },
+    {
+      "id": "raw",
+      "type": "heading",
+      "level": 2,
+      "text": "1. Raw source and claims"
+    },
+    {
+      "id": "raw-links",
+      "type": "text",
+      "markdown": "[Original passage](/sources/synthetic-retry-request#claim=duplicate-effect). Two immutable versions and their quoted claim remain in the source folder."
+    },
+    {
+      "id": "highlights",
+      "type": "heading",
+      "level": 2,
+      "text": "2. Highlights and comments"
+    },
+    {
+      "id": "comment",
+      "type": "text",
+      "markdown": "Original words: “same thing again, keep the same key”.\n\nCleaned comment: Reuse one request key when repeating the same operation. The annotation retains both forms and its exact passage selector."
+    },
+    {
+      "id": "connections",
+      "type": "heading",
+      "level": 2,
+      "text": "3. Connections"
+    },
+    {
+      "id": "evolution",
+      "type": "text",
+      "markdown": "2026-01-03 · evolution: the [repeated-request passage](/sources/synthetic-retry-request#claim=duplicate-effect) connects to the [stored-result passage](/sources/synthetic-retry-result#claim=keep-key). Both sources are ingested; retry-evolution pins their versions and exact text."
+    },
+    {
+      "id": "discussion",
+      "type": "heading",
+      "level": 2,
+      "text": "4. What the conversation added"
+    },
+    {
+      "id": "addition",
+      "type": "text",
+      "markdown": "2026-01-03 · A new key on each retry defeats duplicate protection. Keep the key stable across transmissions of one operation. This inference goes beyond the original wording. It also updates the [concept home](/apprendre/savoir/idempotent-retries) with the same ID."
+    },
+    {
+      "id": "home",
+      "type": "heading",
+      "level": 2,
+      "text": "5. Home topic"
+    },
+    {
+      "id": "home-topic",
+      "type": "text",
+      "markdown": "One home: Systems → [Idempotent retries](/apprendre/savoir/idempotent-retries). A course may visit this topic as a path step; it does not own the source."
+    }
+  ]
+}

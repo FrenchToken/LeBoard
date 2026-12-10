@@ -1,0 +1,53 @@
+/* All desktop columns use the same control position and the same capture target. */
+.column-layout { position: relative; min-width: 0; min-height: 0; }
+.column-layout > .column-side, .column-layout > .column-content { display: contents; }
+/* Disabled split layouts keep their mounted children without creating empty pane boxes. */
+.column-layout:not([data-column-layout]) > .column-side,
+.column-layout:not([data-column-layout]) > .column-content { display: contents; }
+.fold-btn { flex: none; width: 32px; height: 32px; min-width: 32px; min-height: 32px; color: var(--ink-2); }
+.fold-btn:hover { color: var(--ink); background: var(--hover); }
+/* The handle sits fully on the column's side of the edge: a page frame (another process)
+   under any part of it can take the press. */
+.column-resize { position: absolute; inset-block: 0; left: calc(var(--column-size) - 9px); z-index: 12; width: 9px; will-change: transform; cursor: col-resize; touch-action: none; user-select: none; }
+.column-resize::after { content: ''; position: absolute; inset-block: 0; right: 0; width: 3px; background: transparent; border-radius: var(--r-sm); }
+.column-resize:hover::after { background: var(--line-strong); }
+.column-resize:focus-visible { outline: none; }
+.column-resize:focus-visible::after, .column-resize:active::after { background: var(--focus); }
+@media (min-width: 861px) {
+  div.column-layout[data-column-layout][data-column-folded] { display: grid; grid-template-columns: var(--column-size) minmax(0, 1fr); gap: 0; }
+  .column-layout > .column-side { display: flex; flex-direction: column; grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; overflow: hidden; padding-top: 48px; background: var(--sidebar); border-right: 1px solid var(--line); }
+  .column-layout > .column-side[hidden] { display: none; }
+  /* No room beside the page: the column opens over it. */
+  .column-layout > .column-side.is-drawer { position: absolute; inset-block: 0; left: 0; z-index: 10; grid-column: auto; box-shadow: 0 12px 40px rgb(0 0 0 / 0.28); }
+  .column-layout[data-column-right] > .column-side.is-drawer { left: auto; right: 0; }
+  .column-layout > .column-backdrop { position: absolute; inset: 0; z-index: 9; background: rgb(0 0 0 / 0.18); }
+  .column-side > * { flex: 1; min-width: 0; min-height: 0; }
+  .column-layout > .column-content { display: flex; flex-direction: column; grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; overflow: hidden; }
+  .column-content > * { flex: 1; min-width: 0; min-height: 0; }
+  .column-tools { position: absolute; top: 8px; left: 8px; z-index: 11; }
+  .column-layout[data-column-folded="true"] > .column-content { padding-top: 48px; }
+  div.column-layout[data-column-right][data-column-folded] { grid-template-columns: minmax(0, 1fr) var(--column-size); }
+  .column-layout[data-column-right] > .column-side { grid-column: 2; border-right: 0; border-left: 1px solid var(--line); }
+  .column-layout[data-column-right] > .column-content { grid-column: 1; }
+  .column-layout[data-column-right] > .column-resize { left: calc(100% - var(--column-size)); }
+  .column-layout[data-column-right] > .column-resize::after { right: auto; left: 0; }
+  .column-layout[data-column-right][data-column-folded="false"] > .column-tools { left: calc(100% - var(--column-size) + 8px); }
+  .column-layout[data-column-layout="calendar"] > .column-content { flex-direction: row; }
+  /* Wide screens: the column's own button (beside, or as a drawer with no room) opens the calendars. One control, not two. */
+  .column-layout[data-column-layout="calendar"] .cal__filters { display: none; }
+  .column-layout .cal__main { flex: 1; }
+  .column-layout .cal__panel { flex: none; width: 320px; }
+  .column-layout .sheet { position: relative; inset: auto; width: auto; flex: 1; }
+  .column-layout .wm-panel { width: auto; position: static; border: 0; }
+  .column-layout .wm-canvas { width: 100%; overflow-x: auto; }
+  .column-layout .inbox { height: 100%; }
+  .column-layout[data-column-layout][data-column-folded] .crail { display: flex; }
+  .column-layout[data-column-layout][data-column-folded] .chats__pane { display: flex; }
+  .column-layout[data-column-layout][data-column-folded] .cal__side { display: flex; position: static; width: auto; box-shadow: none; }
+  .app > .sidebar > .column-resize { position: fixed; left: calc(var(--sidebar-w) - 9px); }
+  .app.is-compact-nav > .sidebar > .column-resize { display: none; }
+}
+/* While a column is dragged, page frames must not take the pointer. */
+.is-column-resizing, .is-column-resizing * { cursor: col-resize !important; user-select: none !important; }
+.is-column-resizing iframe { pointer-events: none !important; }
+@media (max-width: 860px) { .column-resize, .column-tools { display: none; } }

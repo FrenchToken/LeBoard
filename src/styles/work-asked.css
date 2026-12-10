@@ -1,0 +1,59 @@
+/* #337: Work › Asked. The List view's anatomy (a 32 px column head, 42 px rows, one line between rows), one row per task. */
+.wa { container-type: inline-size; border-top: 1px solid var(--line); padding-bottom: 28px; }
+.wa-head, .wa-row {
+  display: grid; gap: 12px; align-items: center; padding: 0 8px;
+  grid-template-columns: 16px minmax(0, 1fr) 112px minmax(0, 160px) minmax(0, 150px) 76px 96px 60px;
+  grid-template-areas: "ic title label project agent date state more";
+}
+.wa-head { height: 32px; color: var(--text-3); font-size: 14px; }
+.wa-head > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-row { min-height: 42px; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: 14px; }
+.wa-row:hover, .wa-row[data-menu-open] { background: var(--hover); }
+.wa-state__ic { grid-area: ic; display: inline-grid; place-items: center; color: var(--text-3); }
+.wa-row.is-in-progress .wa-state__ic { color: var(--live-ink, var(--accent)); }
+.wa-row.is-done .wa-state__ic { color: var(--ok-ink, var(--text-2)); }
+.wa-title { grid-area: title; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wa-text { min-width: 0; overflow: hidden; color: var(--text); font: 500 15px var(--font); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.wa-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wa-text:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; border-radius: var(--r-mark); }
+.wa-row.is-done .wa-text, .wa-row.is-closed .wa-text { color: var(--text-3); }
+.wa-tk { flex: none; padding: 0 6px; border-radius: var(--w-tag, var(--r-control)); background: var(--lane); box-shadow: 0 0 0 1px var(--line); color: var(--text-2); font: 14px var(--mono); }
+.wa-gh { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-control); color: var(--text-3); }
+.wa-gh:hover { background: var(--press, var(--hover)); color: var(--text); }
+.wa-bk { flex: none; color: var(--text-3); font-size: 14px; }
+.wa-label { grid-area: label; min-width: 0; display: flex; }
+.wa-project, .wa-agent { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-project { grid-area: project; }
+.wa-agent { grid-area: agent; }
+.wa-date { grid-area: date; color: var(--text-3); white-space: nowrap; }
+.wa-state { grid-area: state; white-space: nowrap; }
+.wa-row > .todo-more, .wa-row > .todo-more-slot, .wa-row > .todo-row-acts { grid-area: more; justify-self: end; }
+.wa-none { color: var(--text-3); }
+.wa-sub { grid-column: 2 / -1; margin: -8px 0 8px; }
+.wa-empty { padding: 18px 8px; color: var(--text-3); font-size: 15px; }
+.wa-m { display: none; }
+
+/* A middle width (a narrow window, the 775 px tablet): the state word goes; its icon stays. */
+@container (max-width: 900px) {
+  .wa-head, .wa-row { grid-template-columns: 16px minmax(0, 1fr) 100px minmax(0, 130px) minmax(0, 120px) 64px auto;
+    grid-template-areas: "ic title label project agent date more"; }
+  .wa-head > :nth-child(7), .wa-state { display: none; }
+}
+
+/* A phone: the title on top; its label, project, agent and date on one quiet line under it. 44 px targets. */
+@container (max-width: 600px) {
+  .wa-head { display: none; }
+  .wa-row { grid-template-columns: 16px minmax(0, 1fr) auto; grid-template-areas: "ic title more" ". meta meta"; align-items: start; row-gap: 4px; padding: 10px 16px; }
+  .wa-state__ic { padding-top: 3px; }
+  .wa-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; }
+  .wa-label, .wa-project, .wa-agent, .wa-date, .wa-state { display: none; }
+  /* Each fact starts with a dot; the dot that begins a line is clipped, so a wrapped line never starts with one. */
+  .wa-m { grid-area: meta; display: block; min-width: 0; overflow: hidden; color: var(--text-3); font-size: 14px; }
+  .wa-m__in { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; margin-left: -18px; }
+  .wa-m__in > span { display: inline-flex; align-items: center; }
+  .wa-m__in > span::before { content: '·'; flex: none; width: 18px; text-align: center; }
+  .wa-title .wa-bk { display: none; }
+  .wa-gh { width: 44px; height: 44px; margin: -10px -8px; }
+  .wa-sub { margin: 0; }
+  .wa-empty { padding: 18px 16px; }
+}

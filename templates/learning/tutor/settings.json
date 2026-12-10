@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(./**)",
+      "Edit(./**)",
+      "Write(../courses/**)",
+      "Edit(../courses/**)",
+      "Write(../knowledge/**)",
+      "Edit(../knowledge/**)",
+      "Write(../competences.md)",
+      "Edit(../competences.md)",
+      "Write(../sessions/**)",
+      "Edit(../sessions/**)",
+      "Bash(node ../bin/board-artifacts list)",
+      "Bash(node ../bin/board-artifacts get *)",
+      "Bash(node ../bin/board-artifacts register *)",
+      "Bash(node ../bin/board-artifacts course *)",
+      "Skill"
+    ],
+    "deny": []
+  }
+}

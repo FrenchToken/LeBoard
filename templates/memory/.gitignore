@@ -1,0 +1,7 @@
+.state/
+notes/*
+!notes/.gitkeep
+inbox/*.md
+!inbox/README.md
+inbox/done/
+__pycache__/

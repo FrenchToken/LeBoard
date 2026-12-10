@@ -1,0 +1,764 @@
+/* Continuous Intelligence Radar & Sources Drawer
+ * Strictly follows La Régie design tokens (src/styles/system/tokens.css) for Light & Dark modes.
+ * Preserves one left edge, readable >= 14px typography, calm anti-FOMO visual hierarchy, and spatial stability.
+ */
+
+.intel-radar {
+  margin: 20px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intel-radar__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.intel-radar__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.intel-radar__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intel-radar__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: var(--track-display);
+  color: var(--text);
+}
+
+.intel-radar__pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--live-soft);
+  color: var(--live-ink);
+}
+
+.intel-radar__pulse.is-paused {
+  background: var(--surface-muted);
+  color: var(--text-3);
+}
+
+.intel-radar__pulse.is-scanning {
+  background: var(--signal-soft);
+  color: var(--signal-ink);
+}
+
+.intel-radar__pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-circle);
+  background: currentColor;
+}
+
+.intel-radar__sub {
+  margin: 0;
+  font-size: var(--fs-cap);
+  color: var(--text-3);
+}
+
+.intel-radar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.intel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--d-1) var(--ease), border-color var(--d-1) var(--ease);
+}
+
+.intel-btn:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--ink-faint);
+}
+
+.intel-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.intel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.intel-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.intel-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.intel-btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.intel-btn--quiet:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.intel-btn--active {
+  background: var(--live-soft);
+  border-color: transparent;
+  color: var(--live-ink);
+}
+
+/* ───────────── Breaking Highlight Strip (flat open editorial, no boxed block) ───────────── */
+
+.intel-breaking {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 20px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.intel-breaking__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.intel-breaking__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--signal-ink);
+}
+
+.intel-breaking__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intel-breaking__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.intel-breaking__item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.intel-breaking__link {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.intel-breaking__link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.intel-breaking__meta {
+  font-size: 13px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.intel-breaking__takeaway {
+  width: 100%;
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ───────────── Category Tabs ───────────── */
+
+.intel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.intel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease), border-color var(--d-1) var(--ease);
+}
+
+.intel-tab:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.intel-tab.is-active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-ink);
+}
+
+.intel-tab__count {
+  font-size: 12.5px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────────── Flat Editorial Radar Feed (zero boxed card containers) ───────────── */
+
+.intel-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.intel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  transition: opacity var(--d-1) var(--ease);
+}
+
+.intel-card:hover {
+  border-color: var(--line);
+}
+
+.intel-card.is-breaking {
+  border-color: var(--line);
+}
+
+.intel-card.is-read {
+  opacity: 0.68;
+  background: transparent;
+}
+
+.intel-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.intel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--w-tag);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--surface-muted);
+  color: var(--text-2);
+}
+
+.intel-badge--breaking {
+  background: var(--signal-soft);
+  color: var(--signal-ink);
+}
+
+.intel-badge--high {
+  background: var(--caution-soft);
+  color: var(--caution-ink);
+}
+
+.intel-badge--source {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.intel-badge--signal {
+  background: var(--live-soft);
+  color: var(--live-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.intel-card__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.intel-card__headline a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.intel-card__headline a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.intel-card__summary {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* ───────────── Actionable Takeaway (quiet flat editorial, zero nested box) ───────────── */
+
+.intel-takeaway {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+}
+
+.intel-takeaway__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.intel-takeaway__row {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.intel-takeaway__label {
+  font-weight: 600;
+  color: var(--text-2);
+  margin-right: 6px;
+}
+
+/* ───────────── Card Footer Actions ───────────── */
+
+.intel-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.intel-card__status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--live-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.intel-card__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger-ink);
+}
+
+.intel-empty {
+  padding: 20px 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.intel-notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--caution-soft);
+  color: var(--caution-ink);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intel-notice--ok {
+  background: var(--live-soft);
+  color: var(--live-ink);
+}
+
+.intel-notice--error {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+/* ───────────── Slide-over Sources Drawer ───────────── */
+
+.intel-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(20, 19, 17, 0.42);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.intel-drawer {
+  width: min(560px, 100vw);
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border-left: 1px solid var(--line-2);
+  box-shadow: var(--shadow-sheet);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.intel-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.intel-drawer__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.intel-drawer__sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+
+.intel-drawer__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.intel-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intel-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+}
+
+.intel-add-form__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.intel-add-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.intel-input,
+.intel-select {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.intel-input:focus,
+.intel-select:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+
+.intel-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intel-source-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.intel-source-row.is-disabled {
+  opacity: 0.62;
+  background: var(--surface-muted);
+}
+
+.intel-source-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.intel-source-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.intel-source-row__name {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.intel-source-row__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.intel-source-row__health {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.intel-health-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-circle);
+}
+
+.intel-health-dot--ok {
+  background: var(--live);
+}
+
+.intel-health-dot--empty {
+  background: var(--caution);
+}
+
+.intel-health-dot--error {
+  background: var(--danger);
+}
+
+.intel-health-dot--never {
+  background: var(--ink-faint);
+}
+
+.intel-source-row__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.intel-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.intel-toggle input {
+  width: 38px;
+  height: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--ink-faint);
+  border-radius: var(--r-pill);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--d-1) var(--ease);
+}
+
+.intel-toggle input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-circle);
+  background: var(--surface-solid);
+  transition: transform var(--d-1) var(--ease);
+}
+
+.intel-toggle input:checked {
+  background: var(--live);
+}
+
+.intel-toggle input:checked::after {
+  transform: translateX(16px);
+}
+
+.intel-toggle input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ───────────── BriefingEntry Breaking Pill ───────────── */
+
+.brief-entry__radar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--signal-soft);
+  color: var(--signal-ink);
+}
+
+/* ───────────── Responsive (Phone 390px) ───────────── */
+
+@media (max-width: 640px) {
+  .intel-add-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intel-btn,
+  .intel-tab {
+    min-height: 44px;
+  }
+
+  .intel-input,
+  .intel-select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .intel-drawer__head,
+  .intel-drawer__toolbar,
+  .intel-drawer__body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

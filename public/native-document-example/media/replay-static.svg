@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="system-ui, sans-serif">
+  <title>Replaying a log after a crash</title>
+  <rect width="960" height="420" fill="#f5f4f0"/>
+  <g font-size="18" fill="#1d1b18">
+    <text x="60" y="70" font-weight="600">Log</text>
+    <text x="540" y="70" font-weight="600">Pages after recovery</text>
+  </g>
+  <g fill="#fff" stroke="#b9b4ab" stroke-width="2">
+    <rect x="60" y="95" width="380" height="60" rx="10"/>
+    <rect x="60" y="170" width="380" height="60" rx="10"/>
+    <rect x="60" y="245" width="380" height="60" rx="10"/>
+    <rect x="540" y="95" width="360" height="60" rx="10"/>
+    <rect x="540" y="170" width="360" height="60" rx="10" stroke="#1f7650"/>
+    <rect x="540" y="245" width="360" height="60" rx="10"/>
+  </g>
+  <g font-size="17" fill="#57534c">
+    <text x="84" y="132">#1  balance A = 40</text>
+    <text x="84" y="207">#2  balance B = 75</text>
+    <text x="84" y="282">#3  balance C = 10</text>
+    <text x="564" y="132">A = 40</text>
+    <text x="564" y="207" fill="#1f7650">B = 75  (redone)</text>
+    <text x="564" y="282">C = 10</text>
+  </g>
+  <text x="60" y="370" font-size="16" fill="#6b665e">The write of page B was lost in the crash; replaying entry #2 restores it.</text>
+</svg>

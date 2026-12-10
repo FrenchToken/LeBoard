@@ -1,0 +1,41 @@
+{
+  "id": "reader",
+  "title": "Reader",
+  "purpose": "Extract observations and topic words from selected packets.",
+  "enabled": false,
+  "trigger": "Only after explicit user activation; no scheduler is installed.",
+  "schedule": {
+    "kind": "daily",
+    "times": [
+      "01:00"
+    ],
+    "timezone": "system"
+  },
+  "execution": {
+    "provider": "claude",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "command": [
+      "python3",
+      "bin/run-routine.py",
+      "reader",
+      "--run-once"
+    ]
+  },
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Reader",
+      "actor": "model:claude-haiku-5-5",
+      "trigger": "Explicit user request; scheduled activation adapter pending",
+      "reads": [
+        "Selected reading packets"
+      ],
+      "writes": [
+        "Dated observations"
+      ],
+      "status": "not built",
+      "does": "Extract observations and topic words from selected packets. The explicit Claude runner is available; Workflows activation is pending."
+    }
+  ]
+}

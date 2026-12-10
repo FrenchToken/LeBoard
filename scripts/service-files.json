@@ -1,0 +1,23 @@
+[
+  "package.json",
+  "package-lock.json",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "README.md",
+  "docs",
+  "server",
+  "shared",
+  "src",
+  "scripts",
+  "skills",
+  "templates",
+  "native",
+  "vendor",
+  "dist",
+  "node_modules",
+  "tests/mail-helpers.ts",
+  "tests/fake-github.ts",
+  "tests/fixtures/t3-engine-turn.ts",
+  "tests/fixtures/t3-views.ts",
+  "tests/spend-fixture.ts"
+]

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="system-ui, sans-serif">
+  <title>Log first, pages later</title>
+  <rect width="960" height="420" fill="#f5f4f0"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57534c"/></marker></defs>
+  <g fill="#fff" stroke="#b9b4ab" stroke-width="2">
+    <rect x="40" y="150" width="200" height="110" rx="14"/>
+    <rect x="380" y="60" width="200" height="110" rx="14"/>
+    <rect x="380" y="250" width="200" height="110" rx="14"/>
+    <rect x="720" y="250" width="200" height="110" rx="14"/>
+  </g>
+  <g fill="#1d1b18" font-size="22" text-anchor="middle">
+    <text x="140" y="212">Change</text>
+    <text x="480" y="112">Log on disk</text>
+    <text x="480" y="302">Page in memory</text>
+    <text x="820" y="302">Page on disk</text>
+  </g>
+  <g fill="#6b665e" font-size="15" text-anchor="middle">
+    <text x="480" y="140">1 · appended, fsync</text>
+    <text x="480" y="330">2 · changed</text>
+    <text x="820" y="330">3 · at checkpoint</text>
+  </g>
+  <g stroke="#57534c" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M240 190 C300 150 320 120 376 115"/>
+    <path d="M240 220 C300 260 320 300 376 305"/>
+    <path d="M580 305 L716 305" stroke-dasharray="7 6"/>
+  </g>
+</svg>

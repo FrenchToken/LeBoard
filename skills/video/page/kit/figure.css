@@ -1,0 +1,102 @@
+/* figure@4: figures for a calm reading page. Same classes and behaviour as figure@3; only the look changes.
+   A figure sits on the page, with no box around it. Soft fills and hairlines, the body font for every control,
+   the accent only for the thing in focus, ok and bad only for a right or wrong answer, motion under 200 ms. */
+
+/* A <figure> has a default side margin of 40 px. Without margin-inline: 0, the drawing has 278 px at a 390 px window and must scroll. */
+.fig { margin-block: 32px; margin-inline: 0; display: grid; gap: 14px; min-width: 0; }
+/* reading.css centres each direct child of body. Keep that for a figure placed there. */
+body > .fig { margin-inline: auto; }
+/* A drawing never shows its text under 14 px: figure.js sets its min-width and, on a narrow screen, it scrolls sideways here. */
+.fig-canvas { overflow-x: auto; min-width: 0; }
+.fig svg { display: block; width: 100%; height: auto; max-width: 100%; overflow: visible; fill: var(--ink); }
+.fig-canvas > svg { max-width: none; }
+.fig svg text { font-family: var(--font-body); }
+.fig svg .mono { font-family: var(--font-mono); }
+.fig svg .muted { fill: var(--muted); }
+.fig svg .bold { font-weight: 600; }
+/* Drawing vocabulary: soft fills and hairlines, never outlined bars. */
+.fig svg .fill-a { fill: var(--role-a-tint); stroke: none; }
+.fig svg .fill-b { fill: var(--role-b-tint); stroke: none; }
+.fig svg .fill-focus { fill: var(--accent); stroke: none; }
+.fig svg .panel { fill: var(--paper); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fig svg .hair { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fig svg .focus { fill: var(--accent); }
+.fig svg .ok { fill: var(--ok); } .fig svg .bad { fill: var(--bad); } .fig svg .warn { fill: var(--warn); }
+.fig svg .ok-fill { fill: var(--ok-tint); stroke: none; }
+.fig svg .bad-fill { fill: var(--bad-tint); stroke: none; }
+.fig svg .warn-fill { fill: var(--warn-tint); stroke: none; }
+.fig figcaption { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.fig figcaption b, .fig figcaption strong { color: var(--ink); font-weight: 600; }
+
+/* controls */
+.fig-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.fig button { font: 500 15px/1.2 var(--font-body); color: var(--ink); background: var(--soft); border: 0;
+  border-radius: 8px; padding: 8px 14px; min-height: 36px; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.fig button:hover { background: var(--soft-strong); }
+.fig button:focus-visible, .fig input:focus-visible, .term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fig .fig-play { min-width: 84px; font-weight: 600; }
+.fig .fig-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.fig .fig-chip { color: var(--muted); background: none; padding: 6px 12px; min-height: 32px; }
+.fig .fig-chip.done { color: var(--ink); }
+.fig .fig-chip.now { color: var(--accent); background: var(--accent-tint); }
+.fig .fig-slider { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center;
+  gap: 12px; flex: 1 1 100%; font-size: 15px; }
+.fig .fig-slider-name { font-weight: 500; }
+.fig .fig-slider-value { font: 500 15px/1.2 var(--font-body); font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
+/* Range inputs: a hairline track and a round white thumb. */
+.fig .fig-scrub, .fig .fig-slider input { flex: 1 1 160px; min-width: 0; width: 100%; height: 28px; margin: 0;
+  -webkit-appearance: none; appearance: none; background: none; accent-color: var(--accent); cursor: pointer; }
+.fig .fig-scrub::-webkit-slider-runnable-track, .fig .fig-slider input::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: var(--line); }
+.fig .fig-scrub::-moz-range-track, .fig .fig-slider input::-moz-range-track { height: 2px; border-radius: 1px; background: var(--line); }
+.fig .fig-scrub::-webkit-slider-thumb, .fig .fig-slider input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; margin-top: -7px; border-radius: 50%; background: #FFFFFF; border: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 1px 3px rgba(0, 0, 0, .22); }
+.fig .fig-scrub::-moz-range-thumb, .fig .fig-slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%;
+  background: #FFFFFF; border: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 1px 3px rgba(0, 0, 0, .22); }
+@media (max-width: 520px), (pointer: coarse) {
+  .fig button { min-height: 44px; }
+  .fig .fig-chip { min-height: 40px; }
+}
+@media (max-width: 520px) {
+  .fig .fig-slider { grid-template-columns: 1fr auto; }
+  .fig .fig-slider input { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* prediction: a soft fill, no border; on the page itself (Check) it uses the card tone. */
+.fig-predict { display: grid; gap: 12px; padding: 16px 18px; border-radius: 12px; background: var(--card); min-width: 0; overflow-wrap: anywhere; }
+.fig-predict-q { margin: 0; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.fig-predict-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.fig .fig-option { background: var(--paper); font-weight: 400; font-size: 16px; line-height: 1.3; text-align: left; border-radius: 10px;
+  padding: 9px 14px; max-width: 100%; box-shadow: inset 0 0 0 1px var(--line); }
+.fig .fig-option:hover { background: var(--paper); box-shadow: inset 0 0 0 1px var(--muted); }
+.fig .fig-option.right { background: var(--ok-tint); box-shadow: inset 0 0 0 1px var(--ok); }
+.fig .fig-option.wrong { background: var(--bad-tint); box-shadow: inset 0 0 0 1px var(--bad); }
+.fig .fig-option.right::before { content: "\2713\00a0"; color: var(--ok); font-weight: 600; }
+.fig .fig-option.wrong::before { content: "\2715\00a0"; color: var(--bad); font-weight: 600; }
+.fig .fig-option:disabled { cursor: default; opacity: 1; }
+.fig .fig-option:disabled:not(.right):not(.wrong) { color: var(--muted); }
+.fig .fig-skip { justify-self: start; background: none; padding: 4px 0; min-height: 0; color: var(--muted); font-weight: 400;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.fig .fig-skip:hover { background: none; color: var(--ink); }
+.fig-predict-r { margin: 0; font-size: 17px; line-height: 1.5; }
+.fig-why { font: 400 16px/1.3 var(--font-body); padding: 8px 12px; border: 0; border-radius: 8px; background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); min-width: 0; }
+.fig-why::placeholder { color: var(--muted); }
+.fig-hint { margin: 0; padding: 10px 12px; background: var(--paper); border-radius: 8px; font-size: 16px; line-height: 1.45; }
+.fig-wrong { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; }
+.fig-wrong li { padding-top: 6px; border-top: 1px solid var(--line); }
+.fig-wrong-option { font-weight: 600; }
+[data-after-answer][hidden] { display: none !important; }
+.fig.fig-check { margin-block: 24px; padding: 0; background: none; color: var(--ink); font-family: var(--font-body); }
+
+/* linked terms: a hairline under the word; the word and the figure parts light in the accent together. */
+.term { font-weight: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px;
+  text-underline-offset: 3px; cursor: default; border-radius: 3px; transition: background-color .15s ease, color .15s ease; }
+.term.lit { background: var(--accent-tint); color: var(--accent); text-decoration-color: currentColor; }
+.fig svg [data-term] { transition: fill .15s ease, stroke .15s ease; }
+.fig svg [data-term].lit:not(text):not(g) { stroke: var(--accent); stroke-width: 1.5px; }
+.fig svg text[data-term].lit, .fig svg g[data-term].lit text { fill: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fig button, .term, .fig svg [data-term] { transition: none; }
+}

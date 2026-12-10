@@ -1,0 +1,149 @@
+/* #605: 👍 / 👎 + one word on any output. Quiet inline control, Board tokens only. */
+.ovote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-size: 14px;
+  color: var(--ink);
+}
+.ovote--compact {
+  margin-left: auto;
+}
+.ovote__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  max-width: 100%;
+  transition: background-color .12s var(--ease), border-color .12s var(--ease), color .12s var(--ease);
+}
+.ovote__btn:hover:not(:disabled) { background: var(--hover); }
+.ovote__btn:focus-visible, .ovote__clear:focus-visible, .ovote__save:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ovote__btn:disabled { opacity: .5; cursor: default; }
+.ovote__btn.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+.ovote__btn.is-on:hover:not(:disabled) {
+  border-color: var(--ink-2);
+  background: var(--ink-2);
+}
+.ovote__word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 24ch;
+}
+.ovote__form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: min(460px, 100%);
+  max-width: 100%;
+}
+.ovote__input {
+  width: 100%;
+  min-height: 54px;
+  max-height: 240px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+.ovote__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ovote__counter {
+  margin-right: auto;
+  font-size: 14px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.ovote__input:focus { outline: none; border-color: var(--focus); }
+.ovote__save, .ovote__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.ovote__save {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+.ovote__save:hover:not(:disabled) { background: var(--ink-2); border-color: var(--ink-2); }
+.ovote__clear {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0 6px;
+}
+.ovote__clear:hover:not(:disabled) { color: var(--ink); background: var(--hover); }
+.ovote__counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.ovote__error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger-ink);
+}
+.ovote-bar {
+  margin-top: 24px;
+  padding: 14px 76px 24px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+.wp-vote {
+  margin-top: 16px;
+  padding: 14px 76px 76px 0;
+}
+
+@media (max-width: 760px) {
+  .ovote-bar { padding: 14px 76px 84px 0; }
+  .wp-vote { padding: 14px 76px 84px 16px; }
+  .wp-page .work-page__surface:has(.wp-vote) .wp-list { padding-bottom: 16px; }
+  .inbox-talk:has(.ovote__form) { padding-bottom: 24px; }
+  .ndoc .pend { padding-bottom: 48px; }
+}
+
+@media (max-width: 640px) {
+  .ovote { font-size: 16px; }
+  .ovote--compact { margin-left: 0; }
+  .ovote .ovote__btn, .ovote .ovote__save, .ovote .ovote__clear { min-height: 44px; min-width: 44px; }
+  .ovote .ovote__input { min-height: 64px; font-size: 16px; width: 100%; }
+}

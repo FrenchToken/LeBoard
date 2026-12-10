@@ -1,0 +1,8 @@
+#!/bin/sh
+# #511: refuse a commit on main. Work in a worktree (AGENTS.md, How to change).
+branch=$(git symbolic-ref --short -q HEAD)
+if [ "$branch" = "main" ]; then
+  echo "Never commit on main: work in a worktree (AGENTS.md, How to change)." >&2
+  exit 1
+fi
+exit 0

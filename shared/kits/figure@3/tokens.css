@@ -1,0 +1,27 @@
+/* figure@1 default tokens (video skill palette). Lowest specificity: a page's own :root tokens win. */
+:where(:root) {
+  --paper: #F2F1F0; --card: #FFFFFF; --ink: #201E1D; --muted: #6B6461; --line: #D8D3CF;
+  --accent: #E5401C; --accent-tint: #FBE2DA;
+  --role-a: #0E7C86; --role-a-tint: #DCEFF0;   /* first kind of data */
+  --role-b: #B9800E; --role-b-tint: #F6EBD3;   /* second kind of data */
+  --ok: #2C7A43; --ok-tint: #E2F1E6; --bad: #B2362B; --bad-tint: #F8E3E0;
+  --font-display: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) {
+    --paper: #151413; --card: #1F1D1C; --ink: #EEECEA; --muted: #A49E9A; --line: #3A3634;
+    --accent: #FF5A33; --accent-tint: #3D1F17;
+    --role-a: #5FC3CC; --role-a-tint: #16302F; --role-b: #E6B45A; --role-b-tint: #33280F;
+    --ok: #6CC08A; --ok-tint: #17291E; --bad: #F08A7E; --bad-tint: #33191A;
+    color-scheme: dark;
+  }
+}
+:where(:root[data-theme="dark"]) {
+  --paper: #151413; --card: #1F1D1C; --ink: #EEECEA; --muted: #A49E9A; --line: #3A3634;
+  --accent: #FF5A33; --accent-tint: #3D1F17;
+  --role-a: #5FC3CC; --role-a-tint: #16302F; --role-b: #E6B45A; --role-b-tint: #33280F;
+  --ok: #6CC08A; --ok-tint: #17291E; --bad: #F08A7E; --bad-tint: #33191A;
+  color-scheme: dark;
+}

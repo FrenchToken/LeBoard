@@ -1,0 +1,19 @@
+{
+  "schema": "master-board.artifact/1",
+  "id": "synthetic-retry-source-page",
+  "title": "Synthetic source page: a repeated request",
+  "summary": "Short notes from a synthetic reading conversation; no learning evidence.",
+  "kind": "explanation",
+  "context": "study",
+  "document": "document.json",
+  "creator": null,
+  "conceptIds": [
+    "idempotent-retries"
+  ],
+  "links": [],
+  "questions": [],
+  "origin": {
+    "kind": "external",
+    "url": "https://example.org/synthetic-retry-request"
+  }
+}

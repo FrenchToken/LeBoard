@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic reading examples</title>
+<script data-board-kit="figure@4"></script>
+<h1>Four fictional tool choices</h1>
+<p>All names, inputs and results are synthetic.</p>
+<ol>
+<li class="case"><h2>Exact name</h2><pre class="code" data-lang="python">search_tools("zephyr_echo")</pre>
+<ol class="ranked" data-pass="1"><li data-tool="zephyr_echo" data-expected>zephyr_echo</li></ol><p class="case-result">The named tool ranks first.</p></li>
+<li class="case"><h2>Other words</h2><pre class="code" data-lang="python">search_tools("quokka tiles")</pre>
+<ol class="ranked" data-pass="3"><li data-tool="zephyr_echo">zephyr_echo</li><li data-tool="quokka_tiles" data-expected>quokka_tiles</li></ol><p class="case-result">The matching tool is in the first three.</p></li>
+<li class="case"><h2>No match</h2><pre class="code" data-lang="python">search_tools("zorbax")</pre>
+<ol class="ranked" data-pass="0"></ol><p class="case-result">An empty result is expected.</p></li>
+<li class="case"><h2>Excluded tool</h2><pre class="code" data-lang="python">search_tools("quokka")</pre>
+<ol class="ranked" data-forbid="quokka_excluded"><li data-tool="zephyr_echo">zephyr_echo</li></ol><p class="case-result">The excluded tool is absent.</p></li>
+</ol></html>

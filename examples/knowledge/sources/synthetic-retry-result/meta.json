@@ -1,0 +1,21 @@
+{
+  "id": "synthetic-retry-result",
+  "title": "Synthetic supporting source: keeping a retry result",
+  "kind": "note",
+  "url": "https://example.org/synthetic-retry-result",
+  "author": "Synthetic author",
+  "date": "2026-01-03",
+  "added": "2026-01-03",
+  "synthetic": true,
+  "homeTopicId": "idempotent-retries",
+  "current": "cdcdd210d97ecbe8f1604c907930ab544e2d92ac30a61af65a10f45b096f4d93",
+  "versions": [
+    {
+      "sha256": "cdcdd210d97ecbe8f1604c907930ab544e2d92ac30a61af65a10f45b096f4d93",
+      "file": "versions/cdcdd210d97ecbe8f1604c907930ab544e2d92ac30a61af65a10f45b096f4d93.md",
+      "added": "2026-01-03T10:00:00Z",
+      "supersedes": null
+    }
+  ],
+  "page_artifact": null
+}

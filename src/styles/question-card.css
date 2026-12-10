@@ -1,0 +1,43 @@
+/*
+ * A question card (agora 2026-10-25, ACCORD): three actions, one line that
+ * says where the answer goes, everything else behind "…". No new boxes;
+ * text at 14px or more.
+ */
+
+/* The line under the question: where the answer goes, then how far it got. */
+.qdest { display: flex; align-items: flex-start; gap: 7px; margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.qdest svg { flex: none; margin-top: 3px; color: var(--ink-3); }
+.qdest--read, .qdest--read svg { color: var(--live-ink); }
+.qdest--uncertain, .qdest--uncertain svg,
+.qdest--chatBlocked, .qdest--chatBlocked svg,
+.qdest--chatUncertain, .qdest--chatUncertain svg,
+.qdest--chatOpenInDesktop, .qdest--chatOpenInDesktop svg { color: var(--caution-ink); }
+/* Not delivered: the line, then Retry and Copy answer on one row. */
+.qdest-stuck { display: flex; flex-direction: column; gap: 6px; }
+.qdest-stuck__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-left: 22px; }
+.qdest-stuck__actions .btn--sm { height: 32px; padding: 0 11px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.qdest-stuck__error { font-size: 14px; color: var(--caution-ink); }
+.qpage__panel .qdest-stuck { margin-bottom: 12px; }
+.qpage__panel .qdest-stuck .qdest { margin-bottom: 0; }
+.qpage__panel .qdest { margin-bottom: 12px; }
+
+/* The three actions: the same height everywhere, "…" as a square. */
+.qactions .btn--sm { height: 32px; padding: 0 11px; font-size: 14px; }
+.qactions .qactions__more { width: 32px; padding: 0; }
+
+/* Popup: the question scrolls; the footer keeps Send, then the other actions. The header's × closes. */
+.qdialog__foot { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 10px 16px 12px 20px; }
+.qdialog__foot .qactions { order: 0; flex-basis: auto; margin: 0; }
+.qdialog__answer { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.qdialog__answer:empty { display: none; }
+.qdialog__answer .btn--sm { height: 32px; padding: 0 12px; font-size: 14px; }
+.qdialog__answer .qclose__text { font-size: 14px; }
+.qform__send { min-width: 0; max-width: 100%; }
+.qform__send-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* The popup: the question alone, no frame and no "written by"; native-only = one quiet row of actions. */
+.qdialog .qcard--bare { padding: 0; border: 0; background: none; box-shadow: none; }
+.qdialog .qcard--bare .qcard__plain { font-size: 17px; line-height: 1.55; }
+.qdialog .qnative { padding: 0; border: 0; background: none; }
+.qdialog .qnative .native__open[aria-disabled="true"] { display: none; }
+.qdialog .qnative__actions { gap: 6px; }

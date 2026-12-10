@@ -1,0 +1,55 @@
+{
+  "voice": "am_fenrir",
+  "speed": 0.95,
+  "scheme": "light",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "One order",
+      "part": "order",
+      "kind": "signpost",
+      "lines": [
+        "First, follow one order from this browser. Then we will inspect the row that the service stores."
+      ]
+    },
+    {
+      "id": "request",
+      "chapter": "The request",
+      "lines": [
+        "A {user}user places an order for {item}two notebooks.",
+        "The {req}request goes to the {api}API. This service checks the order before it can store anything."
+      ],
+      "kind": "reveal",
+      "part": "order",
+      "hold_s": 1.2
+    },
+    {
+      "id": "write",
+      "chapter": "The row",
+      "poster": true,
+      "lines": [
+        "The API {write}writes one row into the {table}orders table.",
+        "{count}The table now holds one row. Its quantity field records both notebooks from the same request."
+      ],
+      "kind": "reveal",
+      "part": "order",
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "part": "order",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. The browser sends one request. The service checks it and stores one row, whose quantity records both notebooks."
+      ]
+    }
+  ],
+  "target_wpm": 145
+}

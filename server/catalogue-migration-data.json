@@ -1,0 +1,23 @@
+{
+  "page:zephyr-overview": {
+    "topics": [
+      "board"
+    ],
+    "project": "learning-system",
+    "purpose": "explain"
+  },
+  "page:quokka-example": {
+    "topics": [
+      "state"
+    ],
+    "project": "demo",
+    "purpose": "teach"
+  },
+  "page:quokka-status": {
+    "topics": [
+      "state"
+    ],
+    "project": "demo",
+    "purpose": "status"
+  }
+}

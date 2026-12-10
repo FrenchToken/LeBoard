@@ -1,0 +1,43 @@
+/* #349, #450: the Board's one timeline (src/components/Timeline.tsx). Laid out in pixels by placeLabels: dates above the
+   rail, labels under it, close points on a second row with a leader line. Before the first measure (one layout pass,
+   never painted) the texts are hidden. Today: a dark tick and its date in bold; the stretch behind today is darker.
+   Done: a filled marker with a check. Planned: a ring. No colour carries a state (design direction 2). */
+.pl-timeline{margin:6px 0 4px}
+.pl-tl{position:relative;height:92px;margin:6px 6px 10px;--pl-rail:29px}
+.pl-tl__rail{position:absolute;left:0;top:calc(var(--pl-rail) - 1px);height:2px;background:var(--line-2)}
+.pl-tl__rail--later{right:0;background:repeating-linear-gradient(90deg,var(--line-2) 0 6px,transparent 6px 11px)}
+.pl-tl__rail--past{right:auto;background:var(--text-3)}
+.pl-tl__pt{display:contents}
+.pl-tl__d,.pl-tl__l{position:absolute;width:max-content}
+.pl-tl__d{font-size:14px;line-height:20px;color:var(--text-3);white-space:nowrap}
+.pl-tl__pt.is-today .pl-tl__d{color:var(--text);font-weight:600}
+.pl-tl__m{position:absolute;display:grid;place-items:center;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:var(--r-full);background:var(--bg);box-shadow:inset 0 0 0 2px var(--text-3);color:var(--bg)}
+.pl-tl__pt.is-goal .pl-tl__m{width:14px;height:14px;box-shadow:inset 0 0 0 3px var(--text)}
+.pl-tl__pt.is-done .pl-tl__m{background:var(--text-3);box-shadow:none}
+.pl-tl__pt.is-done.is-goal .pl-tl__m{background:var(--text)}
+.pl-tl__pt.is-today:not(.is-done) .pl-tl__m{box-shadow:inset 0 0 0 3px var(--text)}
+.pl-tl__tick{position:absolute;width:3px;height:22px;transform:translate(-50%,-50%);background:var(--text);border-radius:var(--r-hairline)}
+.pl-tl__lead{position:absolute;width:1px;margin-left:-.5px;background:var(--line-2)}
+/* min-content wins over the max width: a long word widens the label (and is measured) instead of being cut. */
+.pl-tl__l{max-width:170px;min-width:min-content;font-size:15px;line-height:1.3;color:var(--text)}
+.pl-tl__pt.is-goal .pl-tl__l{font-weight:600}
+.pl-tl__pt.is-past:not(.is-today) .pl-tl__l{color:var(--text-3)}
+.pl-tl__key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 6px 0;font-size:14px;line-height:20px;color:var(--text-3)}
+.pl-tl__key span{display:inline-flex;align-items:center;gap:7px}
+.pl-key{display:inline-grid;place-items:center;width:12px;height:12px;border-radius:var(--r-full);box-shadow:inset 0 0 0 2px var(--text-3);color:var(--bg)}
+.pl-key--done{background:var(--text-3);box-shadow:none}
+.pl-key--now{width:3px;height:16px;border-radius:var(--r-hairline);background:var(--text);box-shadow:none}
+.pl-plist{display:none;list-style:none;margin:0;padding:0}
+.pl-plist li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
+.pl-plist__d{font-size:15px;color:var(--text-3)}
+.pl-plist__s{font-size:14px;color:var(--text-3)}
+.pl-plist li.is-goal span:nth-child(2){font-weight:600}
+.pl-plist li.is-today{box-shadow:inset 3px 0 0 var(--text);padding-left:10px}
+.pl-plist li.is-today .pl-plist__d{color:var(--text);font-weight:600}
+.pl-plist li.is-done span:nth-child(2){color:var(--text-2)}
+@media (max-width:640px){
+  .pl-tl{display:none}
+  .pl-tl__key{display:none}
+  .pl-plist{display:block}
+}
+.pl-timeline .pl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

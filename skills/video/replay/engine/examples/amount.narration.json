@@ -1,0 +1,52 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "dark",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "One chat occupies memory",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, follow one chat of eight thousand tokens on Llama. Its key and value vectors occupy the slab. The head grid and layers give that memory a visible structure."
+      ]
+    },
+    {
+      "id": "slice",
+      "chapter": "One token adds a slice",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Each token {change1}adds one hundred twenty eight kibibytes. That is two sets, thirty two layers, eight cached heads, and one hundred twenty eight numbers per head, at two bytes each."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "heads",
+      "chapter": "Remove grouped sharing",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Now {change2}give all thirty two query heads separate cached heads. The token count and layer count stay fixed. Only thickness changes, from eight heads to thirty two."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: a physical ratio",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. The same chat needs about one gigabyte with grouped heads, or about four without that sharing. The second slab is exactly four times thicker."
+      ]
+    }
+  ]
+}

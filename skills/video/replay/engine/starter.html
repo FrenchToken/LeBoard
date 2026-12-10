@@ -1,0 +1,215 @@
+<title>Starter Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- inject.py replaces these two tags with the kit's engine, inline. Keep them. -->
+<link rel="stylesheet" href="engine.css">
+<script src="engine.js"></script>
+<style>
+/* ROOMS EXAMPLE: use this only for a topology that needs separate camera rooms.
+   For other structures, start from examples/<scene>.html. Copy to WORK/replay/page.html,
+   then replace every text, the world and the steps. Name one colour per part of YOUR world here
+   (light and dark), from the engine's neutral hues. */
+:root { --client: var(--hue-1); --service: var(--hue-2); --store: var(--hue-5); }
+/* the world is drawn in rooms at 1/3 size and filmed at 3x zoom: strokes and rings are thin in world units */
+svg.world { --hl-width: 2.5; }
+.tok rect { stroke-width: 1; } .tok text { font-size: 6.5px; }
+svg.world text.f-client { fill: var(--client); } svg.world text.f-service { fill: var(--service); } svg.world text.f-store { fill: var(--store); }
+</style>
+
+<div id="page">
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">repository · area · what this PR does (starter: replace)</div>
+  <h1>One question the video answers, in plain words</h1>
+  <p class="lede">Two or three sentences: the scenario, what goes wrong or what is new, and what changes.</p>
+  <p class="src">Code: head <code>abc1234</code> (base <code>def5678</code>). Proof: what ran, where. Illustrative: what is constructed. Built by … on ….</p>
+</header>
+
+<figure class="video">
+  <video id="vid" controls preload="metadata" playsinline poster="poster.jpg" src="video.mp4" aria-label="Explainer video with narration and burned-in captions"></video>
+</figure>
+
+<section aria-labelledby="ans-h">
+  <h2 id="ans-h">Short answers</h2>
+  <div class="answers">
+    <div class="answer">
+      <div class="q">A question a newcomer asks</div>
+      <h3>A one-line answer.</h3>
+      <p class="small">Two or three sentences with one real example: a file, a value, an error.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="rep-h">
+  <div style="display:grid;gap:8px">
+    <h2 id="rep-h">Replay one order, step by step</h2>
+    <p>One sentence on the scenario. Use <b>Play with voice</b>, or the buttons and the arrow keys.</p>
+  </div>
+  <!-- the engine builds the map, the stepper, the step card and the state panel here -->
+  <div id="replay"></div>
+</section>
+
+<section aria-labelledby="ex-h">
+  <div style="display:grid;gap:8px">
+    <h2 id="ex-h">Your turn</h2>
+    <p>Write a short answer, even a guess. Drafts stay in this browser. Then press <b>Copy my answers</b> and paste them in the chat.</p>
+  </div>
+  <div class="ex">
+    <div class="tag">Question 1 · predict</div>
+    <h3>A case the video does not show</h3>
+    <p>Describe the case. Ask what happens, store by store.</p>
+    <label for="a1" class="small muted">Your answer</label>
+    <textarea id="a1" data-q="Q1 short name"></textarea>
+  </div>
+  <div class="sendbar">
+    <button type="button" class="primary" id="copy">Copy my answers</button>
+    <span class="small muted" id="copystatus" role="status"></span>
+  </div>
+  <textarea id="fallback" aria-label="Your answers as text" hidden readonly></textarea>
+</section>
+
+<section aria-labelledby="src-h" style="gap:10px">
+  <h2 id="src-h">Sources and limits</h2>
+  <ul class="plain small">
+    <li><b>Change:</b> the PR's plain title, its head and base commits, the files and lines that matter.</li>
+    <li><b>Not verified:</b> everything the evidence did not run.</li>
+  </ul>
+</section>
+
+</div>
+</div>
+
+<!-- The world: 1920 x 856 units, drawn as rooms. Each room is one cell of a 3 x 3 grid (640 x 285 units).
+     Draw a room's content inside <g data-room="NAME"> in the room's own units (0..640, 0..285): the engine
+     moves it to its cell. The camera visits one room per beat at 3x zoom, so text of 6.5 units renders
+     at 19.5 px and a 9-unit title at 27 px. Never draw text under 6 units (18 px on screen). -->
+<svg id="world" class="world" viewBox="0 0 1920 856" role="img" aria-label="Starter world: a laptop with a shop page, an API pod with its orders service, and a PostgreSQL database with an orders table.">
+  <g id="cam">
+    <!-- room "browser": the user's laptop -->
+    <g data-room="browser">
+      <text class="ti f-client" x="24" y="30" font-size="9">Browser</text>
+      <text class="mu" x="24" y="44" font-size="6.5">the user's laptop · illustrative</text>
+      <g id="w-laptop" class="a on">
+        <rect class="hl" x="144" y="56" width="352" height="194" rx="10"/>
+        <rect x="150" y="62" width="340" height="166" rx="8" style="fill:#0d1014;stroke:var(--line)" stroke-width="1.2"/>
+        <rect x="158" y="70" width="324" height="150" rx="4" style="fill:var(--surface)"/>
+        <path d="M120 228 H520 L506 244 H134 Z" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="1.2"/>
+        <text class="ti" x="172" y="90" font-size="8">Shop</text>
+      </g>
+      <g id="w-item" class="a on">
+        <rect class="hl" x="168" y="98" width="304" height="54" rx="6"/>
+        <rect x="172" y="102" width="296" height="46" rx="4" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="0.8"/>
+        <text x="182" y="121" font-size="7.5">Notebook</text>
+        <text class="mo mu" x="182" y="139" font-size="6.5">quantity 2</text>
+      </g>
+      <g id="w-btn" class="a on">
+        <rect class="hl" x="296" y="156" width="176" height="38" rx="8"/>
+        <rect x="300" y="160" width="168" height="30" rx="6" style="fill:var(--client)"/>
+        <text class="b" x="384" y="179" font-size="7.5" text-anchor="middle" style="fill:var(--surface)">Place order</text>
+      </g>
+    </g>
+
+    <!-- room "api": the pod and its process -->
+    <g data-room="api">
+      <text class="ti f-service" x="24" y="30" font-size="9">API pod</text>
+      <text class="mu" x="24" y="44" font-size="6.5">one container in the cluster · illustrative</text>
+      <g id="w-api" class="a on">
+        <rect class="hl" x="54" y="52" width="532" height="208" rx="14"/>
+        <rect x="60" y="58" width="520" height="196" rx="10" style="fill:var(--hue-2-tint);stroke:var(--service)" stroke-width="1.5"/>
+        <text class="mo mu" x="76" y="78" font-size="6.5">orders service · one Python process</text>
+        <rect x="100" y="96" width="440" height="80" rx="6" style="fill:var(--surface);stroke:var(--service)" stroke-width="1"/>
+        <text class="mo b" x="116" y="122" font-size="8">POST /orders</text>
+        <text class="mu" x="116" y="142" font-size="6.5">checks the order, then writes one row</text>
+        <text id="api-state" class="mo mu" x="116" y="164" font-size="6.5">status: waiting</text>
+      </g>
+    </g>
+
+    <!-- room "db": the database and its table -->
+    <g data-room="db">
+      <text class="ti f-store" x="24" y="30" font-size="9">PostgreSQL</text>
+      <text class="mu" x="24" y="44" font-size="6.5">the database · illustrative</text>
+      <g id="w-db" class="a on">
+        <path d="M30 84 V214 A60 14 0 0 0 150 214 V84" style="fill:var(--surface);stroke:var(--store)" stroke-width="1.5"/>
+        <ellipse cx="90" cy="84" rx="60" ry="14" style="fill:var(--surface-2);stroke:var(--store)" stroke-width="1.5"/>
+        <text class="mo" x="90" y="160" font-size="6.5" text-anchor="middle">shop_db</text>
+      </g>
+      <g id="w-table" class="a on">
+        <rect class="hl" x="174" y="52" width="442" height="208" rx="10"/>
+        <rect x="180" y="58" width="430" height="196" rx="6" style="fill:var(--surface);stroke:var(--store)" stroke-width="1.2"/>
+        <text class="mo b f-store" x="194" y="78" font-size="8">orders</text>
+        <g class="mo mu" font-size="6.5">
+          <text x="194" y="98">id</text><text x="240" y="98">item</text><text x="360" y="98">qty</text><text x="420" y="98">state</text>
+        </g>
+        <path d="M188 104 H602" style="stroke:var(--line)" stroke-width="0.8"/>
+        <g id="rows-orders"></g>
+        <text class="mu" x="194" y="240" font-size="6.5">rows:</text>
+        <text id="c-rows" class="mo b" x="222" y="240" font-size="6.5">0</text>
+      </g>
+    </g>
+
+    <!-- moving tokens: drawn around (0, 0); the engine places them -->
+    <g id="tok-req" class="tok"><rect x="-46" y="-10" width="92" height="20" rx="10" style="fill:var(--surface);stroke:var(--client)"/><text x="0" y="2.3" text-anchor="middle">POST /orders</text></g>
+    <g id="tok-row" class="tok"><rect x="-50" y="-10" width="100" height="20" rx="4" style="fill:var(--surface);stroke:var(--store)"/><text x="0" y="2.3" text-anchor="middle">INSERT 1 row</text></g>
+  </g>
+</svg>
+
+<script id="timing" type="application/json">__TIMING__</script>
+<script>
+(function () {
+  "use strict";
+  const TABLE = { title: "<code>orders</code> table (PostgreSQL)", color: "var(--store)", kind: "table", columns: ["id", "item", "qty", "state"] };
+  const API = { title: "API process", color: "var(--service)", kind: "kv" };
+  // One step per beat. `state` is the exact content of each store after the step; a block replaces the
+  // previous step's block with the same title, and blocks a step does not list carry forward.
+  const STEPS = [
+    { title: "Start with one order", text: "Follow the browser request, then inspect the stored row.",
+      vbasis: "Illustrative starter scenario", state: [] },
+    { title: "1 · The request", path: "Browser → API pod",
+      text: "The user presses Place order for two notebooks. The browser sends POST /orders to the API pod.",
+      basis: "Illustrative: a starter scenario. Replace it with one real request from the evidence.",
+      vbasis: "Illustrative starter scenario",
+      state: [{ ...API, items: [["request", "POST /orders"], ["status", "request received"]] }, { ...TABLE, rows: [], empty: "(no rows yet)" }] },
+    { title: "2 · The row", path: "API pod → PostgreSQL",
+      text: "The orders service writes one row into the orders table, then answers 201 Created.",
+      basis: "Illustrative: a starter scenario.",
+      vbasis: "Illustrative starter scenario",
+      state: [{ ...API, items: [["request", "POST /orders"], ["status", "201 Created"]] }, { ...TABLE, rows: [["1", "notebook", "2", "new"]] }] },
+    { title: "Recap: one request, one row", text: "The request reaches the service. The service writes the order.",
+      vbasis: "Illustrative starter scenario", state: [] },
+  ];
+
+  const R = Replay.create({
+    steps: STEPS,
+    modes: { demo: { label: "Illustrative", color: "var(--muted)" } },
+    rooms: { browser: [0, 1], api: [1, 1], db: [2, 1] },   // grid cells [column, row] of the 3 x 3 grid
+    rows: {
+      orders: { g: "rows-orders", x: 194, y0: 120, lh: 18, rows: [{ id: "o1", cells: ["1", "notebook", "2", "new"], init: 0 }],
+        // a table row: one text per column, at the header's x positions (relative to x = 194)
+        draw: (rw, g, el) => rw.cells.forEach((c, i) => g.appendChild(el("text", { x: [0, 46, 166, 226][i], y: 0, class: "mo", "font-size": 6.5 }, c))) },
+    },
+    drill: "starter-replay-answers-v1",
+  });
+  const { cue, camTo, at, pulse, trip, text, row, count, focus, unfocus } = R;
+
+  // 1 · The request: the camera starts in the browser room and follows the request to the API room
+  camTo("browser", 0, 0);
+  pulse("w-btn", cue("user"));
+  pulse("w-item", cue("item"));
+  const arrive = trip("tok-req", cue("req"), at("browser", [384, 175]), at("api", [320, 120]), 1.3, [640, 380]);
+  camTo("api", cue("req") + 0.1, 1.3);
+  text("api-state", arrive, "status: request received", "mo b f-service");
+  pulse("w-api", Math.max(cue("api"), arrive));
+
+  // 2 · The row: the camera follows the write to the database room; the table is the focus
+  text("api-state", cue("write"), "status: writing one row");
+  const land = trip("tok-row", cue("write"), at("api", [320, 150]), at("db", [300, 120]), 1.2, [1280, 330]);
+  camTo("db", cue("write") + 0.1, 1.2);
+  row("orders", "o1", land);
+  text("api-state", land + 0.3, "status: 201 Created", "mo b f-ok");
+  focus("w-table", cue("table")); pulse("w-table", cue("table"));
+  count("c-rows", cue("count"), 1);
+  unfocus(cue("count") + 1.2);
+
+  R.start();
+})();
+</script>

@@ -1,0 +1,551 @@
+/* Morning Kickoff (Today) & Ticket Suggestions / Harvest Queue (Work).
+   Uses pure system radius tokens and semantic palette tokens for light & dark harmony. */
+
+/* ---------- Compact collapsible ribbon on Work (flat hairline row, no box) ---------- */
+.kickoff-ribbon {
+  margin: 0 24px 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+  transition: background var(--d-1) var(--ease);
+}
+
+.kickoff-ribbon.is-open {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.kickoff-ribbon__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 8px 4px 10px;
+  min-width: 0;
+}
+
+.kickoff-ribbon__trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 4px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text);
+  font: 14px var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kickoff-ribbon__trigger:hover {
+  background: var(--hover);
+}
+
+.kickoff-ribbon__label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+  flex: none;
+}
+
+.kickoff-ribbon__teaser {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--text-2);
+  font-size: 13.5px;
+  overflow: hidden;
+}
+
+.kickoff-ribbon__proj {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: var(--r-compact);
+  background: var(--hover);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.kickoff-ribbon__headline {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kickoff-ribbon__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.kickoff-ribbon__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-2);
+  font: 500 13.5px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kickoff-ribbon__btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.kickoff-ribbon__btn--open {
+  color: var(--accent);
+}
+
+.kickoff-ribbon__btn--open:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.kickoff-tray {
+  max-height: 284px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  padding: 2px 12px 6px;
+  scrollbar-width: thin;
+}
+
+/* ---------- Full surface (Work › Suggestions tab & Today Morning Kickoff) ---------- */
+.kickoff-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface-muted);
+}
+
+.kickoff-strip--work.kickoff-strip--full {
+  margin: 0 0 28px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.kickoff-strip__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kickoff-strip__title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kickoff-strip__title-row h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.kickoff-strip__icon {
+  color: var(--accent);
+  flex: none;
+}
+
+.kickoff-strip__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.kickoff-strip__edition {
+  font-size: 13px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* ---------- Filter toolbar in Work › Suggestions tab ---------- */
+.kickoff-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-bottom: 4px;
+}
+
+.kickoff-filter-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kickoff-fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: var(--surface-muted);
+  color: var(--text-2);
+  font: 500 13.5px var(--font);
+  cursor: pointer;
+}
+
+.kickoff-fchip:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.kickoff-fchip.is-on {
+  background: var(--press);
+  border-color: var(--line-strong);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.kickoff-fchip > span {
+  color: var(--text-3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Promoted feedback banner ---------- */
+.kickoff-strip__promoted {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 10px 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1px solid color-mix(in srgb, var(--live) 35%, var(--line));
+  background: var(--live-soft);
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.kickoff-strip .kickoff-strip__promoted {
+  margin: 0;
+}
+
+.kickoff-strip__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--live-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kickoff-strip__open:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Proposal rows ---------- */
+.kickoff-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kickoff-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-square);
+  background: transparent;
+  transition: background var(--d-1) var(--ease);
+}
+
+.kickoff-list > .kickoff-card:first-child {
+  border-top: 0;
+}
+
+.kickoff-card:hover {
+  background: color-mix(in srgb, var(--hover) 55%, transparent);
+}
+
+.kickoff-card--compact {
+  padding: 8px 4px;
+  gap: 12px;
+}
+
+.kickoff-card.is-other-scope {
+  opacity: 0.72;
+}
+
+.kickoff-card__body {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kickoff-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.kickoff-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: var(--hover);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.kickoff-badge--bug {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.kickoff-badge--risk {
+  background: var(--signal-soft);
+  color: var(--signal-ink);
+}
+
+.kickoff-badge--follow-up {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.kickoff-badge--todo {
+  background: var(--live-soft);
+  color: var(--live-ink);
+}
+
+.kickoff-meta-item {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.kickoff-meta-item--proj {
+  font-weight: 500;
+}
+
+.kickoff-target {
+  font-size: 12.5px;
+  padding: 1px 6px;
+  border-radius: var(--r-compact);
+  background: var(--hover);
+  border: 0;
+  color: var(--text-2);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kickoff-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-3);
+  text-decoration: none;
+}
+
+.kickoff-source-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.kickoff-meta-time {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.kickoff-card__title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.kickoff-card--compact .kickoff-card__title {
+  font-size: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kickoff-card__snippet {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: var(--text-2);
+}
+
+.kickoff-card--compact .kickoff-card__snippet {
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Calm, high-contrast row actions ---------- */
+.kickoff-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.kickoff-btn-promote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface));
+  color: var(--accent);
+  font: 600 13.5px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease), border-color var(--d-1) var(--ease);
+}
+
+.kickoff-btn-promote:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.kickoff-btn-promote:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.kickoff-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-2);
+  font: 500 13.5px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kickoff-btn-quiet:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.kickoff-btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.kickoff-btn-icon:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.kickoff-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 14.5px;
+}
+
+.kickoff-empty p {
+  margin: 0;
+}
+
+.kickoff-strip__private {
+  margin: 0;
+  padding: 6px 12px 10px;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+
+.kickoff-strip .kickoff-strip__private {
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .kickoff-ribbon {
+    margin: 0 16px 10px;
+  }
+
+  .kickoff-ribbon__teaser {
+    display: none;
+  }
+
+  .kickoff-card {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}

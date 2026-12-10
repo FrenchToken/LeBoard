@@ -1,0 +1,156 @@
+/* #336: the to-do row menu (project page, To-dos view, Today). */
+
+/* The "…" button keeps its place on every row, so showing it on hover moves nothing. */
+.todo-more {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-control);
+  background: transparent; color: var(--text-3); cursor: pointer; opacity: 0; transition: opacity var(--d-1, .12s) var(--ease, ease);
+}
+.todo-more:hover { background: var(--hover); color: var(--text); }
+.todo-more:focus-visible { opacity: 1; outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+[data-todo-row]:hover .todo-more, [data-todo-row]:focus-within .todo-more, [data-todo-row][data-menu-open] .todo-more, .todo-more[aria-expanded="true"] { opacity: 1; }
+[data-todo-row] { -webkit-touch-callout: none; }
+/* A touch screen has no hover: the button is always there, and 44 px. */
+@media (hover: none) {
+  .todo-more { opacity: 1; width: 44px; height: 44px; margin: -8px -8px -8px 0; }
+}
+@media (max-width: 600px) {
+  .todo-more { opacity: 1; width: 44px; height: 44px; margin: -8px -8px -8px 0; }
+}
+
+/* The menu reads at 14 px; lines are 36 px, 44 px on a phone. */
+.todo-menu { min-width: 232px; }
+.todo-menu .cmenu__item { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+.todo-menu .cmenu__tag { max-width: none; margin-left: auto; padding: 0; background: none; color: var(--ink-3); font-size: 14px; }
+.todo-menu .cmenu__heading { padding: 8px 10px 2px; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+@media (hover: none), (max-width: 600px) {
+  .todo-menu .cmenu__item { min-height: 44px; }
+}
+
+/* The Why panel sits over the row, like the menu it replaces. */
+.todo-why {
+  width: min(320px, calc(100vw - 16px)); padding: 12px; border-radius: var(--r-sm); background: var(--surface-raised); box-shadow: var(--shadow-pop);
+  color: var(--ink); font-size: 14px;
+}
+.todo-why form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.todo-why__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.todo-why__field { display: flex; flex-direction: column; gap: 4px; color: var(--ink-3); font-size: 14px; }
+.todo-why input { width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line-strong, var(--line)); border-radius: var(--r-control);
+  background: var(--surface-solid, var(--bg)); color: var(--ink); font: 15px/1.3 var(--font); box-sizing: border-box; }
+.todo-why input:focus { outline: 2px solid var(--focus, var(--accent)); outline-offset: -1px; }
+.todo-why__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.todo-why__actions button { min-height: 32px; padding: 0 12px; border-radius: var(--r-control); font: 500 14px var(--font); cursor: pointer; }
+.todo-why__cancel { border: 1px solid var(--line); background: transparent; color: var(--ink-2); }
+.todo-why__save { border: 0; background: var(--ink); color: var(--on-ink); }
+@media (hover: none), (max-width: 600px) {
+  .todo-why input { min-height: 44px; font-size: 16px; }
+  .todo-why__actions button { min-height: 44px; }
+}
+
+/* "Postponed · <reason>": quiet, one line, under the title. */
+.todo-postponed { display: block; min-width: 0; overflow: hidden; color: var(--text-3); font-size: 14px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Rows without a menu (a local task, an agent request) keep the same right edge. */
+.todo-more-slot { flex: none; width: 28px; }
+@media (hover: none), (max-width: 600px) { .todo-more-slot { width: 36px; } }
+
+/* Project page. */
+.ph-task__edit { width: 100%; min-width: 0; padding: 2px 6px; margin: -3px -7px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--bg); color: var(--text); font: 17px/1.3 var(--font); }
+.ph-task.is-closed .ph-task__reason.is-empty { color: var(--text-3); }
+
+/* To-dos view: trailing column for × and "…"; the postponed line sits under the title. */
+.wt-row[data-todo-row] { grid-template-columns: 18px minmax(0, 1fr) 170px 150px 120px auto; }
+.wt-row .todo-postponed { grid-column: 2 / -1; margin-top: -8px; padding-bottom: 8px; }
+.wt-fold { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; cursor: pointer; text-align: left; }
+.wt-fold svg { color: var(--text-3); }
+.wt-closedrow { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; border-top: 1px solid var(--line); }
+.wl-rows > .wt-closedrow:first-child { border-top: 0; }
+.wt-closed__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wt-closed__text .wt-text { color: var(--text-2); white-space: normal; overflow-wrap: anywhere; }
+.wt-closed__reason { font-size: 15px; line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
+.wt-closed__meta { font-size: 14px; color: var(--text-3); }
+.wt-restore { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-control); background: transparent; color: var(--text-2); font: 500 14px var(--font); cursor: pointer; }
+@media (max-width: 720px) {
+  .wt-row[data-todo-row] { grid-template-columns: 18px minmax(0, 1fr) auto auto; grid-template-areas: "ic title due more" ". meta meta meta"; }
+  .wt-row > .todo-more, .wt-row > .todo-more-slot, .wt-row > .todo-row-acts { grid-area: more; }
+  .wt-row .todo-postponed { margin-top: 0; padding-bottom: 0; }
+  .wt-row.is-editing .wt-title .work-todo__title { display: block; }
+  .wt-row.is-editing .wt-text--m { display: none; }
+  .wt-closedrow { padding: 10px 16px; }
+  .wt-restore { min-height: 44px; }
+}
+
+/* Today: × and "…" in a third column, beside the title and its grey line. */
+.work-request.work-request--compact:has(> .todo-more, > .todo-row-acts) { grid-template-columns: 20px minmax(0, 1fr) auto; }
+.work-request--compact > .todo-more, .work-request--compact > .todo-row-acts { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+.work-request--compact > .todo-postponed { grid-column: 2; }
+.work-request__edit-title { min-width: 0; padding: 1px 6px; margin: -2px -7px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--bg); color: var(--ink); font: inherit; }
+
+/* #337: the label chip after a to-do's title; quiet, by tone, never under 14 px. */
+.todo-label {
+  flex: none; display: inline-flex; align-items: center; max-width: 12em; height: 22px; padding: 0 7px; border-radius: var(--r-control);
+  background: var(--surface-muted, var(--hover)); color: var(--text-2); font: 500 14px/1 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ph-task__line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ph-task__line .ph-task__title { min-width: 0; }
+.ph-task__line .ph-task__edit { flex: 1; min-width: 0; }
+.ph-task.is-done .todo-label, .wt-row.is-done .todo-label { opacity: .6; }
+
+/* #598: immediate delete × on Inbox cards and task rows. Same quiet geometry as .todo-more: hidden until hover/focus, always shown on touch. */
+.todo-row-acts { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px; }
+.item-delete-btn {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-control);
+  background: transparent; color: var(--text-3); cursor: pointer; opacity: 0; transition: opacity var(--d-1, .12s) var(--ease, ease), color var(--d-1, .12s) var(--ease, ease), background-color var(--d-1, .12s) var(--ease, ease);
+}
+.item-delete-btn:hover { background: var(--hover); color: var(--danger-ink, var(--danger, var(--text))); }
+.item-delete-btn:focus-visible { opacity: 1; outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; color: var(--danger-ink, var(--danger, var(--text))); }
+[data-todo-row]:hover .item-delete-btn, [data-todo-row]:focus-within .item-delete-btn, [data-todo-row][data-menu-open] .item-delete-btn,
+[data-deletable-card]:hover .item-delete-btn, [data-deletable-card]:focus-within .item-delete-btn, [data-deletable-card][data-menu-open] .item-delete-btn { opacity: 1; }
+.qrow__who > .item-delete-btn { margin-left: auto; margin-top: -3px; margin-bottom: -3px; }
+.inbox-document__source > .item-delete-btn { margin-left: auto; }
+.today-zones .today-now-card { position: relative; }
+.today-zones .today-now-card > .item-delete-btn { position: absolute; top: 14px; right: 14px; }
+.wp-page .wp-card .work-card__move .item-delete-btn { opacity: 1; background: var(--surface-raised); }
+.wp-lr__act { display: inline-flex; align-items: center; justify-content: flex-end; }
+@media (hover: none), (max-width: 600px) {
+  .item-delete-btn { opacity: 1; width: 44px; height: 44px; }
+  .todo-row-acts .todo-more { margin: -8px -8px -8px 0; }
+  .todo-row-acts .item-delete-btn { margin: -8px 0; }
+  .todo-row-acts .item-delete-btn:last-child { margin-right: -8px; }
+  .qrow__who > .item-delete-btn { margin: -10px -8px -10px auto; }
+  .inbox-document__source > .item-delete-btn { margin: -8px -8px -8px auto; }
+  .today-zones .today-now-card > .item-delete-btn { top: 8px; right: 8px; }
+}
+
+/* #600: delete controls on Library rows, tree rows, page/document headers, Learn rows, and Library › Deleted view. */
+.library-table__act { display: flex; align-items: center; justify-content: flex-end; }
+.ltree-folder__right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.ltree__row--page .item-delete-btn { width: 22px; height: 22px; margin-left: 2px; }
+.alibrary__reader-header > .item-delete-btn { margin-left: auto; opacity: .72; }
+.alibrary__reader-header > .item-delete-btn:hover, .alibrary__reader-header > .item-delete-btn:focus-visible { opacity: 1; }
+.ndoc__head .item-delete-btn, .areader__head .item-delete-btn { opacity: .72; }
+.ndoc__head .item-delete-btn:hover, .ndoc__head .item-delete-btn:focus-visible,
+.areader__head .item-delete-btn:hover, .areader__head .item-delete-btn:focus-visible { opacity: 1; }
+
+/* Learn removed states (documents are deleted from the Library or the reader, never from Learn rows). */
+.astep.is-removed .astep__title, .atopic-step.is-removed .nlesson-steps__of { color: var(--ink-3, var(--text-3)); text-decoration: line-through; }
+.astep__removed { color: var(--ink-3, var(--text-3)); font-style: italic; }
+.is-removed { color: var(--ink-2, var(--text-2)); }
+
+/* Library › Deleted view (?view=deleted). */
+.deleted-lib__empty { color: var(--ink-3, var(--text-3)); font-size: 15px; }
+.deleted-lib__list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.deleted-lib__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.deleted-lib__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.deleted-lib__head { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.deleted-lib__kind { flex: none; padding: 1px 7px; border-radius: var(--r-control); background: var(--surface-muted, var(--hover)); color: var(--text-2, var(--ink-2)); font: 500 13px/1.4 var(--font); }
+.deleted-lib__title { font: 550 15px/1.35 var(--font); color: var(--ink, var(--text)); overflow-wrap: anywhere; }
+.deleted-lib__reason { margin: 0; font-size: 14px; color: var(--ink-2, var(--text-2)); overflow-wrap: anywhere; }
+.deleted-lib__meta { margin: 0; font-size: 14px; color: var(--ink-3, var(--text-3)); }
+.deleted-lib__restore { display: inline-flex; align-items: center; gap: 6px; }
+.deleted-lib__restore:hover:not(:disabled) { background: var(--hover); color: var(--ink, var(--text)); }
+
+@media (hover: none), (max-width: 600px) {
+  .ltree__row--page .item-delete-btn { width: 44px; height: 44px; }
+  .deleted-lib__row { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .deleted-lib__restore { justify-self: start; min-height: 44px; }
+}

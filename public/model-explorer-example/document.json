@@ -1,0 +1,10 @@
+{
+  "schema": "master-board.document/1",
+  "lang": "en",
+  "lead": "Follow the shapes from a small teaching model to Llama. Rotate the network, inspect a tensor, and ask about it here.",
+  "blocks": [
+    { "type": "heading", "id": "explore", "level": 2, "text": "A tiny GPT, then Llama" },
+    { "type": "text", "id": "start", "markdown": "A tensor is an array of numbers. Its shape lists its dimensions. Use the model selector to compare the teaching model with Llama. The values are illustrative. This page does not run a language model." },
+    { "type": "model3d", "id": "network", "title": "Inside the model", "model": "tiny-gpt", "layout": "lesson" }
+  ]
+}

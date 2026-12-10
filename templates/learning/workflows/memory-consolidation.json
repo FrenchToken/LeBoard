@@ -1,0 +1,41 @@
+{
+  "id": "memory-consolidation",
+  "title": "Memory consolidation",
+  "purpose": "Rebuild the local memory index from evidence-linked inbox notes.",
+  "enabled": false,
+  "trigger": "Only after explicit user activation; no scheduler is installed.",
+  "schedule": {
+    "kind": "daily",
+    "times": [
+      "01:30"
+    ],
+    "timezone": "system"
+  },
+  "execution": {
+    "provider": "claude",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "command": [
+      "python3",
+      "bin/run-routine.py",
+      "memory-consolidation",
+      "--run-once"
+    ]
+  },
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Memory consolidation",
+      "actor": "model:claude-haiku-5-5",
+      "trigger": "Explicit user request; scheduled activation adapter pending",
+      "reads": [
+        "Memory inbox notes"
+      ],
+      "writes": [
+        "Local memory index"
+      ],
+      "status": "not built",
+      "does": "Rebuild the local memory index from evidence-linked inbox notes. The explicit Claude runner is available; Workflows activation is pending."
+    }
+  ]
+}

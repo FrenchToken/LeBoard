@@ -1,0 +1,8 @@
+{
+  "schema": "leboard.demo-screenshots/1",
+  "mode": "demo",
+  "synthetic": true,
+  "temporaryHome": true,
+  "temporaryData": true,
+  "port": 53859
+}

@@ -1,0 +1,62 @@
+/* #555: model spend in USD on the Usage page, read from T3 Code. */
+import type { T3EngineDownReason } from '../../shared/t3-chat';
+
+export const spendEn = {
+  title: (days: number) => `Spend · last ${days} days`,
+  titleHours: 'Spend · last 2 days, by hour',
+  atListPrice: 'at list price',
+  day: 'Day',
+  hour: 'Hour',
+  resolution: 'Chart resolution',
+  loading: 'Reading spend from T3 Code…',
+  failed: (reason: string) => `Spend could not be read: ${reason}`,
+  calculating: 'Calculating',
+  calculatingText: 'T3 Code is still scanning the logs. These numbers can change; the Board reads them again in a few seconds.',
+  notConnected: 'Dollars appear once the Board is connected to T3 Code.',
+  reason: {
+    'no-token': 'No T3 Code token is stored yet.',
+    'auth-refused': 'T3 Code refused the Board\'s token.',
+    unreachable: 'T3 Code is not running.',
+    timeout: 'T3 Code did not answer in time.',
+    failed: 'T3 Code could not send the usage summary.',
+  } satisfies Record<T3EngineDownReason, string>,
+  tokensStay: 'The token counts below come from the Board and work as before.',
+  stale: (time: string) => `T3 Code did not answer now. These numbers were read at ${time}.`,
+  contract: (version: number | null, expected: number) => version === null
+    ? `T3 Code sent no usage contract version. This Board reads versions 4 to ${expected}. No dollar value is shown.`
+    : `T3 Code sent usage contract ${version}. This Board reads versions 4 to ${expected}. Update T3 Code to see dollars.`,
+  skipped: (n: number) => `${n} usage row${n === 1 ? '' : 's'} from T3 Code could not be read and ${n === 1 ? 'is' : 'are'} not in this total. The real spend is higher.`,
+  unpricedWarn: (n: number) => `not in this total`,
+  none: 'No usage in T3 Code for these days.',
+  notFiltered: 'Spend covers every model: the provider and model filters do not apply here.',
+  share: 'Share by tool',
+  chartTitle: (days: number) => `Spend per day, last ${days} days, by tool`,
+  chartTitleHours: 'Spend per hour, last 2 days, by tool',
+  noBars: 'No spend in this period.',
+  sourceLabel: 'Price source:',
+  sourceShort: { providerReported: 'Reported', modelPriced: 'From rates', unpriced: 'Unpriced' },
+  source: { providerReported: 'Provider-reported', modelPriced: 'Priced from rates', unpriced: 'Unpriced' },
+  sourceTitle: {
+    providerReported: 'The tool\'s own log gave the cost of each call.',
+    modelPriced: 'Tokens × the model\'s list rate from T3 Code\'s price table.',
+    unpriced: 'No rate was found for these records: their cost is unknown, not zero.',
+  },
+  records: (n: number) => `${n} record${n === 1 ? '' : 's'}`,
+  ratesLabel: 'Rates:',
+  ratesTable: 'LiteLLM price table',
+  ratesFetched: (time: string) => `, fetched ${time}`,
+  ratesUnavailable: 'Rates: unavailable',
+  listPriceNote: 'Cost is the list price of this work, not a subscription bill: a Max or Pro plan pays a flat price.',
+  cost: 'Cost',
+  priceSource: 'Price source',
+  noRow: 'T3 Code has no row for this model name.',
+  costPeriod: 'Cost covers the whole period, not the selected day.',
+  total: 'Total',
+  unpricedCount: (n: number) => `${n} unpriced`,
+  costUnknown: 'Unknown',
+  allUnpriced: 'no record has a price yet',
+  unpricedNotice: (n: number) => `${n} record${n === 1 ? '' : 's'} had no price and ${n === 1 ? 'is' : 'are'} not in this total.`,
+  costDayNote: 'Cost is shown for the whole period only: go back to the period to see it.',
+};
+
+export type SpendMessages = typeof spendEn;

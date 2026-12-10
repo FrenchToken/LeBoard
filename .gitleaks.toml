@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact workflow comparison, not a credential"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^shared/workflow-repair\.ts$''']
+regexes = ['''^    \?\x60\$\{s\.source\.kind\}:\$\{s\.source\.nativeId\}\x60===incident\.jobKey:incident\.jobKey===\x60workflow:\$\{w\.id\}\x60\)\);$''']

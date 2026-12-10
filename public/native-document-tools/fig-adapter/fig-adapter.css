@@ -1,0 +1,46 @@
+/*
+ * Board adapter for source figures. Loaded after the source styles: it gives
+ * the figure kit's tokens the board's palette and fonts, removes the page
+ * around the figure, and keeps the other source figures out of sight.
+ * Tokens used by the kit: --paper --card --ink --muted --line --accent
+ * --role-a --role-b --ok --bad, their -tint variants, --font-body --font-mono.
+ */
+
+:root[data-theme], :root[data-theme] body {
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="light"], :root[data-theme="light"] body {
+  color-scheme: light;
+  --paper: #f5f4f0; --card: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: rgba(60, 48, 30, .17);
+  --accent: #4c6ef5; --accent-tint: rgba(76, 110, 245, .12);
+  --role-a: #2f6fb0; --role-a-tint: rgba(47, 111, 176, .12);
+  --role-b: #b0582f; --role-b-tint: rgba(176, 88, 47, .12);
+  --ok: #1f7650; --ok-tint: rgba(31, 118, 80, .12);
+  --bad: #b4372a; --bad-tint: rgba(180, 55, 42, .12);
+}
+:root[data-theme="dark"], :root[data-theme="dark"] body {
+  color-scheme: dark;
+  --paper: #1c1b19; --card: #232220; --ink: #f0ede6; --muted: #a9a49b; --line: rgba(255, 245, 230, .16);
+  --accent: #8199ff; --accent-tint: rgba(129, 153, 255, .16);
+  --role-a: #7fb2e6; --role-a-tint: rgba(127, 178, 230, .16);
+  --role-b: #e6a07f; --role-b-tint: rgba(230, 160, 127, .16);
+  --ok: #6fcf9f; --ok-tint: rgba(111, 207, 159, .16);
+  --bad: #f08a7e; --bad-tint: rgba(240, 138, 126, .16);
+}
+
+/* No page around the figure: the board's own frame is the only box. */
+html, body { margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; background: transparent !important; }
+html { overflow: hidden; }
+html.bfa-clamped { overflow-y: auto; }
+body { color: var(--ink); font: 15px/1.5 var(--font-body); -webkit-text-size-adjust: 100%; }
+.bfa { position: relative; display: block; margin: 0; padding: 0; }
+
+.bfa-selected { margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; padding: 14px 16px 16px !important; max-width: none !important; }
+
+/* Kept for the source scripts, never shown, never focusable, never measured. */
+.bfa-offstage { position: absolute !important; top: 0 !important; left: -100000px !important; width: 100% !important; visibility: hidden !important; pointer-events: none !important; }
+
+.bfa-notice { margin: 12px 16px 0; padding: 8px 12px; border-radius: 8px; background: var(--paper); color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.bfa-notice.is-alert { background: var(--bad-tint); color: var(--ink); }
+.bfa-notice code { font: 12px/1.4 var(--font-mono); overflow-wrap: anywhere; }

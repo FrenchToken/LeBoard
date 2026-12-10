@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  Board figure module: ONE figure of a source page, framed alone.
+  Assembled by Root, one file per figure (see ../README.md). Replace each
+  {{…}} insertion point exactly once, in this order; keep everything else.
+  Insertion points:
+    {{LANG}}            content language of the figure, e.g. en (attribute-escaped)
+    {{FIGURE_ID}}       id of the one figure to show, e.g. fig-cache (attribute-escaped)
+    {{FIGURE_TITLE}}    plain text title (HTML-escaped)
+    {{SOURCE_STYLES}}   [1] the source figure stylesheet(s) and the source <style>/<link> rules the figures need, verbatim, in source order
+    {{SOURCE_FIGURES}}  [3] every .fig container of the source page, with its id, verbatim, in source order
+    {{SOURCE_KIT}}      [5] the source figure.js, unchanged (as <script src="…">)
+    {{SOURCE_SCRIPTS}}  [6] every source script that calls Fig.create, verbatim, in source order
+-->
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="board-figure-select" content="{{FIGURE_ID}}">
+  <title>{{FIGURE_TITLE}}</title>
+  <!-- [1] Source styles. Figure rules only: no page layout, article, header or prose rules are needed. -->
+  {{SOURCE_STYLES}}
+  <!-- [2] Board adapter styles: always after the source styles, so the board's theme tokens and fonts win. -->
+  <link rel="stylesheet" href="_board/fig-adapter.css">
+</head>
+<body>
+  <main data-board-figure class="bfa">
+    <!-- [3] Source figures. Nothing else: no article, title, header, prose or source questions. -->
+    {{SOURCE_FIGURES}}
+  </main>
+  <!-- [4] Board SDK, then the adapter: before any source script. -->
+  <script src="_board/board-figure.js"></script>
+  <script src="_board/fig-adapter.js"></script>
+  <!-- [5] Source figure kit, unchanged. -->
+  {{SOURCE_KIT}}
+  <!-- [6] Source scripts, all of them, in source order: figures may depend on each other. -->
+  {{SOURCE_SCRIPTS}}
+</body>
+</html>

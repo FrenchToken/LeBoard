@@ -1,0 +1,36 @@
+{
+  "id": "feedback-review",
+  "title": "Revue des retours",
+  "trigger": "Every evening at 23:30 (Paris)",
+  "purpose": "Each evening the Skills editor reads Owner's new feedback, groups it by cause and acts; the next morning Today shows one line per cause under « Hier soir ».",
+  "steps": [
+    {
+      "id": "queue",
+      "title": "Send the day's new feedback to the Skills editor",
+      "does": "At 23:30 the Board queues one event with the open passage feedback no earlier evening reviewed. A second run the same night queues nothing.",
+      "actor": "script:feedback-review",
+      "trigger": "Every evening at 23:30",
+      "reads": ["Passage feedback"],
+      "writes": ["Evening review event"],
+      "source": { "kind": "board", "id": "feedback-review" }
+    },
+    {
+      "id": "review",
+      "title": "Group by cause, act, settle each feedback",
+      "does": "For each cause the editor changes a skill through its case flow, adds an example, files a ticket, or records no change with the reason, then settles each feedback.",
+      "actor": "agent:editor",
+      "trigger": "When the evening event arrives",
+      "reads": ["Evening review event", "Passage feedback"],
+      "writes": ["Skills", "Examples", "Tickets", "Settled feedback"]
+    },
+    {
+      "id": "summary",
+      "title": "Write one line per cause for Today",
+      "does": "The editor writes the night's summary with board_page_notes action review; Today shows it the next morning, or « Pas relu hier soir » when it did not run.",
+      "actor": "agent:editor",
+      "trigger": "After the review",
+      "reads": ["Settled feedback"],
+      "writes": ["Evening review summary"]
+    }
+  ]
+}

@@ -1,0 +1,756 @@
+/*
+ * The board's own reading of a document. One page, one scroll, the board's
+ * tokens and typefaces: serif for the title and section heads, the interface
+ * sans for the text, at a reading measure. Media sit in the column (wide ones
+ * a little beyond it); questions are cards in the text; context stays quiet.
+ */
+
+.ndoc-view { position: relative; scroll-padding-top: calc(16px + var(--ndoc-notice-h, 0px)); }
+.ndoc-view:has(.ndoc-resume-bar) { scroll-padding-top: calc(16px + var(--ndoc-notice-h, 52px)); }
+.ndoc { --measure: 66ch; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 40px 80px; }
+
+/* ───────────── Head ───────────── */
+
+.ndoc__head { display: flex; flex-direction: column; gap: 10px; max-width: calc(var(--measure) + 260px); margin-bottom: 28px; }
+.ndoc.is-wide .ndoc__head { max-width: none; }
+/* Without the contents margin (narrow screens, or a wide figure taking the room): the head aligns with the measured text. */
+.ndoc:not(.is-wide) .ndoc__head { max-width: var(--measure); margin-inline: auto; }
+.ndoc__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; margin-bottom: 14px; }
+/* Inside the Library's single-bar editorial reader, keep native document actions whisper-quiet and flush with the monograph column. */
+.alibrary__reader .ndoc { --measure: 66ch; padding-top: 28px; }
+.alibrary__reader .ndoc__bar {
+  margin: 0 0 12px -8px;
+  gap: 2px 4px;
+  opacity: .76;
+  transition: opacity var(--d-1) var(--ease);
+}
+.alibrary__reader .ndoc__bar:hover,
+.alibrary__reader .ndoc__bar:focus-within { opacity: 1; }
+.alibrary__reader .ndoc__bar .btn {
+  height: 28px;
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.alibrary__reader .ndoc__bar .btn:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.alibrary__reader .ndoc__bar .toolbar__spacer { display: none; }
+.ndoc__bar .btn.ndoc__suggest-on { background: rgba(16, 185, 129, .14); border-color: rgba(16, 185, 129, .45); color: #047857; }
+[data-theme="dark"] .ndoc__bar .btn.ndoc__suggest-on { background: rgba(52, 211, 153, .18); border-color: rgba(52, 211, 153, .45); color: #34d399; }
+.ndoc__eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--ink-3); font-size: var(--fs-cap); }
+.ndoc__where { color: var(--ink-2); }
+.ndoc__title { max-width: 30ch; font: 500 clamp(28px, 3.2vw, 36px)/1.14 var(--font-display); letter-spacing: -.022em; text-wrap: balance; overflow-wrap: anywhere; }
+.ndoc__title:focus { outline: none; }
+.ndoc__title:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--r-sm); }
+.ndoc__lead { max-width: var(--measure); color: var(--ink-2); font-size: 16.5px; line-height: 1.55; text-wrap: pretty; }
+.ndoc__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 4px; color: var(--ink-3); font-size: var(--fs-cap); }
+.ndoc__meta > span, .ndoc__meta > a { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.ndoc__links { flex-wrap: wrap; }
+.ndoc__original { color: var(--ink-3); }
+.ndoc__notes { display: flex; flex-direction: column; gap: 6px; max-width: var(--measure); margin-top: 6px; }
+
+/* Reserved sticky header row for resume/writing notices: stays visible after scroll without ever covering text. */
+.ndoc-resume-bar {
+  position: sticky; top: 0; z-index: 4; display: flex; justify-content: center;
+  padding: 6px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.ndoc-resume {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 3px 6px 3px 10px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink-2); font-size: var(--fs-cap);
+}
+.ndoc-resume--warn {
+  border-color: var(--warn, var(--line-2));
+}
+
+/* ───────────── Layout ───────────── */
+
+.ndoc__layout { display: block; }
+.ndoc.is-wide .ndoc__layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; align-items: start; }
+
+.ndoc__toc { position: sticky; top: 18px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 2px 0 12px; }
+.ndoc__toc-title { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.ndoc__toc-m { max-width: var(--measure); margin: -6px auto 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ndoc__toc-m > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; color: var(--ink-2); font-size: var(--fs-cap); font-weight: 600; }
+.ndoc__toc-m[open] > summary { border-bottom: 1px solid var(--line); }
+.ndoc__toc-m .ntoc { padding: 8px 0 12px; }
+
+.ntoc__list { display: flex; flex-direction: column; gap: 1px; border-left: 1px solid var(--line); }
+.ntoc__link {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-left: -1px; padding: 5px 8px 5px 12px;
+  border-left: 2px solid transparent; color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.35; text-decoration: none;
+}
+.ntoc__link:hover { color: var(--ink); background: var(--hover); }
+.ntoc__link.is-current { border-left-color: var(--ink); color: var(--ink); font-weight: 500; }
+.ntoc__item.is-sub .ntoc__link { padding-left: 24px; font-size: var(--fs-cap); }
+.ntoc__item--question .ntoc__link { padding-left: 24px; flex-wrap: wrap; }
+.ntoc__item--question .ntoc__text::before { content: "?"; display: inline-block; width: 12px; margin-left: -14px; color: var(--practice); font-weight: 700; }
+.ntoc__text { min-width: 0; overflow-wrap: anywhere; }
+.ntoc__item--question .astate { height: 16px; font-size: var(--fs-cap); }
+
+/* ───────────── The text ───────────── */
+
+.ndoc__article { min-width: 0; }
+.ndoc__article > *, .ndoc-section > * { max-width: var(--measure); margin-inline: auto; }
+.ndoc__article > .is-wide { max-width: none; }
+.ndoc.is-wide .ndoc__article > *, .ndoc.is-wide .ndoc-section > * { margin-inline: 0; }
+
+.ndoc-h { font-family: var(--font-serif); font-weight: 500; letter-spacing: -.012em; color: var(--ink); text-wrap: balance; scroll-margin-top: calc(16px + var(--ndoc-notice-h, 0px)); }
+.ndoc-h:focus { outline: none; }
+.ndoc-h:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--r-sm); }
+.ndoc-h2 { margin-top: 44px; margin-bottom: 12px; font-size: 24px; line-height: 1.22; }
+.ndoc-h3 { margin-top: 30px; margin-bottom: 8px; font-size: 19px; line-height: 1.3; }
+.ndoc__article > .ndoc-h:first-child { margin-top: 0; }
+.ndoc-intro { color: var(--ink-2); font-size: 14px; margin-bottom: 12px; }
+
+.ndoc-block { margin-top: 16px; margin-bottom: 16px; scroll-margin-top: 16px; }
+.ndoc-text .md--doc { font-size: 16px; line-height: 1.72; color: var(--ink); text-wrap: pretty; hyphens: auto; }
+.md--doc > * + * { margin-top: .9em; }
+.md--doc .md-h { margin-top: 1.5em; font-family: var(--font-serif); font-weight: 500; }
+.md--doc .md-list li + li { margin-top: .35em; }
+.md--doc .md-quote { padding: 4px 0 4px 16px; border-left-width: 3px; color: var(--ink-2); font-style: normal; }
+.md--doc .md-table { font-size: 14px; }
+.md--doc .md-table table { font-size: 14px; }
+.md--doc .md-pre pre { font-size: var(--fs-cap); }
+.md--doc .md-code { font-size: max(var(--fs-cap), .84em); }
+/* Wide tables and code scroll sideways in their own box, reachable by keyboard. */
+.md--doc .md-table, .md--doc .md-pre pre { overscroll-behavior-x: contain; }
+
+/* A question in the text: its look is in artifacts.css (« A question in a lesson »). */
+.ndoc-block--question .aquestion { scroll-margin-top: 16px; }
+.ndoc-block--question .aquestion:focus { outline: none; }
+.ndoc-block--question .aquestion:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.ndoc-others { margin-top: 48px; padding-top: 6px; border-top: 1px solid var(--line); }
+
+/* ───────────── Media ───────────── */
+
+.nmedia { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.nmedia__caption { display: flex; align-items: flex-start; justify-content: center; gap: 8px; max-width: var(--measure); color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.5; text-align: center; }
+.nmedia__open { flex: none; }
+.nmedia__missing {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-height: 120px; padding: 18px;
+  border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface-muted) center / cover no-repeat; color: var(--ink-3); font-size: var(--fs-cap); text-align: center;
+}
+.nmedia__alt { max-width: 52ch; color: var(--ink-2); font-size: var(--fs-cap); }
+.nimage__img { display: block; max-width: 100%; height: auto; border-radius: var(--r); background: var(--surface-muted); cursor: zoom-in; }
+
+/* The image, larger, over the page. */
+.dialog.nzoom { width: min(96vw, 1400px); max-width: 96vw; }
+.nzoom__body { display: flex; justify-content: center; padding-top: 4px; }
+.nzoom__img { display: block; max-width: 100%; max-height: calc(100vh - 190px); width: auto; height: auto; object-fit: contain; border-radius: var(--r); background: var(--surface-muted); }
+.nzoom__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* A place reached by a link in the text takes focus quietly; keyboard focus still shows. */
+.ndoc-block:focus:not(:focus-visible), .nmedia:focus:not(:focus-visible) { outline: none; }
+
+.nvideo { align-items: stretch; }
+.nvideo__stage { position: relative; align-self: center; max-width: 100%; overflow: hidden; border-radius: var(--r-lg); background: #000; box-shadow: var(--shadow-2); }
+.nvideo__video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.nvideo__missing { align-self: center; gap: 10px; }
+.nvideo__missing-text { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); }
+.nvideo__caption { align-self: center; flex-wrap: wrap; }
+.nvideo__caption .tag { gap: 4px; }
+.nvideo__about { max-width: var(--measure); align-self: center; width: 100%; padding: 10px 12px; border-radius: var(--r); background: var(--surface-muted); }
+.nvideo__label { color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.nvideo__description { color: var(--ink-2); font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.nvideo__more { align-self: center; width: 100%; max-width: var(--measure); font-size: var(--fs-cap); }
+.nvideo__more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; cursor: pointer; color: var(--ink-2); font-weight: 600; }
+.nvideo__more > summary:hover { color: var(--ink); }
+
+/* Scenes: step through, or replay one; the list is the map. */
+.nscenes { align-self: center; width: 100%; max-width: var(--measure); padding: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.nscenes__bar { display: flex; align-items: center; gap: 6px; padding: 0 2px 8px; border-bottom: 1px solid var(--line); }
+.nscenes__now { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: var(--fs-cap); }
+.nscenes__of { color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+.nscenes__current { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.nscenes__ended { padding: 6px 4px 0; color: var(--ink-2); font-size: var(--fs-cap); }
+/* #398: the scene list shows every scene; no inner scroll hides the last ones. */
+.nscenes__list { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; }
+.nscene {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; padding: 6px 8px;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-2); font-size: var(--fs-cap); text-align: left;
+}
+.nscene:hover { background: var(--hover); color: var(--ink); }
+.nscene.is-current { background: var(--practice-soft); color: var(--ink); }
+.nscene__n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+.nscene.is-current .nscene__n { background: var(--practice); box-shadow: none; color: var(--surface); }
+.nscene__title { min-width: 0; overflow-wrap: anywhere; }
+.nscene__time { color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.ntranscript { display: flex; flex-direction: column; gap: 2px; max-height: 360px; margin-top: 6px; padding: 6px 4px; overflow-y: auto; border-radius: var(--r); background: var(--surface-muted); }
+.ntranscript li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 3px 6px; border-radius: var(--r-sm); }
+.ntranscript li.is-current { background: var(--surface); box-shadow: var(--shadow-1); }
+.ntranscript__time { padding: 0; border: 0; background: none; color: var(--ink-3); font: var(--fs-cap)/1.5 var(--font-mono); text-align: left; }
+button.ntranscript__time { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; }
+button.ntranscript__time:hover { color: var(--ink); }
+.ntranscript__text { color: var(--ink); font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+
+/* Interactive figures: a drawing on the page, in the text column. No frame, no title bar; tools under it, on hover or focus. */
+.nfigure { align-items: stretch; gap: 6px; }
+.nfigure__stage { position: relative; width: 100%; overflow: hidden; background: transparent; transition: height .18s ease; }
+.nfigure__frame { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.nfigure__loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); font-size: var(--fs-cap); pointer-events: none; }
+.nfigure__static { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface-muted); }
+.nfigure__image { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--r); }
+.nfigure__text { color: var(--ink-2); font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.nfigure__waiting { font-size: var(--fs-cap); }
+.nfigure__tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; min-height: 18px; opacity: 0; transition: opacity .15s ease; }
+.nfigure:hover .nfigure__tools, .nfigure:focus-within .nfigure__tools, .nfigure__tools:has([open]) { opacity: 1; }
+.nfigure__tool { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: var(--fs-cap); cursor: pointer; }
+.nfigure__tool:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.nfigure__more { flex-basis: 100%; }
+.nfigure__more summary { list-style: none; width: max-content; margin-left: auto; }
+.nfigure__more summary::-webkit-details-marker { display: none; }
+.nfigure__more[open] .nfigure__text { margin-top: 6px; }
+.nfigure__print { display: none; }
+
+/* Margin notes: beside the paragraph they extend when the column has a gutter, under it otherwise. */
+.ndoc__article { container-type: inline-size; }
+.ndoc-anchored { position: relative; }
+.ndoc-aside { color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.5; }
+.ndoc-aside .md--doc > * { margin: 0 0 6px; }
+.ndoc-aside .md--doc > :last-child { margin-bottom: 0; }
+.ndoc-margin { display: flex; flex-direction: column; gap: 14px; }
+.ndoc-margin, .ndoc-aside.is-flow { margin: 10px 0 0; padding-left: 12px; border-left: 2px solid var(--line-strong); }
+@container (min-width: 960px) {
+  .ndoc:not(.is-wide) .ndoc-margin { position: absolute; top: 0; left: calc(100% + 28px); width: 230px; margin: 0; padding: 0; border: 0; }
+}
+
+/* A part kept as in the original: its exact text, plainly marked. */
+.norig { padding: 12px 14px; border-left: 3px solid var(--line-strong); border-radius: var(--r-pane) var(--r) var(--r) var(--r-pane); background: var(--surface-muted); }
+.norig__label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 6px; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 600; }
+.norig__reason { font-weight: 400; }
+.norig__text { color: var(--ink); font-size: 15px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.norig__open { margin-top: 8px; font-size: var(--fs-cap); color: var(--ink-2); }
+
+/* Worked material: closed until feedback; once open, marked where it starts. */
+.nlocked { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface-muted); scroll-margin-top: 16px; }
+.nlocked:focus { outline: none; }
+.nlocked:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nlocked__icon { flex: none; margin-top: 2px; color: var(--ink-3); }
+.nlocked__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.nlocked__label { color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.nlocked__text { color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+.nlocked__go { align-self: flex-start; margin-top: 2px; font-size: var(--fs-cap); }
+.nlocked__list { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 0; padding-left: 18px; list-style: disc; font-size: var(--fs-cap); }
+.nlocked__list li::marker { color: var(--ink-4); }
+.ndoc-worked { display: flex; align-items: center; gap: 6px; margin-top: 30px; padding-top: 10px; border-top: 1px solid var(--practice-soft); color: var(--practice); font-size: var(--fs-cap); font-weight: 600; }
+
+/* ───────────── After the text ───────────── */
+
+.nlesson-steps { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 12px; margin: 48px 0 8px; }
+.nlesson-step { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+a.nlesson-step:hover { border-color: var(--line-strong); box-shadow: var(--shadow-1); }
+.nlesson-step.is-empty { border: 0; background: none; padding: 0; }
+.nlesson-step--next { align-items: flex-end; text-align: right; }
+.nlesson-step__dir { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-3); font-size: var(--fs-cap); }
+.nlesson-step__title { font: 500 15px/1.3 var(--font-serif); color: var(--ink); overflow-wrap: anywhere; }
+.nlesson-steps__of { align-self: center; color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nlesson-trail { display: inline-flex; align-items: center; min-width: 0; color: var(--ink-3); font-size: var(--fs-cap); }
+.nlesson-trail::before { content: "/"; margin: 0 6px 0 0; color: var(--ink-4); }
+.nlesson-back { max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.areader__after { margin-top: 18px; }
+.areader__after .nlesson-steps { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.areader__after .nlesson-step--next { align-items: flex-start; text-align: left; }
+.areader__problems { flex-basis: 100%; margin: 2px 0 0 19px; padding-left: 14px; list-style: disc; color: var(--ink-2); }
+
+.ndoc-orphans { max-width: var(--measure); margin: 44px 0 0; }
+.ndoc:not(.is-wide) .ndoc-orphans { margin-inline: auto; }
+.ndoc-orphans__title { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font: 500 17px/1.3 var(--font-serif); }
+
+.ndoc__foot { max-width: var(--measure); margin-top: 48px; padding-top: 4px; border-top: 1px solid var(--line); }
+.ndoc:not(.is-wide) .ndoc__foot { margin-inline: auto; }
+.ndoc-prov { margin-top: 14px; }
+.ndoc-prov summary .tag { margin-left: 6px; }
+.ndoc-prov__block { margin-top: 12px; }
+.ndoc-prov__label { margin-bottom: 4px; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.ndoc-prov__notes { padding-left: 18px; list-style: disc; color: var(--ink-2); }
+.ndoc-revs { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.ndoc-rev { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 5px 8px; border-radius: var(--r-sm); color: var(--ink-2); }
+.ndoc-rev.is-shown { background: var(--surface-muted); }
+.ndoc-rev__id { color: var(--ink-3); }
+.ndoc-rev__title { color: var(--ink); }
+
+/* Library: lessons found by a search, and where the others are. */
+.acourse-orphans { margin-top: 32px; }
+
+/* ───────────── Narrow ───────────── */
+
+@media (max-width: 860px) {
+  .ndoc { padding: 12px 18px 56px; }
+  .ndoc__bar { margin-bottom: 8px; }
+  .ndoc__bar .ask-assist .btn { padding: 0 7px; }
+  .ndoc-text .md--doc { font-size: 15.5px; line-height: 1.68; }
+  .ndoc-h2 { margin-top: 34px; font-size: 21px; }
+  .ndoc-h3 { font-size: 17.5px; }
+  .nvideo__stage, .nimage__img { border-radius: var(--r); }
+  .nlesson-steps { grid-template-columns: minmax(0, 1fr); }
+  .nlesson-steps__of { order: -1; justify-self: center; }
+  .nlesson-step--next { align-items: flex-start; text-align: left; }
+  .nlesson-step.is-empty { display: none; }
+}
+@media (max-width: 560px) {
+  .ndoc { padding: 10px 14px 48px; }
+  .ndoc__title { font-size: 25px; }
+  .ndoc__lead { font-size: 15.5px; }
+  /* Media use the whole width of a phone. */
+  .ndoc-block--media { margin-inline: -14px; }
+  .nvideo__stage { border-radius: var(--r-pane); width: 100% !important; }
+  .nscenes, .nvideo__more, .nvideo__about, .nmedia__caption { margin-inline: 14px; width: auto; }
+  .nfigure__static, .nfigure__stage, .nfigure__tools { margin-inline: 14px; }
+  .nfigure__stage { width: auto; }
+  .ntranscript li { grid-template-columns: 48px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfigure__stage { transition: none; }
+}
+
+@media print {
+  .ndoc__bar, .ndoc__toc, .ndoc__toc-m, .ndoc-resume, .nfigure__stage, .nfigure__tools, .nscenes__bar, .nlesson-steps, .ndoc__foot, .aanswer, .ask-assist { display: none !important; }
+  .nfigure__print { display: block; }
+  .ndoc { padding: 0; max-width: none; }
+  .ndoc.is-wide .ndoc__layout { display: block; }
+}
+
+/* ═════════════ A course: its tree, its page, its lessons ═════════════ */
+/*
+ * Reading pages for courses (agora 2026-10-25): a tree on the left, the text
+ * at a reading measure, hairlines instead of boxes, one accent (--signal).
+ * Body text 17px, nothing under 14px, serif for titles and section heads.
+ */
+
+/* ───────────── The tree ───────────── */
+
+.ctree { --tree-ink: var(--ink-2); display: flex; flex-direction: column; min-width: 0; font-size: 15px; line-height: 1.4; }
+.ctree--loading { min-height: 200px; }
+.ctree__toggle { display: none; }
+.ctree__panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ctree__root {
+  display: block; margin: 0 0 6px; padding: 6px 10px; border-radius: var(--r-sm);
+  font: 600 16px/1.3 var(--font-serif); letter-spacing: -.005em; color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+}
+.ctree__root:hover { background: var(--hover); }
+.ctree__root.is-current { box-shadow: inset 2px 0 0 var(--signal); border-radius: var(--r-pane) var(--r-sm) var(--r-sm) var(--r-pane); }
+.ctree__docs, .ctree__sections { list-style: none; margin: 0; padding: 0; }
+.ctree__docs { display: flex; flex-direction: column; gap: 1px; }
+.ctree__row { display: flex; align-items: flex-start; gap: 2px; min-width: 0; }
+.ctree__twist {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 30px; padding: 0;
+  border: 0; border-radius: var(--r-xs); background: transparent; color: var(--ink-3); cursor: pointer;
+}
+.ctree__twist:hover { background: var(--hover); color: var(--ink); }
+.ctree__twist svg { transition: transform .15s var(--ease); }
+.ctree__twist[aria-expanded="true"] svg { transform: rotate(90deg); }
+.ctree__link, .ctree__section {
+  flex: 1; display: flex; align-items: baseline; gap: 10px; min-width: 0; padding: 5px 8px; border-radius: var(--r-sm);
+  color: var(--tree-ink); text-decoration: none;
+}
+.ctree__link:hover, .ctree__section:hover { background: var(--hover); color: var(--ink); }
+.ctree__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ctree__count { flex: none; color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; }
+.ctree__link[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--signal); border-radius: var(--r-pane) var(--r-sm) var(--r-sm) var(--r-pane); }
+.ctree__sections { margin: 2px 0 8px 25px; padding-left: 10px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.ctree__section { font-size: 14.5px; color: var(--ink-3); padding: 4px 8px; }
+.ctree__section.is-current { color: var(--ink); background: var(--hover); }
+.ctree__note { padding: 4px 8px; color: var(--ink-3); font-size: 14px; }
+.ctree__doc.is-missing .ctree__link { color: var(--ink-3); }
+.ctree__doc.is-missing > .ctree__note { padding-left: 34px; }
+.ctree a:focus-visible, .ctree button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* A tree folded behind its toggle by the place that shows it (`folded`), whatever the width. */
+.ctree--folded > .ctree__toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0 2px; border: 0; background: transparent;
+  color: var(--ink-2); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.ctree--folded .ctree__toggle-text { flex: none; }
+.ctree--folded .ctree__toggle-here { flex: 1; min-width: 0; color: var(--ink-3); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctree--folded .ctree__toggle-here::before { content: "·"; margin-right: 8px; }
+.ctree--folded .ctree__toggle-chev { flex: none; margin-left: auto; color: var(--ink-3); transition: transform .15s var(--ease); }
+.ctree--folded.is-open .ctree__toggle-chev { transform: rotate(90deg); }
+.ctree--folded .ctree__panel { display: none; }
+.ctree--folded.is-open .ctree__panel { display: flex; }
+.ctree--folded .ctree__link, .ctree--folded .ctree__section, .ctree--folded .ctree__twist { min-height: 40px; }
+.ctree--folded .ctree__link, .ctree--folded .ctree__section { align-items: center; }
+.ctree--folded .ctree__group { min-height: 40px; align-items: center; }
+.ctree--folded .ctree__doc--group + .ctree__doc--group { margin-top: 4px; }
+.ctree--folded > .ctree__toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r-sm); }
+@media (prefers-reduced-motion: reduce) { .ctree--folded .ctree__toggle-chev { transition: none; } }
+
+/* Headings in a tree (Collections, a domain), and a muted hint after a row's name. Quiet, not shouting capitals. */
+.ctree__group {
+  flex: 1; display: flex; align-items: baseline; gap: 10px; min-width: 0; padding: 5px 8px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--ink-2); font: 600 14px/1.35 var(--font-sans); letter-spacing: .01em; text-align: left; cursor: pointer;
+}
+button.ctree__group:hover { background: var(--hover); color: var(--ink); }
+.ctree__group.is-static { cursor: default; }
+.ctree__doc--group + .ctree__doc--group { margin-top: 14px; }
+.ctree__hint { color: var(--ink-3); font-weight: 400; }
+
+/* ───────────── The course page ───────────── */
+
+.ccourse-view { scroll-padding-top: 16px; }
+.ccourse { --measure: 68ch; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 56px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px 40px 88px; }
+.ccourse__nav, .ndoc__nav { position: sticky; top: 20px; align-self: start; max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 12px 0; }
+.ccourse__main { min-width: 0; max-width: var(--measure); font-size: 17px; line-height: 1.6; color: var(--ink); }
+.ccourse__bar { margin: 0 0 18px -9px; }
+.ccourse__bar .btn { font-size: 14px; }
+.ccourse__title { font: 600 clamp(28px, 3.4vw, 36px)/1.15 var(--font-serif); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.ccourse__sub { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.ccourse__notes { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
+.cnote { display: flex; align-items: flex-start; gap: 7px; color: var(--caution-ink); font-size: 15px; line-height: 1.5; }
+.cnote svg { flex: none; margin-top: 4px; }
+.ccourse__empty { margin-top: 24px; color: var(--ink-3); }
+
+.cresume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 30px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cresume__text { flex: 1 1 280px; min-width: 0; }
+.cresume__label { font: 600 14px/1.4 var(--font-sans); color: var(--ink-3); }
+.cresume__line { margin-top: 2px; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.cresume__kind, .cresume__when, .cresume__sep { color: var(--ink-3); }
+.cresume__when { font-size: 15px; }
+.cresume__doc { font-weight: 600; }
+.cresume__go { flex: none; height: 40px; padding: 0 18px; font-size: 16px; font-weight: 600; gap: 7px; border-radius: var(--r-sm); }
+
+.clessons { list-style: none; margin: 10px 0 0; padding: 0; }
+.clesson { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; gap: 4px 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.clesson__n { color: var(--ink-3); font: 500 15px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.clesson__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.clesson__title { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+/* The whole row opens the document. */
+a.clesson__title::after { content: ""; position: absolute; inset: 0; }
+.clesson:hover { background: linear-gradient(to right, transparent, var(--hover) 12%, var(--hover) 88%, transparent); }
+a.clesson__title:focus-visible { outline: none; }
+a.clesson__title:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r-sm); }
+.clesson__title.is-missing { color: var(--ink-3); font-weight: 400; }
+.clesson__here { color: var(--signal-ink); font-size: 15px; }
+.clesson__meta { color: var(--ink-3); font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clesson.is-here .clesson__n { color: var(--signal-ink); }
+
+.cfold { margin-top: 0; border-bottom: 1px solid var(--line); }
+.cfold:first-of-type { margin-top: 36px; border-top: 1px solid var(--line); }
+.cfold__summary { display: flex; align-items: center; gap: 8px; min-height: 52px; cursor: pointer; list-style: none; font: 600 17px/1.3 var(--font-serif); color: var(--ink); }
+.cfold__summary::-webkit-details-marker { display: none; }
+.cfold__summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 6px 0 2px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(-45deg); transition: transform .15s var(--ease); }
+.cfold[open] > .cfold__summary::before { transform: rotate(45deg); }
+.cfold__summary:hover { color: var(--signal-ink); }
+.cfold[open] > .cfold__summary { margin-bottom: 6px; }
+.cfold > :not(summary) { margin-bottom: 22px; }
+.cfold__empty { color: var(--ink-3); font-size: 15px; }
+
+.cabout { display: flex; flex-direction: column; gap: 14px; margin: 0; font-size: 16px; line-height: 1.55; }
+.cabout dt { color: var(--ink-3); font-size: 14px; font-weight: 600; }
+.cabout dd { margin: 2px 0 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.cabout dd.mono, .cabout .mono { font-size: 14px; }
+.cabout__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.cdoc { color: var(--signal-ink); text-decoration: none; }
+.cdoc:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cdoc.is-unknown { color: var(--ink-3); }
+
+/* The concept map, inside its fold: lines and plain links, no boxes and no pills. */
+.ccourse .amap { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 24px; }
+.ccourse .amap__outline { position: static; max-height: none; padding: 0; border: 0; border-right: 1px solid var(--line); border-radius: var(--r-pane); background: none; }
+.ccourse .amap__node { padding: 4px 8px; font-size: 15px; }
+.ccourse .amap__node.is-current { background: var(--hover); color: var(--ink); box-shadow: inset 2px 0 0 var(--signal); border-radius: var(--r-pane) var(--r-sm) var(--r-sm) var(--r-pane); }
+.ccourse .aconcept { gap: 10px; padding: 0; border: 0; border-radius: var(--r-pane); background: none; box-shadow: none; }
+.ccourse .aconcept__title { font: 600 19px/1.3 var(--font-serif); }
+.ccourse .aconcept__summary { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+.ccourse .aconcept__facts { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 0; font-size: 15px; }
+.ccourse .aconcept__facts > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: baseline; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.ccourse .aconcept__facts dt { padding: 0; color: var(--ink-3); font-size: 14px; font-weight: 400; }
+.ccourse .aconcept__facts dd { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.ccourse .amap__name { white-space: normal; overflow: visible; }
+.ccourse .amap__node { align-items: flex-start; }
+.ccourse .amap__chips { display: inline; }
+.ccourse .aconcept-chip { display: inline; margin: 0 10px 0 0; padding: 0; border: 0; border-radius: var(--r-pane); background: none; box-shadow: none; color: var(--signal-ink); font-size: 15px; text-align: left; cursor: pointer; }
+.ccourse .aconcept-chip:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ccourse .aconcept-chip.is-unknown { color: var(--ink-3); cursor: default; }
+
+/* The map follows the room its fold has (the assistant may take half the window). */
+.ccourse .cfold { container: cfold / inline-size; }
+@container cfold (max-width: 600px) {
+  .ccourse .amap { grid-template-columns: minmax(0, 1fr); }
+  .ccourse .amap__outline { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .ccourse .aconcept__facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* The list of courses: one line each, no card. */
+.ccatalog { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ccatalog__item { display: flex; flex-direction: column; gap: 4px; padding: 20px 2px; border-bottom: 1px solid var(--line); }
+.ccatalog__title { font: 600 22px/1.25 var(--font-serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.ccatalog__title:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.ccatalog__sub { color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.ccatalog__meta { color: var(--ink-3); font-size: 14px; }
+.ccatalog__resume { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.ccatalog__resume-link { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; color: var(--signal-ink); font-weight: 600; text-decoration: none; }
+.ccatalog__resume-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.acourses .aevening { margin-top: 28px; font-size: 14px; }
+
+/* ───────────── A lesson, with the tree beside it ───────────── */
+
+.ndoc.has-nav { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 56px; max-width: 1240px; padding-top: 24px; }
+.ndoc__main { min-width: 0; }
+.ndoc.has-nav .ndoc__head, .ndoc.has-nav .ndoc__foot, .ndoc.has-nav .ndoc-orphans { max-width: var(--measure); margin-inline: 0; }
+.ndoc.has-nav .ndoc__article > *, .ndoc.has-nav .ndoc-section > * { margin-inline: 0; }
+.ndoc.has-nav .ndoc__article > .is-wide { max-width: none; }
+.ndoc.has-nav .areader__after, .ndoc.has-nav .nlesson-steps { max-width: var(--measure); }
+
+/* ───────────── Reading type: 17px text, nothing under 14px ───────────── */
+
+.ndoc { --measure: 66ch; }
+.ndoc-text .md--doc { font-size: 16.5px; line-height: 1.72; }
+.ndoc .md--doc .md-table, .ndoc .md--doc .md-table table { font-size: 15px; }
+.ndoc .md--doc .md-pre pre { font-size: 14px; }
+.ndoc-h2 { font-weight: 500; font-size: 24px; letter-spacing: -.015em; }
+.ndoc-h3 { font-weight: 500; font-size: 19.5px; }
+.ndoc__title { font-weight: 500; }
+.ndoc__lead { font-size: 18px; }
+.ndoc__eyebrow, .ndoc__meta, .ndoc-resume, .nlesson-trail, .ndoc-intro { font-size: 14px; }
+.ndoc__meta .aref { font-size: 14px; }
+.ndoc__toc-title, .nlocked__label, .nvideo__label, .ndoc-prov__label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.ntoc__link, .ntoc__item.is-sub .ntoc__link { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif); font-size: 12.5px; line-height: 1.42; letter-spacing: -0.005em; }
+.ntoc__link.is-current { border-left-color: var(--accent, var(--ink)); }
+.nmedia__caption, .nmedia__missing, .nmedia__alt, .nfigure__loading, .nfigure__waiting, .nfigure__title, .nvideo__more, .nscenes__now, .nscenes__ended, .nscene, .nlocked__go, .nlocked__list, .norig__label, .norig__open, .ndoc-worked { font-size: 14px; }
+.nscenes__of, .nscene__time, .nscene__n, .ntranscript__time { font-size: 14px; }
+.nscene__n { width: 26px; height: 26px; }
+.nscene { grid-template-columns: 26px minmax(0, 1fr) auto; }
+.ntranscript li { grid-template-columns: 64px minmax(0, 1fr); }
+.ndoc__bar .btn--sm { height: 32px; font-size: 14px; }
+.ndoc__foot { font-size: 14px; }
+
+/* Previous and next lesson: two plain links on a hairline, not two boxes. */
+.nlesson-steps { gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.nlesson-step { padding: 2px 0; border: 0; border-radius: var(--r-pane); background: none; text-decoration: none; }
+a.nlesson-step:hover { border: 0; box-shadow: none; }
+a.nlesson-step:hover .nlesson-step__title { color: var(--signal-ink); }
+.nlesson-step__dir { font-size: 14px; }
+.nlesson-step__title { font: 600 17px/1.3 var(--font-serif); }
+.nlesson-steps__of { font-size: 14px; }
+
+/* With the tree beside it, the lesson's way back is the tree's own first row. */
+.ndoc.has-nav .ndoc__bar .areader__back, .ndoc.has-nav .ndoc__bar .toolbar__spacer { display: none; }
+.ndoc.has-nav .ndoc__bar { gap: 4px 2px; margin: 0 0 18px -10px; }
+.ndoc.has-nav .ndoc__bar .btn { padding: 0 10px; border-color: transparent; background: transparent; box-shadow: none; color: var(--ink-2); }
+.ndoc.has-nav .ndoc__bar .btn:not(:disabled):hover { background: var(--hover); color: var(--ink); }
+
+/* Tables keep whole words: a narrow column scrolls sideways instead of breaking « Forward » into « For-war-d ». */
+.ndoc .md--doc .md-table th, .ndoc .md--doc .md-table td { hyphens: manual; overflow-wrap: normal; word-break: normal; }
+
+/* ───────────── Narrow: the tree folds behind a toggle, under the title ───────────── */
+
+/* Narrow is the room the page has, not the window: the side assistant can take half of it. */
+.ndoc-view, .ccourse-view { container: reading / inline-size; }
+
+@container reading (max-width: 880px) {
+  /* One column: the way back and the title first, then the tree's toggle, then the rest. */
+  .ccourse, .ndoc.has-nav { display: flex; flex-direction: column; gap: 0; }
+  .ccourse__main, .ndoc.has-nav .ndoc__main { display: contents; }
+  .ccourse__main > *, .ndoc.has-nav .ndoc__main > * { order: 1; }
+  .ccourse__main > .ccourse__bar { order: -2; }
+  .ccourse__main > .ccourse__head, .ndoc.has-nav .ndoc__main > .ndoc__head { order: -1; }
+  .ccourse__nav, .ndoc__nav { order: 0; }
+  .ccourse > .ccourse__nav { margin-top: 22px; }
+  .ndoc.has-nav .ndoc__head { margin-bottom: 18px; }
+  .ndoc.has-nav > .ndoc__nav, .ndoc.has-nav .ndoc__main > * { width: 100%; max-width: var(--measure); margin-inline: auto; }
+  .ccourse { padding: 12px 18px 64px; font-size: 17px; line-height: 1.6; }
+  .ccourse__nav, .ndoc__nav { position: static; align-self: stretch; max-height: none; overflow: visible; padding: 0; margin: 0 0 22px; }
+  .ccourse .cresume { margin-top: 0; padding-top: 4px; border-top: 0; }
+  .ctree { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ctree__toggle {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0 2px; border: 0; background: transparent;
+    color: var(--ink-2); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  .ctree__toggle-text { flex: none; }
+  .ctree__toggle-here { flex: 1; min-width: 0; color: var(--ink-3); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctree__toggle-here::before { content: "·"; margin-right: 8px; }
+  .ctree__toggle-chev { flex: none; margin-left: auto; color: var(--ink-3); transition: transform .15s var(--ease); }
+  .ctree.is-open .ctree__toggle-chev { transform: rotate(90deg); }
+  .ctree__panel { display: none; padding: 4px 0 12px; }
+  .ctree.is-open .ctree__panel { display: flex; }
+  .ctree__link, .ctree__section, .ctree__twist { min-height: 40px; }
+  .ctree__link, .ctree__section { align-items: center; }
+  .ccourse__main { max-width: none; }
+}
+@media (max-width: 560px) {
+  .ccourse { padding: 10px 16px 56px; }
+  .ccourse__title { font-size: 28px; }
+  .clesson { grid-template-columns: 28px minmax(0, 1fr); }
+  .clesson__meta { grid-column: 2; white-space: normal; }
+  .cresume__go { width: 100%; justify-content: center; }
+  .ndoc-text .md--doc { font-size: 17px; line-height: 1.65; }
+  .ndoc-h2 { font-size: 22px; }
+  .ndoc-h3 { font-size: 18.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctree__twist svg, .ctree__toggle-chev, .cfold__summary::before { transition: none; }
+}
+@media print {
+  .ndoc__nav, .ccourse__nav { display: none !important; }
+  .ndoc.has-nav { display: block; }
+}
+
+/* A passage added to an existing page: its date and what it adds, just above it. */
+.ndoc-added { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 26px 0 -8px; font-size: 14px; color: var(--ink-3); }
+.ndoc-added svg { align-self: center; color: var(--signal-ink, var(--signal)); }
+.ndoc-added__when { font-weight: 600; color: var(--signal-ink, var(--signal)); }
+.ndoc-added__fixed { font-style: italic; }
+
+/* ───────────── #314 · Library reading: Contents and search on the left, a phone bar, section edits ───────────── */
+
+.ndoc.is-side { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; }
+.ndoc.has-side-stub { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ndoc.is-side .ndoc__main, .ndoc.has-side-stub .ndoc__main { min-width: 0; }
+.ndoc.is-side .ndoc__head, .ndoc.is-side .ndoc__toc-m { max-width: var(--measure); margin-inline: 0; }
+.ndoc.is-side .ndoc__article > *, .ndoc.is-side .ndoc-section > * { margin-inline: 0; }
+.ndoc__side { position: sticky; top: calc(16px + var(--ndoc-notice-h, 0px)); max-height: calc(100vh - 32px - var(--ndoc-notice-h, 0px)); overflow-y: auto; padding: 2px 2px 16px 0; }
+.ndoc__side-stub { position: sticky; top: calc(16px + var(--ndoc-notice-h, 0px)); align-self: start; z-index: 3; }
+.ndoc__side-expand { opacity: 0.72; }
+.ndoc__side-expand:hover, .ndoc__side-expand:focus-visible { opacity: 1; }
+.ndoc__side-collapse { flex: none; margin-left: auto; opacity: 0.7; }
+.ndoc__side-collapse:hover, .ndoc__side-collapse:focus-visible { opacity: 1; }
+.ndoc__side-title { display: flex; align-items: center; gap: 6px; margin: 18px 0 8px; color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.ndoc-side-popover {
+  position: absolute; top: 34px; left: 0; z-index: 20; width: 248px; max-height: calc(100vh - 96px);
+  overflow-y: auto; padding: 10px 12px 12px; border-radius: var(--r-card);
+  background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-pop);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ndoc-side-popover__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ndoc-side-popover__head .ndoc__side-title { margin: 0; }
+
+.ndoc-search__box {
+  display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 10px; border-radius: var(--r-control);
+  background: var(--surface-muted); color: var(--ink-3);
+}
+.ndoc-search__box:focus-within { box-shadow: var(--focus-ring); }
+.ndoc-search__box input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
+.ndoc-search__box input::placeholder { color: var(--ink-3); }
+.ndoc-search__box input::-webkit-search-cancel-button { display: none; }
+.ndoc-search__clear, .ndoc-search__step {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-control);
+  background: none; color: var(--ink-3); cursor: pointer;
+}
+.ndoc-search__clear:hover, .ndoc-search__step:hover { background: var(--hover); color: var(--ink); }
+.ndoc-search__status { display: flex; align-items: center; gap: 2px; min-height: 28px; margin-top: 4px; color: var(--ink-3); font-size: 14px; }
+.ndoc-search__status > span { margin-right: auto; }
+::highlight(ndoc-search) { background-color: color-mix(in srgb, var(--caution) 28%, transparent); color: inherit; }
+::highlight(ndoc-search-now) { background-color: color-mix(in srgb, var(--caution) 62%, transparent); color: inherit; }
+
+/* The phone's one line: "Contents · the section you read ▾", sticky at the top of the reading pane. */
+.ndoc-view.has-cbar { scroll-padding-top: calc(60px + var(--ndoc-notice-h, 0px)); }
+.ndoc-view.has-cbar:has(.ndoc-resume--warn) { scroll-padding-top: calc(60px + var(--ndoc-notice-h, 76px)); }
+.ndoc-cbar { position: sticky; top: 0; z-index: 4; margin: 0 -40px 14px; padding: 0 40px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ndoc-cbar__line {
+  display: flex; align-items: center; gap: 6px; width: 100%; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--ink-3); font: inherit; font-size: 14px; white-space: nowrap; text-align: left;
+}
+.ndoc-cbar__line b { color: var(--ink); font-weight: 500; }
+.ndoc-cbar__here { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ndoc-cbar__chev { flex: none; transition: transform var(--d-2); }
+.ndoc-cbar.is-open .ndoc-cbar__chev { transform: rotate(180deg); }
+.ndoc-cbar__panel {
+  position: absolute; top: 100%; left: 0; right: 0; max-height: min(60vh, 520px); overflow-y: auto; padding: 12px 40px 14px;
+  background: var(--surface); box-shadow: var(--shadow-pop);
+}
+.ndoc-cbar__panel .ntoc { margin-top: 10px; }
+.ndoc-cbar__panel .ntoc__link { min-height: 40px; align-items: center; }
+
+/* "Edited by Tutor · 16 Nov" and the owner's Edit, above a section's heading. */
+.ndoc-edited { display: flex; align-items: center; gap: 10px; min-height: 32px; margin-top: 36px; color: var(--ink-3); font-size: 14px; }
+.ndoc__article > .ndoc-edited:first-child { margin-top: 0; }
+.ndoc-edited + .ndoc-h { margin-top: 4px; }
+.ndoc-edited__edit {
+  margin-left: auto; height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-control);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+.ndoc-edited__edit:hover { background: var(--hover); }
+.ndoc-sedit { margin-top: 10px; margin-bottom: 20px; }
+.ndoc-sedit .doc-edit__box { min-height: 120px; }
+.ndoc-sedit__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.ndoc-sedit__acts .doc-hint { color: var(--ink-3); font-size: 14px; }
+
+@media (max-width: 860px) { .ndoc-cbar { margin-inline: -18px; padding-inline: 18px; } .ndoc-cbar__panel { padding-inline: 18px; } }
+@media (max-width: 560px) { .ndoc-cbar { margin-inline: -14px; padding-inline: 14px; } .ndoc-cbar__panel { padding-inline: 14px; } }
+@media print { .ndoc__side, .ndoc-cbar, .ndoc-edited { display: none !important; } .ndoc.is-side { display: block; } }
+/* In the Library's split view the pane scrolls: the reading lets it, so its Contents column and phone bar stay sticky (#314). */
+.alibrary__reader .ndoc-view { overflow: visible; }
+.ndoc-search .ndoc-search__box input { font: inherit; font-size: 14px; }
+.alibrary__reader:has(.ndoc-resume--warn) { scroll-padding-top: calc(16px + var(--ndoc-notice-h, 76px)); }
+.alibrary__reader:has(.ndoc-view.has-cbar) { scroll-padding-top: calc(60px + var(--ndoc-notice-h, 0px)); }
+.alibrary__reader:has(.ndoc-view.has-cbar .ndoc-resume--warn) { scroll-padding-top: calc(60px + var(--ndoc-notice-h, 76px)); }
+/* The Library reading takes the Board's serif title and section heads (#314 mock-up). */
+.ndoc.is-library .ndoc__title { font-family: var(--font-title); font-weight: 600; }
+.ndoc.is-library .ndoc-h2 { font-family: var(--font-title); font-weight: 600; }
+/* One focus ring, on the box: the field inside draws none. */
+:root .ndoc-search .ndoc-search__box input, :root .ndoc-search .ndoc-search__box input:focus, :root .ndoc-search .ndoc-search__box input:focus-visible { outline: none; border: 0; box-shadow: none; background: transparent; }
+
+/* #398 (Sol passes 4 and 6): the floating assistant button (.cbubble, 48 px, 20 px from the right edge) sat 28 px into
+   the video player's right edge and over the scene times. The reader's right gutter keeps its 76 px clear, the same
+   rule as « Send stays clear of it », so no control of a document is ever under it. */
+@media (min-width: 761px) {
+  :root:has(.cbubble) .ndoc-view .ndoc { padding-right: 76px; }
+}
+/* #398 (third Sol pass): the browser draws captions at 5 % of the player's height (13.6 px in a 291 px player). A
+   caption is never under 14 px; a larger player keeps its larger captions. */
+.nvideo__video::cue { font-size: max(14px, 1em); }
+
+/* #398 (third Sol pass): an open transcript sits directly under the player (above the scenes), so a click on a time
+   keeps the player and the clicked line on one screen even with many scenes. Closed, the order is unchanged. */
+.nvideo:has(> .nvideo__more--transcript[open]) > .nvideo__stage { order: -3; }
+.nvideo:has(> .nvideo__more--transcript[open]) > .nmedia__caption { order: -2; }
+.nvideo:has(> .nvideo__more--transcript[open]) > .nvideo__more--transcript { order: -1; }
+
+/* #497 phase 3: « Written for ». Folded: one quiet line (muted, 14 px, one line, ellipsis). Unfolded: one row per concept. */
+.wfor { margin: 6px 0 0; color: var(--ink-3); font-size: 14px; line-height: 24px; }
+.wfor--page { margin: 0; padding: 8px 24px 0; }
+.wfor__line { display: flex; align-items: center; gap: 8px; height: 24px; margin: 0; white-space: nowrap; }
+.wfor__text { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.wfor__above { flex: none; }
+.wfor__adjust { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 0 2px; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+.wfor__adjust:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.wfor__list { display: grid; margin: 6px 0 4px; padding: 0; list-style: none; }
+.wfor__row { display: grid; grid-template-columns: minmax(90px, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.6fr) auto; align-items: center; gap: 4px 16px; min-height: 36px; border-top: 1px solid var(--line); }
+.wfor__name { color: var(--ink-2); }
+.wfor__col.is-diff { color: var(--ink); font-weight: 600; }
+.wfor__act { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.wfor__seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r-control); overflow: hidden; }
+.wfor__seg button { padding: 3px 10px; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+.wfor__seg button + button { border-left: 1px solid var(--line-2); }
+.wfor__seg button:hover { background: var(--hover); }
+.wfor__seg button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
+.wfor__noted { display: inline-block; min-width: 4.5em; color: var(--ink-3); }
+@media (max-width: 760px) { .wfor--page { padding-left: 14px; padding-right: 14px; } .wfor__seg button, .wfor__adjust { min-height: 44px; } }
+.wfor { container-type: inline-size; }
+/* A narrow reader: the folded line keeps its text, the rows stack (name and choice, then the two degrees). */
+@container (max-width: 720px) {
+  .wfor__above { display: none; }
+  .wfor__row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0; }
+  .wfor__act { justify-content: flex-start; margin-top: 4px; }
+  .wfor__seg button { padding: 3px 8px; }
+}
+
+/* #608: he writes in the document itself. The editor wears the reader's own tags, so nothing moves on a click. */
+.ndoc-flow__text, .ndoc-flow__text:focus-visible { outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--accent); }
+.ndoc__article > .ndoc-flow:first-child .ndoc-flow__text > .ndoc-h:first-child,
+.ndoc__article > .ndoc-flow:first-child .ndoc-flow__text > .ndoc-edited:first-child { margin-top: 0; }
+.ndoc-flow__text .ndoc-edited { user-select: none; }
+.ndoc-flow__text.ProseMirror-focused p.is-empty::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: var(--text-3); }
+/* An empty flow after a figure: a thin line to click in, until he writes there. */
+.ndoc-flow.is-gap:not(:focus-within) { height: 14px; overflow: hidden; cursor: text; }
+.ndoc-flow.is-gap:not(:focus-within) .ndoc-text { margin: 0; }
+.ndoc__saved { color: var(--text-3); }
+/* #615: a warning about his writing (locked editor, text too long) stays in view at the top of the reader. It takes
+   its own room (no negative margin): its text wraps and must never cover the line he writes. */
+.ndoc-resume--warn { margin-bottom: 0; width: auto; max-width: min(var(--measure), calc(100% - 24px)); background: linear-gradient(var(--caution-soft), var(--caution-soft)), var(--surface); color: var(--caution-ink); }
+.ndoc-resume--warn > svg { flex: none; }
+/* On a phone the Contents bar (44 px, sticky at the top) stays above the warning, never over its first line. */
+.ndoc-view.has-cbar .ndoc-resume { top: 53px; }
+
+/* Fixed dark ink needs paper. Theme-aware figures reveal the reader canvas as before. */
+:root[data-theme="dark"] .nfigure__stage[data-dark-ink="true"],
+:root[data-theme="dark"] .nfigure__image {
+  background: var(--figure-paper);
+  border-radius: var(--r-card);
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "master-board.artifact/1",
+  "id": "idempotent-retries",
+  "title": "Synthetic example: idempotent retries",
+  "summary": "One editable concept home for returning the same result on a retry.",
+  "kind": "explanation",
+  "context": "study",
+  "document": "document.json",
+  "creator": null,
+  "conceptIds": [
+    "idempotent-retries"
+  ],
+  "links": [],
+  "questions": []
+}

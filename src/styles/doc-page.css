@@ -1,0 +1,207 @@
+/* A Work item or a local project as a page (15/11, approved mock-up). Tokens only; radius through the system tokens. */
+.doc-scrim{position:fixed;inset:0;z-index:40}
+.doc-peek{position:fixed;top:0;right:0;bottom:0;width:min(680px,56vw);z-index:41;overflow-y:auto;background:var(--surface-solid);box-shadow:var(--shadow-sheet);color:var(--text);font-family:var(--font);outline:none;overscroll-behavior:contain}
+/* Keep WorkItemPeek and its scrim strictly beside the docked Right Agent Chat column. */
+.app.has-companion-col .doc-scrim{right:var(--companion-col)}
+.app.has-companion-col .doc-peek{right:var(--companion-col);width:min(680px,calc(100vw - var(--companion-col) - var(--sidebar-w)))}
+.doc-page{min-height:100%;overflow-y:auto;background:var(--surface-solid);color:var(--text);font-family:var(--font)}
+.doc-page .doc{margin:0 auto;padding-top:34px}
+/* #358: the full page fills its column up to 760 px; before, a long word made it wider than a phone. */
+.doc-page>.doc{width:100%}
+.doc-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;height:46px;padding:0 12px;background:inherit;border-bottom:1px solid var(--line)}
+.doc-bar__crumb{margin-left:6px;min-width:0;font-size:14px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-bar__end{margin-left:auto;display:flex;align-items:center;gap:2px;flex-shrink:0}
+.doc-icon{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;color:var(--text-2);border-radius:var(--r-control);cursor:pointer;flex-shrink:0}
+.doc-icon:hover:not(:disabled){background:var(--hover);color:var(--text)}
+.doc-icon:disabled{opacity:.35;cursor:default}
+.doc-icon:focus-visible,.doc-tb:focus-visible,.doc-btn:focus-visible,.doc-value-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.doc-tb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px;border:0;background:none;color:var(--text-2);font:500 14px var(--font);border-radius:var(--r-control);cursor:pointer;white-space:nowrap}
+.doc-tb:hover{background:var(--hover);color:var(--text)}
+/* #364: Close, Done or Reopen in the bar: one quiet button by tone; the label keeps the width of its other word. */
+.doc-close{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:0;background:var(--hover);color:var(--text);font:500 14px var(--font);border-radius:var(--r-control);cursor:pointer;white-space:nowrap}
+.doc-close:hover:not(:disabled){background:var(--active)}
+.doc-close:disabled{opacity:.5;cursor:default}
+.doc-close:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.doc-close__label{display:inline-grid}
+.doc-close__label>span{grid-area:1/1}
+.doc-close__label>span+span{visibility:hidden}
+.doc-split{display:inline-flex;gap:1px}
+.doc-split>.doc-close:first-child{border-radius:var(--r-control) var(--r-square) var(--r-square) var(--r-control)}
+.doc-close--more{padding:0 6px;border-radius:var(--r-square) var(--r-control) var(--r-control) var(--r-square)}
+.doc-bar__end>.doc-close,.doc-bar__end>.doc-split{margin-right:6px}
+
+.doc{max-width:760px;padding:26px 48px 64px;min-width:0}
+.doc__title{margin:0 0 18px -6px;padding:2px 6px;font:600 30px/1.2 var(--font-title);letter-spacing:var(--track-display);color:var(--text);border-radius:var(--r-control);overflow-wrap:anywhere}
+.doc__title.is-editable{cursor:text}
+.doc__title.is-editable:hover,.doc__title.is-editable:focus-visible{background:var(--hover);outline:none}
+.doc-title-edit{margin:0 0 18px}
+:root .doc__title--edit{display:block;width:100%;margin:0 0 0 -6px;border:0;outline:none;resize:none;background:var(--hover);box-shadow:var(--focus-ring);field-sizing:content;caret-color:var(--accent)}
+.doc-hint{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;color:var(--text-3);font-size:14px}
+.doc-hint kbd{font:500 14px var(--font);color:var(--text-2)}
+.doc-quiet{color:var(--text-3)}
+.doc-end{margin-top:28px;font-size:15px}
+
+/* Properties: a muted name, the value; a value that takes an action shows its hover tone. */
+.doc-props{display:grid;grid-template-columns:120px minmax(0,1fr);row-gap:2px;margin:0 0 14px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:15px}
+.doc-props__row{display:contents}
+.doc-props dt{display:flex;align-items:center;min-height:34px;color:var(--text-3)}
+.doc-props dd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:34px;margin:0 0 0 -8px;padding:0 8px;border-radius:var(--r-control);min-width:0}
+.doc-props dd:hover{background:var(--hover)}
+.doc-props .is-late{color:var(--accent)}
+.doc-props .work-date summary{list-style:none;cursor:pointer;font:inherit;color:inherit}
+.doc-props .work-date summary::-webkit-details-marker{display:none}
+.doc-link{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.doc-link:hover{text-decoration-color:currentColor}
+.doc-pdot{display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--text-3);border-radius:var(--r-sm);vertical-align:1px}
+.doc-source{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.doc-source .doc-quiet{font-size:14px}
+.doc-agents{display:flex;flex-wrap:wrap;gap:4px 14px}
+.doc-agent{display:inline-flex;align-items:center;gap:6px}
+/* #358: on the item page, one agent per line: name, role, state; the finished ones fold behind one count. */
+.doc-agents--rows{flex-direction:column;align-items:flex-start;gap:2px;padding:4px 0}
+.doc-agents--rows .doc-agent{min-height:26px;flex-wrap:wrap;row-gap:0}
+.doc-agent__role{font-size:14px;color:var(--text-3)}
+/* #374: an agent's name opens its conversation. Same place and look; a 28 px target, a hover tone and a focus ring. */
+.doc-agent__link{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.doc-agent-link{min-height:28px;margin:0 -6px;padding:0 6px;border-radius:var(--r-control);cursor:pointer}
+.doc-agent-link:hover{background:var(--hover)}
+.doc-props dd .doc-agent-link:hover{background:var(--active)}
+.doc-agent-link:hover .doc-agent__name,a.doc-act__name.doc-agent-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--text-3)}
+.doc-agent-link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.doc-fold{display:inline-flex;align-items:center;gap:4px;min-height:26px;margin-left:-2px;padding:0 6px 0 2px;border:0;background:none;color:var(--text-3);font:400 14px var(--font);border-radius:var(--r-control);cursor:pointer}
+.doc-fold:hover{color:var(--text);background:var(--hover)}
+.doc-fold:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.doc-act-fold{padding:8px 0 2px}
+.doc-state{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--text-3)}
+.doc-state.is-need{color:var(--signal-ink)}
+.doc-state.is-need::before{content:"";width:7px;height:7px;background:var(--signal);border-radius:var(--r-sm)}
+.doc-state.is-live{color:var(--live-ink)}
+.doc-dot{width:7px;height:7px;background:var(--live);box-shadow:0 0 0 3px var(--live-soft);border-radius:var(--r-sm)}
+.doc-value-btn{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+
+/* Body: Markdown read in place; click to edit the Markdown. */
+.doc-body{padding:4px 0;font-size:17px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.doc-body[data-editable]{cursor:text;margin:0 -10px;padding:4px 10px;border-radius:var(--r-control)}
+.doc-body[data-editable]:hover,.doc-body[data-editable]:focus-visible{background:var(--hover);outline:none}
+.doc-body__empty{margin:2px 0 8px;color:var(--text-3)}
+.doc-body__md{font-size:17px}
+.doc-edit{padding-top:4px}
+/* #358: rich editing in place. The editor wears the rendered body's classes and box; only the tone says it edits. */
+.doc-edit--rich{position:relative;padding-top:0}
+.doc-body--rich{margin:0 -10px;padding:4px 10px;border-radius:var(--r-control);background:var(--hover);cursor:text}
+.doc-body--rich[data-saving]{opacity:.7}
+.doc-rich{outline:none;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--accent)}
+.doc-rich p.is-editor-empty:first-child::before{content:attr(data-placeholder);float:left;height:0;pointer-events:none;color:var(--text-3)}
+.doc-rich .md-task>label{display:inline-flex;flex:none;align-self:baseline}
+.doc-rich .md-task input{appearance:none;-webkit-appearance:none;display:inline-block;width:13px;height:13px;margin:0;border:1.5px solid var(--ink-4);border-radius:var(--r-sm);transform:translateY(2px);cursor:pointer}
+.doc-rich .md-task input:checked{background:var(--ink-3);border-color:var(--ink-3)}
+.doc-rich .md-task>div{flex:1;min-width:0}
+.doc-rich .md-pre__bar{user-select:none}
+.doc-rich .md-pre__bar>span{display:inline-flex;align-items:center;min-height:24px}
+.doc-rich .selectedCell{background:var(--active)}
+/* The hint sits in the gap under the body: entering edit mode moves nothing below. */
+.doc-edit--rich>.doc-edit__hint{position:absolute;left:0;right:0;top:100%;margin-top:4px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.doc-edit__why{margin:0 0 6px;font-size:14px;color:var(--text-3)}
+:root .doc-edit__box{display:block;width:100%;min-height:180px;margin:0;padding:12px;border:0;outline:none;resize:vertical;border-radius:var(--r-control);background:var(--surface);box-shadow:var(--focus-ring);font:15px/1.6 var(--mono);color:var(--text);field-sizing:content;caret-color:var(--accent);white-space:pre-wrap}
+.doc-edit[data-stale] .doc-edit__box{box-shadow:none;background:var(--hover)}
+.doc-edit__format{color:var(--text-3)}
+.doc-stale{margin-top:12px;padding:14px 16px;border-radius:var(--r-card);background:var(--hover)}
+.doc-stale__line{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.doc-stale__line .dot{width:8px;height:8px;background:var(--accent);border-radius:var(--r-sm)}
+.doc-stale__line button,.doc-sync button{border:0;background:none;padding:0;color:var(--accent);font:600 15px var(--font);cursor:pointer}
+.doc-stale__other{margin-top:10px;font-size:15px;color:var(--text-2)}
+.doc-stale__other small{display:block;margin-bottom:4px;font-size:14px;color:var(--text-3)}
+.doc-stale__acts{display:flex;gap:8px;margin-top:12px}
+.doc-sync{margin-top:10px;font-size:15px;color:var(--text-2)}
+.doc-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:0;border-radius:var(--r-control);background:var(--hover);color:var(--text);font:500 15px var(--font);cursor:pointer}
+.doc-btn--primary{background:var(--text);color:var(--bg)}
+
+/* Sections and their rows. */
+.doc-sec{margin-top:30px}
+.doc-sec__h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:600 20px/1.3 var(--font);letter-spacing:var(--track-text)}
+.doc-sec__n{font:400 14px var(--font);color:var(--text-3)}
+.doc-sec__h .doc-icon{margin-left:auto}
+.doc-none{margin:6px 0 0;font-size:15px}
+.doc-row,.doc-todo{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 2px;border-bottom:1px solid var(--line);font-size:17px;min-width:0}
+.doc-row__icon{display:inline-grid;place-items:center;color:var(--text-3);flex-shrink:0}
+.doc-row__t,.doc-todo__t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);text-decoration:none}
+a.doc-row__t:hover{text-decoration:underline;text-underline-offset:3px}
+.doc-row__m{flex-shrink:1;min-width:0;max-width:45%;margin-left:auto;font-size:14px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-row__m.is-late{color:var(--accent)}
+.doc-row__more{width:26px;height:26px;opacity:0}
+.doc-row:hover .doc-row__more,.doc-row:focus-within .doc-row__more,.doc-row__more[aria-expanded=true]{opacity:1}
+@media (hover:none){.doc-row__more{opacity:1}}
+.doc-check{display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;flex-shrink:0;background:none;color:var(--bg);border-radius:var(--r-sm);box-shadow:inset 0 0 0 1.5px var(--text-3);cursor:pointer}
+.doc-check:disabled{cursor:default;opacity:.6}
+.doc-todo.is-done .doc-check{background:var(--text-3);box-shadow:none}
+.doc-todo.is-done .doc-todo__t{color:var(--text-3);text-decoration:line-through}
+.doc-add{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 2px;border:0;background:none;color:var(--text-3);font:15px var(--font);cursor:pointer;text-align:left}
+.doc-add:hover{color:var(--text)}
+:root .doc-add input{flex:1;min-width:0;border:0;outline:none;background:none;padding:0;font:17px var(--font);color:var(--text);caret-color:var(--accent)}
+
+/* Agents on this item: who, the state in words, the last end message. */
+.doc-act{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.doc-act__main{min-width:0}
+.doc-act__top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:15px}
+.doc-act__name{font-weight:600;color:var(--text);text-decoration:none}
+a.doc-act__name{display:inline-flex;align-items:center}
+.doc-act__msg{margin-top:6px;padding:8px 10px;border-radius:var(--r-control);background:var(--hover);font-size:15px;line-height:1.5;color:var(--text-2);overflow-wrap:anywhere}
+.doc-act__dot{width:10px;height:10px;margin:6px 0 0 8px;background:var(--text-3);border-radius:var(--r-sm)}
+
+/* Pickers inside a dialog. */
+.doc-pop{min-width:0;font-size:17px}
+.doc-pop__search{display:flex;align-items:center;gap:10px;padding:6px 4px 12px;border-bottom:1px solid var(--line);color:var(--text-3)}
+:root .doc-pop__search input{flex:1;min-width:0;border:0;outline:none;background:none;padding:0;font:17px var(--font);color:var(--text);caret-color:var(--accent)}
+.doc-pop__label{padding:10px 4px 4px;font-size:14px;color:var(--text-3)}
+.doc-pop__row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 6px;border-radius:var(--r-control);cursor:pointer;color:var(--text-3)}
+.doc-pop__row span{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-pop__row small{font-size:14px}
+.doc-pop__row.is-on{background:var(--hover)}
+.doc-pop__row[aria-disabled=true]{opacity:.55;cursor:default}
+.doc-pop__row mark{background:none;color:var(--text);font-weight:600}
+.doc-form{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.doc-form label{display:flex;flex-direction:column;gap:6px;color:var(--text-2)}
+
+@media (max-width:760px){
+  .doc-peek{width:100%;left:0;box-shadow:none}
+  .doc{padding:18px 16px 50px}
+  .doc__title{font-size:26px}
+  .doc-props{grid-template-columns:96px minmax(0,1fr)}
+  .doc-tb span{display:none}
+  .doc-tb{width:30px;padding:0;justify-content:center}
+  .doc-row__m{max-width:40%}
+  .doc-edit--rich .doc-edit__format{display:none}
+}
+/* Tables in a page body: full column width, the header row by tone, no outer box (approved mock-up). */
+.doc-body__md .md-table{border:0;margin:8px 0 12px}
+.doc-body__md .md-table table{width:100%;border-collapse:collapse;font-size:15px}
+.doc-body__md .md-table th{background:var(--lane);color:var(--text-2);font-weight:600}
+.doc-body__md .md-table th,.doc-body__md .md-table td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+
+/* #374: « Fil du ticket ». One entry per line, in time order: a quiet kind mark, who, what, when; the text below it. */
+.doc-thread{list-style:none;margin:4px 0 0;padding:0}
+.doc-thread__e{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.doc-thread__e:last-child{border-bottom:0}
+.doc-thread__icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--r-control);background:var(--hover);color:var(--text-3)}
+.doc-thread__icon.is-question{color:var(--accent)}
+.doc-thread__main{min-width:0}
+.doc-thread__top{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:28px;font-size:15px}
+.doc-thread__who{font-weight:600;color:var(--text);text-decoration:none}
+a.doc-thread__who{display:inline-flex;align-items:center}
+.doc-thread__kind,.doc-thread__to{font-size:14px;color:var(--text-3)}
+.doc-thread__to .doc-thread__who{font-weight:500;color:var(--text-2)}
+.doc-thread__at{margin-left:auto;font-size:14px;white-space:nowrap}
+.doc-thread__title{margin-top:2px;font-weight:600;font-size:15px;color:var(--text)}
+.doc-thread__text{margin-top:2px;font-size:15px;line-height:1.5;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-thread__meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:14px}
+.doc-thread__badge{padding:1px 8px;border-radius:var(--r-sm);background:var(--hover);color:var(--text);font-weight:500}
+.doc-thread__answer{margin-top:8px;padding:8px 10px;border-radius:var(--r-control);background:var(--hover)}
+.doc-thread__answer-h{font-size:14px;font-weight:600;color:var(--text)}
+.doc-thread__sync{margin-top:4px;font-size:14px}
+@media (max-width:600px){.doc-thread__at{margin-left:0}}
+/* #398: « None active · 1 finished » on one line; the State row names the Board and the GitHub states; a jump to the thread. */
+.doc-agents__line{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.doc-state{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.doc-state .doc-quiet{font-size:15px}
+.doc-jump{border:0;background:none;padding:2px 6px;margin-left:6px;font:inherit;font-size:15px;color:var(--text-2);cursor:pointer;border-radius:var(--r-pane)}
+.doc-jump:hover{background:var(--hover);color:var(--text)}

@@ -1,0 +1,39 @@
+/* figure@4 tokens: the calm reading look: minimalist, near-neutral.
+   Near-neutral ink and ground; one accent, only for the thing in focus; ok, bad and warn only for pass, fail and
+   warning. Same token names as figure@1 to figure@3, so a page can move by changing its marker, plus --warn,
+   --soft, --measure and three code tones. Lowest specificity: a page's own :root tokens win, so a page that keeps
+   the old starter tokens keeps the old look. */
+:where(:root) {
+  color-scheme: light;
+  --paper: #FFFFFF; --card: #F6F5F3; --ink: #1D1C1A; --muted: #6B6862; --line: #DCD9D3;
+  --soft: rgba(60, 52, 40, .07); --soft-strong: rgba(60, 52, 40, .13);
+  --accent: #0066CC; --accent-tint: #E7F0FB;
+  --role-a: #3A3936; --role-a-tint: #E2DFD9;   /* first kind of data: a darker soft fill */
+  --role-b: #6B6862; --role-b-tint: #EEECE8;   /* second kind of data: a lighter soft fill */
+  --ok: #1E7B37; --ok-tint: #E4F2E7; --bad: #C4291C; --bad-tint: #FBE6E3; --warn: #9A6200; --warn-tint: #FAF0DC;
+  --code-keyword: #6F42A1; --code-string: #46607E; --code-comment: #6B6862;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --measure: 680px;   /* the text column */
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) {
+    --paper: #1B1B1A; --card: #252523; --ink: #EDECE9; --muted: #A3A09A; --line: #3A3936;
+    --soft: rgba(255, 250, 240, .07); --soft-strong: rgba(255, 250, 240, .13);
+    --accent: #4AA3FF; --accent-tint: #1A2C42;
+    --role-a: #DAD8D3; --role-a-tint: #3B3A36; --role-b: #A3A09A; --role-b-tint: #2E2D2B;
+    --ok: #5BCB7D; --ok-tint: #193020; --bad: #FF7A6E; --bad-tint: #3A1E1B; --warn: #EDB453; --warn-tint: #382B13;
+    --code-keyword: #C3A6F0; --code-string: #A9C1DE; --code-comment: #A3A09A;
+    color-scheme: dark;
+  }
+}
+:where(:root[data-theme="dark"]) {
+  --paper: #1B1B1A; --card: #252523; --ink: #EDECE9; --muted: #A3A09A; --line: #3A3936;
+  --soft: rgba(255, 250, 240, .07); --soft-strong: rgba(255, 250, 240, .13);
+  --accent: #4AA3FF; --accent-tint: #1A2C42;
+  --role-a: #DAD8D3; --role-a-tint: #3B3A36; --role-b: #A3A09A; --role-b-tint: #2E2D2B;
+  --ok: #5BCB7D; --ok-tint: #193020; --bad: #FF7A6E; --bad-tint: #3A1E1B; --warn: #EDB453; --warn-tint: #382B13;
+  --code-keyword: #C3A6F0; --code-string: #A9C1DE; --code-comment: #A3A09A;
+  color-scheme: dark;
+}

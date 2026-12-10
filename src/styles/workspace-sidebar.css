@@ -1,0 +1,862 @@
+/* Pillar 1 — Notion-like Fluid Workspace Sidebar, Emoji Icon Picker & Customize Sidebar Dialog.
+ * Uses only La Régie semantic palette tokens so light & dark themes stay cohesive. */
+
+.ws-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.ws-sidebar-section__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: var(--r-sm);
+  transition: background .12s, box-shadow .12s;
+}
+
+.ws-sidebar-section__head.is-drop-root {
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
+.ws-sidebar-section__toggle {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-sidebar-section__toggle:hover {
+  background: var(--hover);
+  color: var(--ink-2);
+}
+
+.ws-sidebar-section__star {
+  color: var(--ink-3);
+  flex: none;
+}
+
+.ws-sidebar-section__count {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ws-sidebar-section__add {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.ws-sidebar-section__add:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* Tree rows */
+.ws-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ws-tree__item {
+  list-style: none;
+}
+
+.ws-tree__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 28px;
+  padding: 2px 4px 2px calc(2px + var(--ws-depth, 0) * 12px);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: var(--fs-cap);
+  transition: background .12s, color .12s;
+}
+
+.ws-tree__row--flat {
+  padding-left: 8px;
+}
+
+.ws-tree__row--project {
+  font-weight: 450;
+}
+
+.ws-tree__row--project.is-current {
+  font-weight: 600;
+}
+
+.ws-tree__row:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.ws-tree__row.is-current {
+  background: var(--active);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.ws-tree__row.is-dragging {
+  opacity: .42;
+}
+
+.ws-tree__row[data-drop="inside"] {
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
+.ws-tree__row[data-drop="before"]::before,
+.ws-tree__row[data-drop="after"]::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--focus);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ws-tree__row[data-drop="before"]::before { top: -1px; }
+.ws-tree__row[data-drop="after"]::after { bottom: -1px; }
+
+.ws-tree__twist {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.ws-tree__twist:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.ws-tree__twist--empty {
+  cursor: default;
+  pointer-events: none;
+}
+
+.ws-tree__icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.ws-tree__icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.ws-tree__icon-btn:disabled {
+  cursor: default;
+}
+
+.ws-tree__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-3);
+}
+
+.ws-tree__icon--project {
+  color: var(--ink-3);
+}
+
+.ws-tree__row--project:hover .ws-tree__icon--project,
+.ws-tree__row--project.is-current .ws-tree__icon--project {
+  color: var(--ink-2);
+}
+
+.ws-tree__emoji {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ws-tree__link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  text-decoration: none;
+  padding: 2px 0;
+}
+
+.ws-tree__link--btn {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-tree__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-tree__count {
+  flex: none;
+  margin-left: 2px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: opacity .1s;
+}
+
+/* Hover/focus-within overlay: steals zero flex width from unhovered row titles. */
+.ws-tree__actions {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding-left: 14px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: linear-gradient(90deg, transparent, var(--sidebar-hover-bg) 28%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+  z-index: 2;
+}
+
+.ws-tree__row:hover .ws-tree__actions,
+.ws-tree__row:focus-within .ws-tree__actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ws-tree__row:hover .ws-tree__count,
+.ws-tree__row:focus-within .ws-tree__count {
+  opacity: 0;
+}
+
+.ws-tree__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.ws-tree__btn:hover {
+  background: var(--active);
+  color: var(--ink);
+}
+
+.ws-tree__rename-form {
+  flex: 1;
+  min-width: 0;
+}
+
+.ws-tree__rename-input {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--focus);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-cap);
+}
+
+.ws-tree__more {
+  margin: 2px 4px 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-tree__more:hover {
+  background: var(--hover);
+  color: var(--ink-2);
+}
+
+.ws-tree__empty {
+  margin: 2px 10px 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+/* Collapsible Repos / System and Unfiled Pages sub-groups (collapsed by default) */
+.ws-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 4px;
+}
+
+.ws-subgroup__head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ws-subgroup__toggle {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-subgroup__toggle:hover {
+  background: var(--hover);
+  color: var(--ink-2);
+}
+
+.ws-subgroup__toggle > svg {
+  flex: none;
+}
+
+/* Inline create page + optional template chips */
+.ws-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 2px 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.ws-create-form__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-create-form__row {
+  display: flex;
+  gap: 5px;
+}
+
+.ws-create-form__row input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.ws-create-form__row input:focus {
+  outline: none;
+  border-color: var(--focus);
+}
+
+.ws-create-form__templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ws-template-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+
+.ws-template-chip:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.ws-template-chip.is-on {
+  background: var(--active);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Emoji / Icon Picker Popover */
+.ws-icon-picker {
+  position: fixed;
+  z-index: 1200;
+  width: 272px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md, 10px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ws-icon-picker__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.ws-icon-picker__head > span {
+  flex: 1;
+}
+
+.ws-icon-picker__clear {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+}
+
+.ws-icon-picker__clear:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.ws-icon-picker__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.ws-icon-picker__group-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 4px;
+}
+
+.ws-icon-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+
+.ws-icon-picker__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ws-icon-picker__btn:hover,
+.ws-icon-picker__btn.is-current {
+  background: var(--active);
+}
+
+.ws-icon-picker__custom {
+  display: flex;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.ws-icon-picker__custom input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+/* Customize Sidebar Modal */
+.ws-customize-dialog {
+  width: min(620px, calc(100vw - 28px));
+  max-height: min(82vh, 760px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md, 12px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+
+.ws-customize-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-customize-dialog::backdrop {
+  background: rgba(15, 14, 12, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.ws-customize__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ws-customize__head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.ws-customize__sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.ws-customize__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ws-customize__block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ws-customize__block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ws-customize__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ws-customize__toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.ws-customize__presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .ws-customize__presets {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ws-customize__preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+
+.ws-customize__preset:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--hover);
+}
+
+.ws-customize__preset strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ws-customize__preset span {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+.ws-customize__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.ws-customize__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.ws-customize__row:last-child {
+  border-bottom: 0;
+}
+
+.ws-customize__row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ws-customize__row-info strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.ws-customize__row-info span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.ws-customize__row-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ws-customize__row-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-customize__core-tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ws-customize__row-controls {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ws-customize__segmented {
+  flex: none;
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-muted);
+}
+
+.ws-customize__segmented button {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: calc(var(--r-sm) - 2px);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ws-customize__segmented button:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.ws-customize__segmented button.is-on {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+
+.ws-customize__segmented button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.ws-customize__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* Compact / mobile sidebar hides nested workspace sections cleanly */
+.app.is-compact-nav .ws-sidebar-section {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .ws-sidebar-section {
+    display: none;
+  }
+}
+
+/* Hierarchy strip icon + pin enhancements */
+.alibrary__h-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.alibrary__h-icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.alibrary__h-icon-btn.is-pinned {
+  background: var(--active);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}

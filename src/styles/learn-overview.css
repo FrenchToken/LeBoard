@@ -1,0 +1,209 @@
+/*
+ * #264 Learn's Overview (landing A) and the skills card on Today. Old palette
+ * tokens, square corners through the radius tokens, depth by tone. The radar
+ * keeps the colour it has on Progress today (--signal, set on .plearn in
+ * personal.css); the card sets the same radar variables for itself.
+ */
+
+/* ───────────── Radar additions: improve-next marks, the key under a narrow radar, the mini radar ───────────── */
+
+.pradar__mark {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: 6px;
+  border-radius: var(--w-dot); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink);
+  font: 700 14px/1 var(--font); font-style: normal; font-variant-numeric: tabular-nums; vertical-align: -4px;
+}
+.pradar__label .pradar__name { display: inline; }
+.pradar__badge.is-marked { box-shadow: 0 0 0 2px var(--ink); }
+
+.pradar__key { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 20px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pradar__key-row {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 6px; align-items: baseline; padding: 4px 0;
+  box-shadow: 0 1px 0 var(--line); font-size: 14px; line-height: 1.35;
+}
+.pradar__key-num { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; }
+/* #398: a skill name in the chart's key wraps between words, never inside one; the key takes one column when two
+   would leave a name less room than its longest word (second Sol pass: 57 and 83 px name columns). */
+.pradar__key-name { min-width: 0; color: var(--ink-2); white-space: normal; overflow-wrap: normal; hyphens: manual; }
+.pradar__key-name .pradar__mark { width: 18px; height: 18px; margin-right: 5px; font-size: 14px; vertical-align: -3px; }
+.pradar__key-value { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pradar__key-row.is-empty .pradar__key-value { color: var(--ink-3); font-size: 14px; font-style: italic; font-weight: 400; }
+
+.pradar__box--mini { width: 100%; }
+.pradar__box--mini .pradar__band.is-zero { stroke-dasharray: none; }
+.pradar__box--mini .pradar__area { stroke-width: 1.6; }
+.pradar__box--mini .pradar__area.is-estimated { stroke-width: 1.6; stroke-dasharray: 4 3; }
+.pradar__point--mini { fill: var(--radar); stroke: var(--radar-plate); stroke-width: 1; }
+.pradar__point--mini.is-estimated { fill: var(--radar-plate); stroke: var(--radar); stroke-width: 1.6; }
+
+/* ───────────── Overview ───────────── */
+
+.lov { display: flex; flex-direction: column; margin: 0 0 8px; }
+.lov__lede { max-width: 820px; margin: 0 0 16px; font: 400 26px/1.25 var(--font-title); letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
+.lov__lede span { color: var(--ink-3); }
+.lov__h2 { margin: 0 0 4px; font: 600 20px/1.25 var(--font); letter-spacing: -.005em; color: var(--ink); }
+.lov__note { margin: 0 0 14px; color: var(--ink-3); font-size: 15px; line-height: 1.45; }
+.lov__block { margin-top: 40px; }
+.lov-week { margin-top: 28px; }
+
+.lov__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
+.lov__figure { margin: 0; }
+.lov__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+.lov__legend span { display: inline-flex; align-items: center; }
+.lov__legend .pradar__mark { width: 18px; height: 18px; font-size: 14px; vertical-align: 0; }
+.lov__line { display: inline-block; width: 22px; height: 0; margin-right: 7px; border-top: 2.5px solid var(--radar); }
+.lov__line--dashed { border-top-style: dashed; }
+
+/* Improve next: one row per area, its step on a lifted surface. */
+.lov-imp { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.lov-imp__row { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; box-shadow: 0 1px 0 var(--line); }
+.lov-imp__row:first-child { padding-top: 4px; }
+.lov-imp__rank {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px;
+  border-radius: var(--w-dot); box-shadow: inset 0 0 0 1.5px var(--ink); font: 700 14px/1 var(--font); font-variant-numeric: tabular-nums;
+}
+.lov-imp__body { min-width: 0; }
+.lov-imp__axis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.lov-imp__name { color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none; }
+.lov-imp__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lov-imp__level { position: relative; display: inline-block; width: 56px; height: 6px; border-radius: var(--w-tag); background: var(--lane); box-shadow: inset 0 0 0 1px var(--line); align-self: center; }
+.lov-imp__level > span { position: absolute; inset: 0 auto 0 0; border-radius: var(--w-tag); background: var(--ink-2); }
+.lov-imp__value { color: var(--ink); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.lov-imp__kind { color: var(--ink-3); font-size: 14px; }
+.lov-imp__why { margin: 2px 0 0; color: var(--ink-3); font-size: 15px; line-height: 1.45; }
+.lov-imp__none { margin: 8px 0 0; color: var(--ink-3); font-size: 15px; }
+.lov__foot { margin: 14px 0 0; color: var(--ink-3); font-size: 15px; line-height: 1.45; }
+
+.lov-step {
+  display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 9px 12px 9px 14px;
+  border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-2);
+}
+.lov-step__what { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.lov-step__verb { color: var(--ink-3); font-size: 14px; }
+.lov-step__title {
+  display: -webkit-box; overflow: hidden; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.lov-step__title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lov-step__meta { overflow: hidden; color: var(--ink-3); font-size: 14px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.lov-step__go { flex: none; gap: 6px; }
+
+/* This week: seven day columns, then the totals and three seven-day windows on one scale. */
+.lov-week__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lov-day { min-height: 96px; padding: 8px 9px 10px; border-radius: var(--r-control); background: var(--lane); }
+.lov-day.has { background: var(--surface); box-shadow: var(--shadow-2); }
+.lov-day.is-today .lov-day__name b { text-decoration: underline; text-underline-offset: 3px; }
+.lov-day__name { margin: 0; color: var(--ink-3); font-size: 14px; }
+.lov-day__name b { color: var(--ink); font-weight: 600; }
+.lov-day__items { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.lov-day__page {
+  display: -webkit-box; overflow: hidden; color: var(--ink); font-size: 14px; line-height: 1.3; text-decoration: none;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere;
+}
+.lov-day__page:hover { text-decoration: underline; }
+.lov-day__more, .lov-day__counts, .lov-day__none { color: var(--ink-3); font-size: 14px; line-height: 1.3; }
+.lov-week__totals { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; color: var(--ink-3); font-size: 15px; }
+.lov-week__totals b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.lov-week__windows { display: grid; grid-template-columns: max-content minmax(80px, 320px) max-content; gap: 8px 14px; align-items: center; margin-top: 12px; font-size: 14px; color: var(--ink-3); }
+.lov-window { display: contents; }
+.lov-window.is-current .lov-window__range, .lov-window.is-current .lov-window__value { color: var(--ink); }
+.lov-window__bar { position: relative; height: 8px; border-radius: var(--w-tag); background: var(--lane); box-shadow: inset 0 0 0 1px var(--line); }
+.lov-window__bar > span { position: absolute; inset: 0 auto 0 0; border-radius: var(--w-tag); background: var(--ink-2); }
+.lov-window__value { font-variant-numeric: tabular-nums; }
+
+/* Your library: three quiet tiles. */
+.lov-lib { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lov-lib__tile { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 12px 14px; border-radius: var(--r-card); background: var(--lane); color: var(--ink); text-decoration: none; }
+a.lov-lib__tile:hover { background: var(--hover); }
+.lov-lib__tile b { font-size: 17px; font-weight: 600; }
+.lov-lib__tile > span { color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+.lov-lib__paths { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.lov-lib__path { color: var(--ink-2); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.lov-lib__path:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* Where these numbers come from: folded, a table on a wide page, stacked rows on a phone. */
+.lov-src { margin-top: 30px; }
+.lov-src summary {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 0; border-radius: var(--r-control);
+  color: var(--ink-2); font-size: 15px; cursor: pointer; list-style: none;
+}
+.lov-src summary::-webkit-details-marker { display: none; }
+.lov-src summary:hover { color: var(--ink); }
+.lov-src__chevron { transition: transform var(--d-2) var(--ease); }
+.lov-src[open] .lov-src__chevron { transform: rotate(90deg); }
+.lov-src__table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.lov-src__table thead th { padding: 7px 10px; background: var(--lane); color: var(--ink-2); font-weight: 600; text-align: left; }
+.lov-src__table tbody th, .lov-src__table td { padding: 8px 10px; vertical-align: top; box-shadow: 0 1px 0 var(--line); text-align: left; }
+.lov-src__table tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.lov-src__table td { color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .lov-src__chevron { transition: none; } }
+
+/* #292: the sentence beside the goal sits over the radar; everything below the first screen is one fold. */
+.lov__lede--side { margin: 0 0 12px; font-size: 20px; line-height: 1.3; }
+.lov-more { margin-top: 28px; box-shadow: 0 -1px 0 var(--line); }
+.lov-more__summary {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-height: 44px; padding: 12px 0;
+  color: var(--ink-3); font-size: 15px; line-height: 1.4; cursor: pointer; list-style: none;
+}
+.lov-more__summary::-webkit-details-marker { display: none; }
+.lov-more__summary b { color: var(--ink); font-size: 17px; font-weight: 600; }
+.lov-more__summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.lov-more__summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.lov-more__chevron { align-self: center; color: var(--ink-2); transition: transform var(--d-2) var(--ease); }
+.lov-more[open] > .lov-more__summary .lov-more__chevron { transform: rotate(90deg); }
+.lov-more__body { padding-top: 8px; }
+.lov-more__trained { max-width: 420px; }
+.lov-more__trained .pl-trained { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .lov-more__chevron { transition: none; } }
+
+@media (max-width: 1100px) {
+  .lov__top { grid-template-columns: minmax(0, 1fr); }
+  .lov-week__days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .lov__lede { font-size: 24px; }
+  .pradar__key { grid-template-columns: minmax(0, 1fr); }
+  .lov-week__days { grid-template-columns: minmax(0, 1fr); }
+  .lov-day { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 10px; min-height: 0; padding: 8px 10px; }
+  .lov-day__items { margin-top: 0; }
+  .lov-week__windows { grid-template-columns: max-content minmax(40px, 1fr) max-content; }
+  .lov-lib { grid-template-columns: minmax(0, 1fr); }
+  .lov-step__meta { white-space: normal; }
+  .lov-src__table thead { display: none; }
+  .lov-src__table tr { display: block; padding: 8px 0; box-shadow: 0 1px 0 var(--line); }
+  .lov-src__table tbody th, .lov-src__table td { display: block; padding: 2px 0; box-shadow: none; white-space: normal; }
+}
+
+/* ───────────── Today: the skills card ───────────── */
+
+.lskills {
+  --radar: var(--signal);
+  --radar-fill: color-mix(in srgb, var(--signal) 32%, transparent);
+  --radar-fill-estimated: color-mix(in srgb, var(--signal) 20%, transparent);
+  --radar-plate: var(--surface);
+  --radar-band: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --radar-grid: var(--line);
+  --radar-rim: var(--ink-4);
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center;
+  margin: 0 0 32px; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--surface);
+}
+:root[data-theme="dark"] .lskills {
+  --radar-fill: color-mix(in srgb, var(--signal) 38%, transparent);
+  --radar-fill-estimated: color-mix(in srgb, var(--signal) 26%, transparent);
+  --radar-band: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --radar-grid: var(--line-strong);
+}
+.lskills__radar { width: 132px; }
+.lskills__body { min-width: 0; }
+.lskills__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.lskills__head h2 { margin: 0; color: var(--ink); font-size: 17px; font-weight: 600; }
+.lskills__head h2 span { color: var(--ink-3); font-weight: 400; }
+.lskills__open { display: inline-flex; align-items: center; gap: 2px; color: var(--ink-2); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.lskills__open:hover { color: var(--ink); text-decoration-color: currentColor; }
+.lskills__line { margin: 2px 0 8px; color: var(--ink-3); font-size: 15px; line-height: 1.4; }
+.lskills .lov-step { margin-top: 0; background: var(--lane); box-shadow: none; }
+@media (max-width: 520px) {
+  .lskills { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .lskills__radar { width: 84px; }
+  .lskills .lov-step { flex-wrap: wrap; }
+  .lskills .lov-step__what { flex-basis: 100%; }
+}

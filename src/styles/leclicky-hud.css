@@ -1,0 +1,546 @@
+/* ───────────────────────── Clicky HUD & Whiteboard — La Régie Native Theme ─────────────────────────
+ * Overrides @leclicky/web's runtime-injected light-cream styles using La Régie's
+ * design tokens (--glass-strong, --surface, --bg, --line, --aqua, --text, --font) so
+ * Clicky integrates seamlessly beside .cbubble in both dark and light themes.
+ */
+
+/* ── Desktop dock placement aligned pixel-perfectly with .cbubble (bottom: 20px, height: 48px) ── */
+@media (min-width: 768px) {
+  html .oc-hud-root:not(.wb-open) {
+    right: 78px !important;
+    bottom: 20px !important;
+    gap: 8px;
+    font-family: var(--font);
+    z-index: 32;
+  }
+
+  /* Avoid covering bottom-right Send buttons on pages with their own bottom composer or Inbox action bar */
+  body:has(.nchat-composer, .rcompose, .room-composer, .team-composer, .t3studio__composer-wrap, .inbox-actions) .oc-hud-root:not(.wb-open) {
+    right: 20px !important;
+    bottom: 84px !important;
+  }
+
+  /* Slide smoothly left when the Companion side column is open (must stay after composer rules) */
+  body:has(.app.has-companion-col) .oc-hud-root:not(.wb-open) {
+    right: calc(var(--companion-col, 440px) + 20px) !important;
+  }
+
+  html .oc-hud-root.wb-open {
+    z-index: 9994;
+    font-family: var(--font);
+  }
+}
+
+/* ── Floating pill bar ── */
+html .oc-hud-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 48px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font);
+  color: var(--text);
+}
+
+/* ── Primary talk pill ── */
+html .oc-hud-talk {
+  position: relative;
+  min-height: 38px;
+  height: 38px;
+  padding: 0 15px;
+  gap: 8px;
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: var(--rim);
+  transition: background var(--d-1, 140ms) var(--ease, ease),
+    border-color var(--d-1, 140ms) var(--ease, ease),
+    box-shadow var(--d-1, 140ms) var(--ease, ease),
+    transform var(--d-1, 140ms) var(--ease, ease);
+}
+
+html .oc-hud-talk:hover {
+  background: var(--hover);
+  border-color: var(--line-2);
+}
+
+html .oc-hud-talk[data-state="idle"],
+html .oc-hud-talk[data-state="disconnected"],
+html .oc-hud-talk[data-state="error"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+html .oc-hud-talk[data-state="listening"] {
+  background: linear-gradient(180deg, var(--aqua-hi), var(--aqua));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--aqua-shadow);
+}
+
+html .oc-hud-talk[data-state="speaking"] {
+  background: linear-gradient(180deg, var(--aqua-hi), var(--aqua-lo));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px var(--aqua-ring), var(--aqua-shadow);
+}
+
+html .oc-hud-talk[data-state="thinking"],
+html .oc-hud-talk[data-state="connecting"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-color: var(--aqua-hi);
+  box-shadow: 0 0 0 3px var(--aqua-ring);
+}
+
+html .oc-hud-talk[data-state="error"] {
+  border-color: var(--danger);
+}
+
+html .oc-hud-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-circle);
+  background: var(--aqua-hi);
+  box-shadow: 0 0 0 2px var(--aqua-soft);
+}
+
+html .oc-hud-talk[data-state="listening"] .oc-hud-pulse,
+html .oc-hud-talk[data-state="speaking"] .oc-hud-pulse {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+html .oc-hud-talk[data-state="thinking"] .oc-hud-pulse,
+html .oc-hud-talk[data-state="connecting"] .oc-hud-pulse {
+  background: var(--aqua-hi);
+}
+
+html .oc-hud-talk-task {
+  background: var(--aqua-hi);
+  border-color: var(--surface-solid);
+}
+
+/* ── Secondary Stop / More buttons inside pill ── */
+html .oc-hud-icon-btn,
+html .oc-hud-stop-btn,
+html .oc-hud-more-btn {
+  min-width: 36px;
+  min-height: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+html .oc-hud-icon-btn:hover,
+html .oc-hud-more-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+html .oc-hud-stop-btn {
+  padding: 0 11px;
+}
+
+html .oc-hud-stop-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+}
+
+/* ── Live Caption Bubble ── */
+html .oc-hud-caption {
+  max-width: 340px;
+  padding: 9px 13px;
+  border-radius: var(--r-card);
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+html .oc-hud-caption[data-tone="error"] {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+/* ── Overflow Menu & Text Drawer ── */
+html .oc-hud-menu,
+html .oc-hud-drawer {
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font);
+}
+
+html .oc-hud-menu-item {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  border-radius: var(--r-control);
+}
+
+html .oc-hud-menu-item:hover {
+  background: var(--hover);
+}
+
+html .oc-hud-switch {
+  background: var(--surface-muted);
+  border: 1px solid var(--line-2);
+}
+
+html .oc-hud-menu-item[aria-checked="true"] .oc-hud-switch {
+  background: var(--aqua);
+  border-color: transparent;
+}
+
+html .oc-hud-input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-control);
+  font-family: var(--font);
+}
+
+html .oc-hud-input::placeholder {
+  color: var(--text-3);
+}
+
+html .oc-hud-input:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+
+html .oc-hud-send {
+  background: var(--aqua);
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--r-control);
+  font-family: var(--font);
+  font-weight: 600;
+}
+
+html .oc-hud-send:hover {
+  background: var(--aqua-hi);
+}
+
+/* ── Mobile HUD harmonization ── */
+@media (max-width: 767px) {
+  body:has(.inbox-actions) .oc-hud-root:not(.wb-open) {
+    bottom: 168px !important;
+  }
+  /* Never intercept taps on the selection toolbar when highlighting near the bottom on phone */
+  body:has(.note-bar) .oc-hud-root:not(.wb-open) {
+    pointer-events: none !important;
+    opacity: 0.2 !important;
+  }
+  html .oc-hud-bar {
+    height: auto;
+    border-radius: var(--r-card);
+  }
+  html .oc-hud-phone-caption {
+    background: var(--glass-strong);
+    color: var(--text);
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow-pop);
+  }
+}
+
+/* ───────────────────────── Clicky Whiteboard — La Régie Native Theme ───────────────────────── */
+html .oc-wb-panel {
+  background-color: var(--bg);
+  background-image: var(--studio-dots);
+  background-size: 18px 18px;
+  color: var(--text);
+  border-left: 1px solid var(--line-2);
+  box-shadow: var(--shadow-sheet);
+  font-family: var(--font);
+}
+
+@media (max-width: 767px) {
+  html .oc-wb-panel {
+    border-left: none;
+    border-top: 1px solid var(--line-2);
+  }
+}
+
+html .oc-wb-handle {
+  background: var(--line-2);
+}
+
+html .oc-wb-header {
+  background: var(--glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+html .oc-wb-dot {
+  background: var(--aqua-hi);
+  box-shadow: 0 0 0 3px var(--aqua-soft);
+}
+
+html .oc-wb-title {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html .oc-wb-btn {
+  background: var(--surface-raised);
+  border: 1px solid var(--line-2);
+  color: var(--text-2);
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: 12.5px;
+}
+
+html .oc-wb-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+html .oc-wb-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  color: var(--text);
+  box-shadow: var(--shadow-1);
+}
+
+html .oc-wb-card-title,
+html .oc-wb-step-title,
+html .oc-wb-slot-main {
+  color: var(--text);
+}
+
+html .oc-wb-card-sub,
+html .oc-wb-step-detail,
+html .oc-wb-slot-note,
+html .oc-wb-gauge-axis,
+html .oc-wb-gauge-unit {
+  color: var(--text-2);
+}
+
+html .oc-wb-step-num {
+  background: var(--aqua);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+html .oc-wb-step-tag {
+  background: var(--aqua-soft);
+  color: var(--aqua-ink);
+}
+
+html .oc-wb-caption {
+  color: var(--text-2);
+  background: var(--surface-muted);
+  border-left: 3px solid var(--aqua-hi);
+}
+
+html .oc-wb-slot {
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+}
+
+html .oc-wb-slot-time {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+html .oc-wb-slot-time[data-accent="ember"] {
+  background: var(--aqua);
+  color: #ffffff;
+}
+
+html .oc-wb-slot-dose {
+  color: var(--aqua-ink);
+}
+
+html .oc-wb-gauge-val {
+  color: var(--aqua-hi);
+}
+
+html .oc-wb-gauge-pin {
+  background: var(--aqua-hi);
+  border-color: var(--surface-solid);
+  box-shadow: 0 2px 10px var(--aqua-ring);
+}
+
+html .oc-wb-gauge-target {
+  background: var(--live-soft);
+  color: var(--live-ink);
+}
+
+html .oc-wb-diagram-box {
+  background: var(--surface-solid);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-control);
+}
+
+/* ── Keep any DOM focus label crisp and readable in dark & light mode ── */
+html .oc-focus-label {
+  font-family: var(--font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* ── 100x Click-then-Explain Spotlight Ring + Step Badge Choreography ── */
+@keyframes clicky-choreo-pulse {
+  0% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 0 0 2px #10b981;
+  }
+  55% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 11px rgba(16, 185, 129, 0), 0 0 0 2.5px #10b981;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 0 0 2px #10b981;
+  }
+}
+
+.clicky-choreo-ring {
+  position: fixed;
+  z-index: 99990;
+  pointer-events: none;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 0 2.5px #10b981, 0 8px 24px rgba(16, 185, 129, 0.24);
+  animation: clicky-choreo-pulse 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.clicky-choreo-badge {
+  position: fixed;
+  z-index: 99991;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: var(--surface-solid, #111827);
+  color: var(--ink, var(--text, #f8fafc));
+  border: 1.5px solid #10b981;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 1.25;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.clicky-choreo-badge__num {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clicky-choreo-badge__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.clicky-choreo-badge__text strong {
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clicky-choreo-badge__reason {
+  font-size: 11px;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clicky-choreo-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99992;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(92vw, 460px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-solid, #111827);
+  color: var(--ink, var(--text, #f8fafc));
+  border: 1.5px solid #10b981;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 13px;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.clicky-choreo-toast__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  flex: none;
+}
+
+.clicky-choreo-toast__reason {
+  opacity: 0.78;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clicky-choreo-ring.is-fading,
+.clicky-choreo-badge.is-fading,
+.clicky-choreo-toast.is-fading {
+  opacity: 0;
+}

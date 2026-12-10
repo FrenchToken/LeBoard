@@ -1,0 +1,36 @@
+/* One agent HTML page: the framed page under the Artifacts strip. Base 17 px, nothing under 14 px, hairlines only. */
+.pages { container: page / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; flex: 1; min-height: 0; overflow-y: auto; font-size: 17px; color: var(--ink); }
+.pages-viewer { display: flex; flex-direction: column; min-width: 0; }
+.pages-viewer--empty { display: grid; place-items: center; color: var(--ink-3); font-size: 15px; flex: 1; }
+.pages-bar__version { font: inherit; font-size: 14px; padding: 3px 6px; border: 1px solid var(--line); border-radius: var(--r-xs); background: transparent; color: var(--ink-2); max-width: 220px; }
+.pages-frame { display: block; width: 100%; height: calc(100vh - 140px); border: 0; background: transparent; }
+/* Questions that link the page: under it, at reading width, with their answer form. */
+.page-questions { display: flex; flex-direction: column; gap: 28px; width: min(760px, 100% - 32px); margin: 8px auto 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.page-question { display: flex; flex-direction: column; gap: 14px; }
+.inbox-reader { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.reader-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.reader-bar__title { flex: 1; min-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; }
+.reader-bar .pages-bar__version { max-width: min(220px, 45vw); }
+/* A question laid inside the page at its step, over the room the page keeps for it (Tutor rule, 29/10). */
+.page-stage { position: relative; }
+.page-step-questions { position: absolute; left: 50%; transform: translateX(-50%); width: min(760px, 100% - 32px); display: flex; flex-direction: column; gap: 16px; }
+
+/* Subtle live block-patch notice shown when an agent patches a single block in place without reloading. */
+.pages-live-patch-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}

@@ -1,0 +1,18 @@
+{
+  "id": "llama-3.1-8b",
+  "name": "Llama 3.1 8B",
+  "architecture": "llama",
+  "layers": 32,
+  "queryHeads": 32,
+  "kvHeads": 8,
+  "hidden": 4096,
+  "headDim": 128,
+  "intermediate": 14336,
+  "vocab": 128256,
+  "context": 131072,
+  "norm": "RMSNorm",
+  "mlp": "SwiGLU",
+  "example": { "tokens": 11, "cacheTokens": 1000, "bytesPerValue": 2, "sliceSize": 4, "seed": 7, "period": 19, "divisor": 10 },
+  "source": "Meta Llama 3.1 8B config.json. Cache example assumes two bytes per key or value element, without allocator overhead.",
+  "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/config.json"
+}

@@ -1,0 +1,13 @@
+{
+  "github": {
+    "owner": "your-organization",
+    "project": 1,
+    "repository": "your-organization/your-repository"
+  },
+  "sessionRoots": ["/absolute/path/to/your/repository"],
+  "bridge": {
+    "command": "/absolute/path/to/happier",
+    "serverUrl": "http://127.0.0.1:3005",
+    "writesEnabled": false
+  }
+}

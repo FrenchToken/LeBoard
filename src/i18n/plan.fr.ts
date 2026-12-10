@@ -1,0 +1,87 @@
+import type { PlanMessages } from './plan.en';
+
+/* Le plan du jour, en français. Titres des créneaux, chemins et commandes restent tels quels. */
+
+const count = new Intl.NumberFormat('fr-FR');
+const num = (n: number) => count.format(n);
+
+export const planFr: PlanMessages = {
+  title: 'Aujourd’hui',
+  unavailable: 'Ton plan est illisible pour l’instant. Les fichiers de l’essai et du Coach restent inchangés.',
+  when: {
+    today: (clock: string) => `aujourd’hui à ${clock}`,
+    tomorrow: (clock: string) => `demain à ${clock}`,
+    on: (day: string, clock: string) => `${day} à ${clock}`,
+  },
+  simple: { resume: 'Reprendre ton travail', agents: 'Agents principaux', more: 'Plus', moreDetail: 'Travail en cours, sessions récentes' },
+  slot: {
+    today: (n: number, total: number, hour: string) => `Ce soir · créneau ${n} sur ${total} · dès ${hour}`,
+    tomorrow: (n: number, total: number, hour: string) => `Demain · créneau ${n} sur ${total} · dès ${hour}`,
+    later: (day: string, n: number, total: number, hour: string) => `${day} · créneau ${n} sur ${total} · dès ${hour}`,
+    file: 'Fichier',
+    check: 'Vérification',
+    how: 'Dans Claude Code, tape « slot start ». Quand tu as fini, tape « slot done » : la vérification se lance et son résultat est enregistré.',
+    howShort: 'Fichier et vérification',
+    notPrepared: 'Ce créneau n’est pas encore préparé.',
+  },
+  state: {
+    toPrepare: 'À préparer',
+    prepared: 'Préparé',
+    started: (at: string) => `Commencé à ${at}`,
+    postponed: (to: string | null) => (to ? `Reporté à ${to}` : 'Reporté'),
+    declined: 'Pas ce soir',
+    passed: (at: string) => `Vérification réussie à ${at}`,
+    failed: (at: string) => `Vérification échouée à ${at}`,
+    unknown: 'Inconnu : les traces de l’essai sont illisibles',
+    noAttempt: 'Aucune tentative enregistrée',
+  },
+  trial: {
+    label: 'Essai du soir',
+    count: (attempts: number, total: number) => `${num(attempts)} tentative${attempts > 1 ? 's' : ''} enregistrée${attempts > 1 ? 's' : ''} sur ${num(total)}`,
+    rule: (required: number, total: number, python: number) => `Il continue avec ${num(required)} sur ${num(total)}${python > 0 ? `, dont ${num(python)} en Python` : ''}.`,
+    stillPossible: (left: number) => (left <= 1 ? `${num(left)} créneau restant.` : `${num(left)} créneaux restants.`),
+    dot: (n: number, day: string, state: string) => `Créneau ${n} · ${day} · ${state}`,
+    reminders: (n: number) => (n <= 1 ? `${num(n)} rappel affiché` : `${num(n)} rappels affichés`),
+  },
+  coach: {
+    label: 'Coach',
+    next: (when: string) => `prochain passage ${when}`,
+    noSchedule: 'aucun horaire trouvé',
+    unverified: 'dernier passage non vérifié',
+    last: (when: string) => `dernier passage ${when}`,
+    lastFailed: (when: string, code: number) => `dernier passage ${when} en échec (code ${code})`,
+    request: 'Demande active',
+    waiting: 'En attente de ta tentative',
+    waitingVariant: 'En attente de la variante',
+  },
+  actions: {
+    label: 'Tes actions datées',
+    due: (when: string) => `Avant le ${when}`,
+    open: 'Ouvrir',
+    source: (source: string) => `Source : ${source}`,
+    none: 'Aucune action datée en cours.',
+    openLabel: (title: string) => `Ouvrir « ${title} »`,
+    markDone: 'Marquer fait',
+    markDoneLabel: (title: string) => `Marquer « ${title} » comme fait`,
+    reopen: 'Rouvrir',
+    reopenLabel: (title: string) => `Rouvrir « ${title} »`,
+    saving: 'Enregistrement…',
+    noRevision: 'Modification impossible ici : sa source ne donne aucune révision à vérifier.',
+    doneGroup: (n: number) => `Fait · ${num(n)}`,
+    dismiss: 'Masquer',
+    conflict: 'Ce rappel a changé dans sa source. Rien n’a été enregistré ; le plan a été rechargé. Vérifie-le, puis clique à nouveau.',
+    notFound: 'Ce rappel n’est plus dans sa source. Rien n’a été enregistré ; le plan a été rechargé.',
+    unavailable: 'Sa source ne peut pas être modifiée d’ici. Rien n’a été enregistré.',
+    busy: 'Son fichier source est en cours d’écriture. Rien n’a été enregistré : réessaie dans un instant.',
+    failed: (reason: string) => `Non confirmé. ${reason} Le plan a été rechargé pour montrer ce qui est enregistré.`,
+  },
+  incident: {
+    title: 'Une question n’a pas pu être transmise',
+    unconfirmed: 'Le Board n’a pas pu confirmer quel agent a envoyé cette question.',
+    expired: 'Le Board n’a pas pu vérifier cette question avant la fin du délai.',
+    managedRun: 'Le Board a lancé un tour de ce rôle avant la vérification de la question. Repose-la à la fin du tour.',
+    declared: (session: string) => `Session déclarée ${session}, non vérifiée`,
+    tries: (n: number) => (n <= 1 ? `${num(n)} envoi` : `${num(n)} envois`),
+    untitled: 'Question sans titre',
+  },
+};

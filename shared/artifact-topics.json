@@ -1,0 +1,117 @@
+[
+  {
+    "id": "loop",
+    "label": "Agent loop",
+    "domain": "harness"
+  },
+  {
+    "id": "compaction",
+    "label": "Compaction",
+    "domain": "harness"
+  },
+  {
+    "id": "sandbox",
+    "label": "Sandbox",
+    "domain": "harness"
+  },
+  {
+    "id": "telemetry",
+    "label": "Telemetry",
+    "domain": "harness"
+  },
+  {
+    "id": "models",
+    "label": "Model routing",
+    "domain": "harness"
+  },
+  {
+    "id": "tools",
+    "label": "Agent tools",
+    "domain": "harness"
+  },
+  {
+    "id": "alwayson",
+    "label": "Always-on agents",
+    "domain": "harness"
+  },
+  {
+    "id": "multiagent",
+    "label": "Agent messaging",
+    "domain": "harness"
+  },
+  {
+    "id": "judgment",
+    "label": "Judgment with agents",
+    "domain": "harness"
+  },
+  {
+    "id": "k8s",
+    "label": "Kubernetes",
+    "domain": "systems-design"
+  },
+  {
+    "id": "state",
+    "label": "Storage and state",
+    "domain": "systems-design"
+  },
+  {
+    "id": "security",
+    "label": "Security and privacy",
+    "domain": "systems-design"
+  },
+  {
+    "id": "gpu",
+    "label": "GPU budget",
+    "domain": "ml-systems"
+  },
+  {
+    "id": "inference",
+    "label": "Inference and KV cache",
+    "domain": "ml-systems"
+  },
+  {
+    "id": "transformer",
+    "label": "Transformer blocks",
+    "domain": "architectures"
+  },
+  {
+    "id": "training",
+    "label": "Training cost",
+    "domain": "architectures"
+  },
+  {
+    "id": "econ",
+    "label": "AI economics",
+    "domain": "hardware-economics"
+  },
+  {
+    "id": "evals",
+    "label": "Evals",
+    "domain": "evals"
+  },
+  {
+    "id": "ci",
+    "label": "CI and tests",
+    "domain": "code"
+  },
+  {
+    "id": "python",
+    "label": "Python runtime",
+    "domain": "code"
+  },
+  {
+    "id": "plan",
+    "label": "Plans and status",
+    "domain": null
+  },
+  {
+    "id": "board",
+    "label": "La Régie",
+    "domain": null
+  },
+  {
+    "id": "learnsys",
+    "label": "Learning system",
+    "domain": null
+  }
+]

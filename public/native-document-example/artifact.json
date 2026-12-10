@@ -1,0 +1,35 @@
+{
+  "schema": "master-board.artifact/1",
+  "id": "example-write-ahead-log",
+  "title": "How a write-ahead log keeps data safe",
+  "kind": "explanation",
+  "context": "study",
+  "summary": "A synthetic example of a native Board document: prose, a diagram, an interactive figure, questions in the text and a worked case opened by feedback.",
+  "document": "document.json",
+  "creator": null,
+  "links": [],
+  "conceptIds": ["write-ahead-log"],
+  "questions": [
+    {
+      "id": "wal-why-first",
+      "title": "Why write to the log first?",
+      "prompt": "In your own words: why must the log entry reach disk **before** the data page changes? What would go wrong if the order were reversed?",
+      "context": "Think about a crash that happens between the two writes.",
+      "purpose": "practice",
+      "intent": "understanding",
+      "taskId": "example-wal",
+      "revealPolicy": "after-attempt",
+      "reference": "If the page changed first and the process crashed before the log entry was durable, recovery would find a change it cannot explain or undo. Logging first means every change on disk has a durable record that replay can redo or roll back."
+    },
+    {
+      "id": "wal-checkpoint",
+      "title": "When can old log entries go?",
+      "prompt": "A checkpoint has just finished. Which log entries can now be deleted, and which must stay?",
+      "purpose": "practice",
+      "intent": "understanding",
+      "taskId": "example-wal",
+      "revealPolicy": "review-only",
+      "reference": "Entries whose changes are all durable in data pages written before the checkpoint can go; entries after the checkpoint start, or belonging to transactions still open, must stay."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "light",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "Locate the app pool",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, locate the app pool inside a demo cluster. The machine contains the pod that will serve the request. The top strip keeps our place as the camera moves inward."
+      ]
+    },
+    {
+      "id": "node",
+      "chapter": "See the memory split",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Move {change1}into the node. Its sixteen gibibytes split into a machine reservation, system pods, two app pods, and free memory. Every segment uses the same memory scale. The figures are illustrative."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "pod",
+      "chapter": "Locate the four GiB pod",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Now move {change2}into one app pod. Its memory request and limit are both four gibibytes. The reservation is not measured memory use."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "vm",
+      "chapter": "Cross the container wall",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Move {change3}into the container in this pod. Its limits surround the server processes. It shares the kernel of the machine."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "process",
+      "chapter": "Follow the parent processes",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The camera {change4}follows the process tree. Init starts the server. The server starts a worker, and the worker runs the handler. The handler writes the report file under the data directory."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "file",
+      "chapter": "Locate the file on disk",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Move {change5}to the file tree. The report file belongs under the data directory on disk. When the pod is deleted, this disk and the file go with it."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: return to its machine",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. We crossed the cluster, node, pod, container, process tree, and file tree. The camera now returns to the same machine. The top strip shows the route."
+      ]
+    }
+  ]
+}

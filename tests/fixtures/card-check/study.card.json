@@ -1,0 +1,199 @@
+{
+  "document": {
+    "schema": "board.question/1",
+    "format": "choose",
+    "purpose": "decision",
+    "subject": "system",
+    "learning": "low",
+    "title": "Synthetic export: where should it run?",
+    "ask": "Where should the synthetic export run?",
+    "comesFrom": "Goal: one export of the synthetic notes each night.",
+    "standsNow": "Today: the export runs by hand.",
+    "accepts": {
+      "text": true
+    },
+    "options": [
+      {
+        "id": "local",
+        "label": "On this machine",
+        "consequence": "Runs at 02:00 when the machine is awake.",
+        "cost": "1 hour of work"
+      },
+      {
+        "id": "server",
+        "label": "On a small server",
+        "consequence": "Runs every night, even when the machine sleeps.",
+        "cost": "2 days of work and 5 EUR a month",
+        "recommended": {
+          "reason": "It runs every night."
+        }
+      },
+      {
+        "id": "none",
+        "label": "Keep by hand",
+        "consequence": "Nothing changes.",
+        "cost": "None"
+      }
+    ],
+    "preview": {
+      "today": {
+        "caption": "By hand",
+        "draw": {
+          "nodes": [
+            {
+              "id": "me",
+              "kind": "person",
+              "label": "You"
+            },
+            {
+              "id": "export",
+              "kind": "job",
+              "label": "Export",
+              "value": "by hand"
+            },
+            {
+              "id": "notes",
+              "kind": "database",
+              "label": "Notes"
+            }
+          ],
+          "edges": [
+            {
+              "from": "me",
+              "to": "export"
+            },
+            {
+              "from": "export",
+              "to": "notes"
+            }
+          ]
+        },
+        "rows": [
+          {
+            "name": "Runs",
+            "value": "By hand"
+          }
+        ]
+      },
+      "options": {
+        "local": {
+          "caption": "At 02:00 on this machine",
+          "draw": {
+            "nodes": [
+              {
+                "id": "cron",
+                "kind": "job",
+                "label": "Nightly job",
+                "value": "02:00"
+              },
+              {
+                "id": "export",
+                "kind": "job",
+                "label": "Export"
+              },
+              {
+                "id": "notes",
+                "kind": "database",
+                "label": "Notes"
+              }
+            ],
+            "edges": [
+              {
+                "from": "cron",
+                "to": "export"
+              },
+              {
+                "from": "export",
+                "to": "notes"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "name": "Runs",
+              "value": "At 02:00 on this machine"
+            }
+          ]
+        },
+        "server": {
+          "caption": "Every night on a server",
+          "draw": {
+            "nodes": [
+              {
+                "id": "sched",
+                "kind": "cloud",
+                "label": "Scheduler",
+                "value": "every night"
+              },
+              {
+                "id": "export",
+                "kind": "server",
+                "label": "Export server"
+              },
+              {
+                "id": "notes",
+                "kind": "database",
+                "label": "Notes"
+              }
+            ],
+            "edges": [
+              {
+                "from": "sched",
+                "to": "export"
+              },
+              {
+                "from": "export",
+                "to": "notes"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "name": "Runs",
+              "value": "Every night on a server"
+            }
+          ]
+        },
+        "none": {
+          "caption": "By hand",
+          "draw": {
+            "nodes": [
+              {
+                "id": "me",
+                "kind": "person",
+                "label": "You"
+              },
+              {
+                "id": "export",
+                "kind": "job",
+                "label": "Export",
+                "value": "by hand"
+              },
+              {
+                "id": "notes",
+                "kind": "database",
+                "label": "Notes"
+              }
+            ],
+            "edges": [
+              {
+                "from": "me",
+                "to": "export"
+              },
+              {
+                "from": "export",
+                "to": "notes"
+              }
+            ]
+          },
+          "rows": [
+            {
+              "name": "Runs",
+              "value": "By hand"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

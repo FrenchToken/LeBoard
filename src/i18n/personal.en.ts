@@ -1,0 +1,170 @@
+/*
+ * Learning and Workflows, English. Both pages are read-only projections of
+ * systems that already exist: they never score, never promote a skill from an
+ * agent's work, and say "unknown" when a value is unknown, never zero.
+ */
+
+const count = new Intl.NumberFormat('en-GB');
+const num = (n: number) => count.format(n);
+const p = (n: number, one: string, many: string) => `${num(n)} ${n === 1 ? one : many}`;
+
+export const personalEn = {
+  read: (when: string) => `Read ${when}`,
+  refresh: 'Read again',
+  loading: 'Reading…',
+  failed: 'Couldn’t read this page’s sources.',
+  demo: 'Demo data',
+  demoTitle: 'Synthetic data supplied by the board, not your files.',
+
+  sources: {
+    title: 'Sources',
+    intro: 'Every value on this page comes from one of these files. A missing file is said, never filled in.',
+    unlisted: (n: number) => `${p(n, 'value names a source', 'values name sources')} that the page does not list.`,
+    available: 'available',
+    missing: 'missing',
+    modified: (when: string) => `changed ${when}`,
+    modifiedUnknown: 'change date unknown',
+    readAt: (when: string) => `read ${when}`,
+    view: 'View',
+    viewLabel: (label: string) => `View the source ${label}`,
+    chipTitle: (label: string) => `Source: ${label}. Open it.`,
+    unknownSource: 'source not listed',
+    dialogLoading: 'Reading the file…',
+    truncated: 'Only the beginning of the file is shown.',
+    empty: 'The file is empty.',
+    copyPath: 'Copy the path',
+  },
+
+  learning: {
+    eyebrow: 'Your learning',
+    title: 'Learning',
+    subtitle: 'Your skills by axis and your own attempts, read from your learning files.',
+    notices: 'Worth knowing',
+
+    due: (date: string) => `planned ${date}`,
+    today: 'today',
+    overdueFrom: (date: string) => `planned ${date}, still open`,
+    undated: 'no date',
+    sessionMissing: 'chat not loaded',
+
+    skills: 'Skills',
+    noSkills: 'No skill found in the sources.',
+    radarLabel: (axes: string) => `Skill radar, the mean level of each axis: ${axes}`,
+    radarMean: 'One point = the mean of the axis’s skills.',
+    radarEstimated: 'Estimated until a check has measured it.',
+    axes: {
+      list: 'Axes',
+      count: (n: number) => p(n, 'skill', 'skills'),
+      noLevel: (n: number) => `${num(n)} with no known level`,
+      empty: 'Not evaluated: no skill defined yet',
+      notReturned: (n: number) => `${num(n)} not returned by the sources`,
+      allMissing: 'The sources return none of the skills placed here. They are listed in “To sort”.',
+      toggle: (name: string, summary: string) => `${name}: ${summary}`,
+      valued: (name: string, value: string, estimated: boolean) => `${name} · ${value}${estimated ? ', estimated' : ''}`,
+      noValue: (name: string) => `${name}: no known level`,
+      noValueShort: 'no level',
+      meanKind: (estimated: boolean): string => (estimated ? 'estimated mean' : 'assessed mean'),
+      pointTitle: (name: string, value: string, n: number, estimated: boolean) =>
+        `${name} · ${value} · mean of ${p(n, 'skill', 'skills')}${estimated ? ', estimated' : ''}`,
+      pending: 'Waiting to be split',
+      pendingNote: 'This skill covers several axes. Its level stays as written and feeds no axis value.',
+      unsorted: 'To sort',
+      unsortedNote: 'Returned by the sources but placed on no axis, or placed on an axis but not returned by the sources.',
+      missing: (axis: string) => `Placed on “${axis}”, but not returned by the sources.`,
+      missingPending: 'Waiting to be split, but not returned by the sources.',
+    },
+    level: {
+      assessed: (value: string, scale: string) => `level ${value}/${scale}`,
+      estimated: (value: string, scale: string) => `≈ ${value}/${scale}, estimated`,
+      unassessed: 'not assessed',
+      unknown: 'level unknown',
+    },
+    kind: { assessed: 'assessed', estimated: 'estimated', unassessed: 'not assessed' },
+    evidenceCount: (n: number) => p(n, 'attempt', 'attempts'),
+    pendingCount: (n: number) => p(n, 'checkpoint pending', 'checkpoints pending'),
+
+    skill: {
+      close: 'Close this skill',
+      evidence: 'Your evidence',
+      noEvidence: 'No attempt recorded for this skill.',
+      actions: 'Next actions',
+      noActions: 'No open action for this skill.',
+      checkpoints: 'Pending checkpoints',
+      noCheckpoints: 'No checkpoint pending.',
+      notFound: 'This skill isn’t in the sources any more.',
+      note: 'Note',
+      next: (text: string) => `Next: ${text}`,
+    },
+
+    daily: 'Daily attempts',
+    dailyIntro: 'What you did each day, apart from any level. Independent attempts are the solid part.',
+    noDaily: 'No attempt recorded yet.',
+    dayLabel: (day: string, attempts: number, independent: number) =>
+      `${day}: ${p(attempts, 'attempt', 'attempts')}, ${num(independent)} independent`,
+    dayNone: (day: string) => `${day}: none recorded`,
+    legendAll: 'attempts',
+    legendIndependent: 'independent',
+    forSkill: (label: string) => `Days with ${label} are highlighted.`,
+    clearDay: 'Show the latest',
+
+    evidence: 'Latest attempts',
+    evidenceOn: (day: string) => `Attempts on ${day}`,
+    noEvidenceDay: 'No attempt recorded in detail for that day.',
+    noEvidence: 'No attempt recorded yet.',
+    assistance: (value: string) => `help: ${value}`,
+    proof: 'Proof',
+    more: (n: number) => `Show ${num(n)} more`,
+  },
+
+  workflows: {
+    eyebrow: 'Your routines',
+    title: 'Workflows',
+    subtitle: 'What each routine does, who runs each step and what actually happened last. A definition or a schedule is not proof that it ran.',
+    coverage: 'What this page covers',
+    filters: { label: 'Show', all: 'All', enabled: 'Enabled', paused: 'Paused', unknown: 'State unknown' },
+    none: 'No routine found.',
+    noneInFilter: 'No routine in this filter.',
+    count: (n: number) => p(n, 'routine', 'routines'),
+
+    enabled: 'Enabled',
+    paused: 'Paused',
+    stateUnknown: 'State unknown',
+    scheduler: 'Scheduler',
+    schedule: 'Schedule',
+    noSchedule: 'no schedule',
+    last: 'Last',
+    next: 'Next',
+    nextUnknown: 'not known',
+    nextPaused: 'none while paused',
+    waiting: (n: number) => `${num(n)} waiting for you`,
+    expand: (title: string) => `Show the stages of ${title}`,
+
+    purpose: 'Purpose',
+    prerequisites: 'Needs',
+    outcome: 'Latest observed run',
+    outcomeNone: 'No run observed.',
+    plan: 'Planned next trigger',
+    planNote: 'Planned, not observed.',
+    planUnknown: 'No next trigger is known.',
+    planPaused: 'Paused: nothing is planned.',
+    outcomes: { complete: 'Complete', partial: 'Partial', failed: 'Failed', running: 'Running', unknown: 'Unknown' },
+
+    stages: 'Stages',
+    noStages: 'No stage is defined for this routine.',
+    noEdges: 'No link between stages is defined.',
+    graphLabel: (title: string) => `Stages of ${title}`,
+    legendObserved: 'link observed',
+    legendDefined: 'link defined only',
+    states: { observed: 'Observed', failed: 'Failed', 'waiting-human': 'Waiting for you', unknown: 'Unknown' },
+    owner: 'Run by',
+    input: 'Input',
+    output: 'Output',
+    observedAt: (when: string) => `observed ${when}`,
+    notObserved: 'not observed',
+    leadsTo: (names: string) => `then ${names}`,
+    stageClose: 'Close this stage',
+    sessions: 'Chats',
+  },
+};
+
+export type PersonalMessages = typeof personalEn;

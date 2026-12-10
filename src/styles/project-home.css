@@ -1,0 +1,469 @@
+/* Project home (#193). Tokens only: var(--text…), var(--line); var(--accent) only for attention (late, unread, focus). */
+.ph{height:auto;overflow:visible;min-width:0;color:var(--text);font-family:var(--font)}
+.ph__in{max-width:900px;padding:36px 28px 72px}
+.ph-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.ph-titlerow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+/* Override the older shared 32 px page-title rule without changing other pages. */
+:root .ph .ph-title{font:500 32px/1.15 var(--font-display, var(--font-title));letter-spacing:-0.02em;margin:0}
+.ph-private{display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font-size:14px;font-weight:500;padding:4px 9px;background:var(--hover);border-radius:var(--r-control)}
+.ph-meta{margin-top:40px;color:var(--text-3);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 0}
+.ph-meta span+span::before{content:"·";margin:0 8px;color:var(--text-3)}
+.ph-meta b{font-weight:500;color:var(--text-2)}
+.ph-meta .is-late b{color:var(--accent)}
+.ph-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative}
+.ph-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:0;border-radius:var(--r-control);font:500 15px var(--font);color:var(--text);background:var(--hover);cursor:pointer}
+.ph-btn--primary{background:var(--text);color:var(--bg)}
+.ph-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ph-btn--icon{width:36px;padding:0;justify-content:center;color:var(--text-2)}
+.ph-btn--quiet{background:transparent;color:var(--text-2);padding:0 10px}
+.ph-desc{margin:22px 0 0 -12px;max-width:760px;padding:10px 12px;border-radius:var(--r-control);font-size:17px;line-height:1.55;color:var(--text-2);cursor:text}
+.ph-desc:hover,.ph-desc:focus-visible{background:var(--hover);outline:none}
+.ph-desc--read{cursor:default}.ph-desc--read:hover{background:none}
+.ph-desc{white-space:pre-wrap}
+.ph-desc.is-empty{color:var(--text-3)}
+.ph-edit{margin:22px 0 0 -12px;max-width:760px}
+:root .ph .ph-edit__box{padding:10px 12px;border-radius:var(--r-control);background:var(--surface);box-shadow:var(--focus-ring);font-size:17px;line-height:1.55;color:var(--text);min-height:84px;white-space:pre-wrap}
+:root .ph .ph-edit__box{display:block;width:100%;border:0;outline:none;resize:none;font-family:var(--font);field-sizing:content;caret-color:var(--accent)}
+:root .ph .ph-edit[data-stale] .ph-edit__box{box-shadow:none}
+.ph-edit__hint{display:flex;gap:16px;margin-top:8px;padding-left:12px;color:var(--text-3);font-size:14px}
+.ph-edit__hint kbd{font:500 14px var(--font);color:var(--text-2)}
+.ph-stale{margin:12px 0 0;padding:14px 16px;border-radius:var(--r-card);background:var(--surface)}
+.ph-stale__line{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--text)}
+.ph-stale__line .dot{width:8px;height:8px;border-radius:var(--r-sm);background:var(--accent)}
+.ph-stale__line button{border:0;background:none;color:var(--accent);font:600 15px var(--font);padding:0;cursor:pointer}
+.ph-stale__other{margin-top:10px;font-size:15px;line-height:1.5;color:var(--text-2)}
+.ph-stale__other small{display:block;font-size:14px;color:var(--text-3);margin-bottom:4px}
+.ph-stale__acts{display:flex;gap:8px;margin-top:12px}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:36px;align-items:start}
+.ph-sec>h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font:600 20px/1.3 var(--font);letter-spacing:var(--track-text)}
+.ph-sec>h2 span{font:400 14px var(--font);color:var(--text-3)}
+.ph-group{margin-top:22px}
+.ph-group:first-of-type{margin-top:10px}
+.ph-group>h3{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font:600 15px var(--font);color:var(--text-2)}
+.ph-group>h3 span{font-weight:400;color:var(--text-3);font-size:14px}
+.ph-task{display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:17px;min-width:0}
+.ph-check{border:0;padding:0;background:none;cursor:pointer;width:19px;height:19px;flex-shrink:0;border-radius:var(--r-control);box-shadow:inset 0 0 0 1.5px var(--text-3);display:grid;place-items:center;color:var(--bg)}
+.ph-check:disabled{cursor:default}
+.ph-check:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ph-task.is-done .ph-check{border:0;padding:0;background:none;cursor:pointer;background:var(--text-3);box-shadow:none}
+.ph-task__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ph-task__title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-task.is-done .ph-task__title{color:var(--text-3);text-decoration:line-through}
+.ph-task__meta{font-size:14px;color:var(--text-3)}
+.ph-task__due{flex-shrink:0;font-size:15px;color:var(--text-3)}
+.ph-task__due.is-late{color:var(--accent)}
+.ph-fold{display:flex;align-items:center;gap:8px;margin-top:22px;padding:6px 0;border:0;background:none;font:600 15px var(--font);color:var(--text-2);cursor:pointer}
+.ph-fold span{font-weight:400;color:var(--text-3);font-size:14px}
+.ph-fold svg{color:var(--text-3)}
+.ph-group--done{margin-top:2px}
+/* #287: an obsolete to-do: no checkbox; its reason, then who and when. Restore sits where the due date sits. */
+.ph-task.is-obsolete{align-items:flex-start}
+/* The title lines up with the titles above, past the 19 px check and its 14 px gap. */
+.ph-task.is-obsolete .ph-task__text{padding-left:33px}
+.ph-task.is-obsolete .ph-task__title{color:var(--text-2);white-space:normal;overflow-wrap:anywhere}
+.ph-task__reason{font-size:15px;line-height:1.45;color:var(--text-2);white-space:normal;overflow-wrap:anywhere}
+.ph-restore{flex-shrink:0;height:32px;font-size:14px}
+.ph-item{position:relative;min-width:0;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 10px;margin:0 -10px;border-bottom:1px solid var(--line);font-size:17px}
+.ph-item>svg{margin-top:2px;color:var(--text-3)}
+a.ph-item{text-decoration:none;color:inherit}
+.ph-item:hover,.ph-item:focus-within{background:var(--hover);border-radius:var(--r-control);border-bottom-color:transparent}
+.ph-item__hover{display:flex;opacity:0;align-items:center;gap:8px}
+.ph-item:hover .ph-item__hover,.ph-item:focus-within .ph-item__hover{opacity:1}
+.ph-item__title{text-decoration:none;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.ph-item__sub{grid-column:2;font-size:14px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-item__sub.mono{font-family:var(--mono);font-size:14px}
+.ph-item__end{display:flex;align-items:center;gap:8px;grid-row:1/span 2;grid-column:3;align-self:center}
+.ph-unread{width:8px;height:8px;border-radius:var(--r-sm);background:var(--accent)}
+.ph-tag{font-size:14px;color:var(--text-2);background:var(--hover);padding:2px 8px;border-radius:var(--r-control)}
+.ph-rowbtn{cursor:pointer;border:0;background:var(--hover);color:var(--text);font:500 14px var(--font);padding:4px 9px;border-radius:var(--r-control)}
+.ph-more{color:var(--text-3);display:grid;place-items:center;width:26px;height:26px;border:0;background:none;padding:0;border-radius:var(--r-control);cursor:pointer}
+.ph-more:hover{color:var(--text);background:var(--hover)}
+.ph-none{padding:12px 0 4px;font-size:15px;color:var(--text-3)}
+.ph-empty{margin-top:12px;padding:22px 0;color:var(--text-3);font-size:16px;line-height:1.5;border-top:1px solid var(--line)}
+.ph-empty b{color:var(--text-2);font-weight:500}
+/* popovers */
+.ph-pop{padding:16px;font-size:17px;min-width:0}
+.ph-pop__search{display:flex;align-items:center;gap:10px;padding:10px 10px 12px;border-bottom:1px solid var(--line);color:var(--text-3)}
+:root .ph .ph-pop__search input{flex:1;min-width:0;border:0;outline:none;background:none;padding:0;font:17px var(--font);color:var(--text);caret-color:var(--accent)}
+.ph-pop__row{cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 10px;border-radius:var(--r-control)}
+.ph-pop__row>svg{color:var(--text-3)}
+.ph-pop__row.is-on{background:var(--hover)}
+.ph-pop__row[aria-disabled=true]{cursor:default}
+.ph-pop__row small{grid-column:2;font-size:14px;color:var(--text-3)}
+.ph-pop__row em{grid-row:1/span 2;grid-column:3;font-style:normal;font-size:14px;color:var(--text-3)}
+.ph-pop__row mark{background:none;color:var(--text);font-weight:600}
+.ph-pop__label{padding:10px 10px 4px;font-size:14px;color:var(--text-3)}
+.ph-pop__foot{display:flex;gap:16px;padding:10px 10px 6px;border-top:1px solid var(--line);margin-top:4px;font-size:14px;color:var(--text-3)}
+.ph-menu{position:absolute;top:44px;right:0;z-index:30;width:240px;background:var(--surface-solid);backdrop-filter:var(--glass-blur);box-shadow:var(--shadow-pop);border-radius:var(--r-card);padding:6px;font-size:15px}
+.ph-menu__row{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-control);color:var(--text)}
+.ph-menu__row svg{color:var(--text-3)}
+.ph-menu__row:hover,.ph-menu__row:focus-visible{background:var(--hover);outline:none}
+.ph-menu__row .sw{margin-left:auto;width:32px;height:20px;border-radius:var(--r-card);background:var(--line-2);position:relative;transition:background var(--d-2,.15s)}
+.ph-menu__row .sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:var(--r-sm);background:var(--bg);transition:transform var(--d-2,.15s)}
+.ph-menu__row .sw.is-on{background:var(--text)}
+.ph-menu__row .sw.is-on::after{transform:translateX(12px)}
+.ph-menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.ph-menu small{display:block;padding:0 10px 8px 38px;color:var(--text-3);font-size:14px;line-height:1.4}
+/* chips on other screens */
+.ph-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:500 14px var(--font);color:var(--text-2);background:var(--hover);padding:2px 8px;border-radius:var(--r-control);white-space:nowrap;vertical-align:1px}
+.ph-chip svg{color:var(--text-3)}
+.ph-inproj{cursor:pointer;border:0;font:inherit;display:inline-flex;align-items:center;gap:6px;margin-left:8px;color:var(--text);font-weight:500;text-decoration:none;background:var(--hover);padding:3px 9px;border-radius:var(--r-control)}
+.ph-inproj svg{color:var(--text-3)}
+.wp-overview-extra{display:flex;flex-wrap:wrap;gap:6px 0;color:var(--text-3);font-size:14px}
+.wp-overview-extra span+span::before{content:"·";margin:0 8px}
+.wp-overview-extra .is-late{color:var(--accent)}
+@media (max-width:1100px){.ph-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:760px){
+ .ph__in{padding:22px 16px 110px}
+ .ph-head{flex-direction:column;gap:16px}
+ .ph-actions{width:100%}
+ .ph-actions .ph-btn--primary{flex:1;justify-content:center}
+ .ph-desc,.ph-edit{margin-left:-8px;padding-left:8px;padding-right:8px}
+ .ph-menu{right:0}
+ .ph-task__due{max-width:92px;text-align:right;line-height:1.3}
+ .ph-restore{min-height:44px}
+ .work-page--home-tab .work-page__head{position:relative}
+ .work-page--home-tab .work-page__head .system-toolbar>.icon-btn{position:absolute;top:12px}
+ .work-page--home-tab .work-page__head .system-toolbar>.icon-btn:nth-of-type(1){right:72px}
+ .work-page--home-tab .work-page__head .system-toolbar>.icon-btn:nth-of-type(2){right:44px}
+ .work-page--home-tab .work-page__head .system-toolbar>.icon-btn:nth-of-type(3){right:16px}
+}
+:root .ph textarea.ph-edit__box:is(:hover, :focus){resize:none}
+
+/* The Home scrolls as one page; the shared Work views keep their own layouts. */
+.work-page[data-work-view="home"]{overflow:auto;--r-control:var(--r-square);--r-card:var(--r-square);--r-sm:var(--r-square)}
+.work-page[data-work-view="home"]>.wh{flex-shrink:0}
+.work-page[data-work-view="home"] .wh-heading h1{font:500 20px/1.3 var(--font)}
+.work-page[data-work-view="home"]>.work-page__body{flex:none;overflow:visible}
+.ph,.ph-create{--r-control:var(--r-square);--r-card:var(--r-square);--r-sm:var(--r-square)}
+.ph-title{overflow-wrap:anywhere}
+.ph-head>div:first-child{min-width:0}
+.ph-create__form{display:grid;gap:16px;padding:24px;font-size:17px}
+.ph-create__form label{display:grid;gap:10px}
+:root .ph-create__form input{width:100%;min-width:0;padding:10px 12px;border:0;border-radius:var(--r-pane);background:var(--surface);font:17px var(--font);color:var(--text)}
+.ph-create__form input:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
+.ph-create__form>.ph-btn{justify-self:end}
+.ph-create__preview{color:var(--text-2);font-size:15px}
+.ph-btn:disabled{opacity:.5;cursor:default}
+.ph-menu__row .sw,.ph-menu__row .sw::after{transition:none}
+.ph-pop__row>span{overflow-wrap:anywhere;min-width:0}
+.ph-pop__foot{flex-wrap:wrap}
+.ph-item__title:focus-visible,.ph-rowbtn:focus-visible,.ph-more:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
+@media (hover:none){.ph-item__hover{opacity:1}}
+@media (max-width:760px){
+ .ph-item__end{gap:4px;flex-wrap:wrap;max-width:140px;justify-content:flex-end}
+ .ph-more{width:32px;height:32px}
+ .ph-rowbtn{min-height:32px}
+}
+
+/* 15/11: the project is a page, like a Work item (doc-page.css): one centred column, the title, its properties,
+   the Markdown body, then To-dos, Files, Linked pages, Links and Agent activity. */
+.ph .ph__in.doc{max-width:760px;margin:0 auto;padding:34px 28px 72px}
+.ph .ph-head{align-items:flex-start;margin-bottom:18px}
+.ph .ph-head>.doc__title,.ph .ph-head>.doc-title-edit{flex:1;min-width:0;margin-bottom:18px}
+:root .ph .doc__title.ph-title{margin:0 0 0 -6px;padding:2px 6px}
+.ph .doc-props .ph-private{margin-left:8px;padding:2px 8px;font-size:14px}
+.ph .ph-grid{gap:30px;margin-top:30px}
+.ph .ph-sec>h2{font:600 20px/1.3 var(--font)}
+.ph .doc-sec{margin-top:0}
+@media (max-width:760px){
+  .ph .ph__in.doc{padding:20px 16px 56px}
+}
+
+/* #286: Audit · Work tabs under the properties. One fixed height: switching never moves the header. */
+.ph-tabs{display:flex;gap:2px;width:max-content;max-width:100%;margin:26px 0 0;padding:3px;background:var(--hover);height:42px;box-sizing:border-box}
+.ph-tab{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:0;background:transparent;font:500 15px var(--font);color:var(--text-2);cursor:pointer}
+.ph-tab:hover{color:var(--text)}
+.ph-tab.is-on{background:var(--surface-solid);color:var(--text);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.ph-tab:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ph-tab__n{font:400 13px var(--font);font-variant-numeric:tabular-nums;color:var(--text-3)}
+.ph-tab__dot{width:7px;height:7px;background:var(--accent);display:inline-block}
+/* Tall enough that a switch never clamps the scroll while the tabs are in view. */
+.ph-tabpanel{margin-top:6px;min-height:calc(100dvh - 160px)}
+.ph-tabpanel>.pl-none{margin-top:24px}
+/* The Audit tab: who updated the page, what changed, the page at scale 1, then his project notes. */
+.ph-audit{padding-top:22px}
+.ph-audit__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.ph-audit__meta{font-size:15px;color:var(--text-3)}
+.ph-audit__open{display:inline-flex;align-items:center;gap:6px;font:500 15px var(--font);color:var(--text-2);text-decoration:none}
+.ph-audit__open:hover{color:var(--text)}
+.ph-audit__open:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
+.ph-audit__changed{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--text-2)}
+.ph-audit__changed b{color:var(--text);font-weight:600}
+.ph-audit__page{margin-top:18px;box-shadow:0 0 0 1px var(--line);background:var(--surface-solid)}
+.ph-audit__page .pages-frame{display:block;width:100%;border:0;background:transparent}
+.ph-audit__none,.ph-audit__state{margin:0;padding:18px 0;font-size:16px;line-height:1.5;color:var(--text-3)}
+.ph-audit .pl-sec--body{margin-top:36px}
+
+/* The small "+" and the input it opens, over the page: nothing under it moves. */
+.pl-addbtn{background:transparent;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text)}
+.pl-addbtn[aria-expanded=true]{background:var(--hover)}
+:root .ph-actions .pl-add{position:absolute;top:44px;right:0;z-index:31;margin:0;width:min(580px,calc(100vw - 32px));padding:10px;background:var(--surface-solid);box-shadow:var(--shadow-pop)}
+.ph-actions .pl-add__bar{padding:4px 4px 4px 12px}
+.ph-actions .pl-add__kinds{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+.pl-add__x{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border:0;background:none;color:var(--text-2);cursor:pointer}
+.pl-add__x:hover{background:var(--hover);color:var(--text)}
+.pl-add__x:focus-visible,.pl-add__k:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ph-actions .pl-add__hint{margin:8px 2px 0}
+/* A drop anywhere: a fixed overlay that lets events through. */
+.pl-drop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.pl-drop__box{max-width:440px;padding:24px 26px;text-align:center;background:var(--surface-solid);border:2px dashed var(--text-2);box-shadow:var(--shadow-pop)}
+.pl-drop__box b{display:block;font-size:18px;margin-bottom:6px;color:var(--text)}
+.pl-drop__box span{font-size:15px;line-height:1.45;color:var(--text-2)}
+
+/* Files open on click: a preview beside the page, Reveal in Finder in the row and in the preview. */
+.ph-item--open{cursor:pointer}
+.ph-item.is-open{background:var(--hover);border-bottom-color:transparent}
+:root .ph .ph-file__open{border:0;background:none;padding:0;margin:0;font:inherit;font-weight:500;color:var(--text);text-align:left;cursor:pointer;min-width:0}
+.ph-file__open:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
+.ph-peek{--r-control:var(--r-square);--r-card:var(--r-square);--r-sm:var(--r-square)}
+.ph-peek__name{color:var(--text);font-weight:600;font-size:15px}
+.ph-peek__body{padding:16px 22px 48px;font-size:16px;line-height:1.55}
+.ph-peek__path{margin:0 0 14px;font:14px/1.4 var(--mono);color:var(--text-3);overflow-wrap:anywhere}
+.ph-peek__note{margin:0;font-size:16px;line-height:1.5;color:var(--text-2)}
+.ph-peek__md{font-size:16px}
+.ph-peek__code{margin:0;padding:14px 16px;background:var(--hover);font:14px/1.5 var(--mono);color:var(--text);white-space:pre;overflow:auto;tab-size:2}
+.ph-peek__img{display:block;max-width:100%;height:auto;margin:0 auto}
+.ph-peek__pdf{display:block;width:100%;height:calc(100dvh - 140px);border:0;background:var(--surface)}
+.ph-peek__folder ul{list-style:none;margin:10px 0 0;padding:0}
+.ph-peek__folder li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--text)}
+.ph-peek__folder li svg{flex-shrink:0;color:var(--text-3)}
+.ph-peek__folder li span{min-width:0;overflow-wrap:anywhere}
+/* His notes render Markdown. */
+:root .ph .ph-item__title.pl-note{white-space:normal;overflow:visible;font-weight:400}
+.pl-note__md>:first-child{margin-top:0}
+.pl-note__md>:last-child{margin-bottom:0}
+@media (max-width:760px){
+  .ph-tabs{height:50px}
+  .ph-tab{height:44px}
+  .pl-addbtn{min-height:36px}
+  .ph-rowbtn{min-height:32px}
+}
+@media (max-width:560px){
+  .pl-addbtn span{display:none}
+  .pl-addbtn{width:44px;padding:0;justify-content:center}
+  :root .ph-actions .pl-add{left:0;right:auto;width:calc(100vw - 32px)}
+  .pl-add__x{width:44px;height:44px}
+}
+
+/* #306: Audit like a Notion page. The header column stays where Work has it (the title and the tabs never move
+   sideways); the properties fold into one quiet line; the audit page spans the full main width. */
+.ph{container-type:inline-size}
+.ph-tabrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:26px}
+.ph-tabrow>.ph-tabs{margin:0}
+/* A tab switch swaps the bar for the taller Work header: the browser's scroll anchoring must not scroll the pane. */
+.ph{overflow-anchor:none}
+.ph--audit .ph-tabpanel{margin-top:0}
+.ph--audit .ph-tabpanel>.ph-audit{padding-top:0}
+/* Edge to edge of the main area: the page draws its own margins. #312: no frame line, the page is the page. */
+.ph--audit .ph-audit__page{width:100cqw;margin:0 0 0 calc(50% - 50cqw);box-shadow:none}
+.ph--audit .ph-audit .pl-sec--body{margin-top:32px}
+
+/* #312: with Audit open, the project chrome is ONE slim sticky bar: the tabs, the project's name, "updated … by …
+   · What changed ▸" and Open full page, then the actions. The tabs come first and keep Work's size, so a switch
+   never moves the tab he clicked sideways. The bar spans the main area; its content starts on the gutter edge. */
+.ph-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px 16px;min-height:56px;margin:0 calc(-1 * var(--board-gutter));padding:7px var(--board-gutter);box-sizing:border-box;background:var(--bg);border-bottom:1px solid var(--line)}
+.ph-bar>.ph-tabs{margin:0;flex:none}
+.ph-bar__title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 16px/1.3 var(--font-title);color:var(--text)}
+.ph-bar__main{display:inline-flex;flex:none;color:var(--text-3)}
+.ph-bar>.ph-audit__head{position:static;flex:0 1 auto;min-width:0;margin-left:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap}
+.ph-bar .ph-audit__meta{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ph-audit__sep{color:var(--text-3)}
+.ph-audit__changes{display:inline-flex;align-items:center;gap:2px;flex:none;min-height:32px;padding:0 2px;border:0;background:none;font:500 15px var(--font);color:var(--text);cursor:pointer}
+.ph-audit__changes>svg{transition:transform .15s}
+.ph-audit__changes[aria-expanded=true]>svg{transform:rotate(90deg)}
+.ph-audit__changes:hover{text-decoration:underline;text-underline-offset:3px}
+.ph-audit__changes:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
+.ph-changed{position:absolute;top:calc(100% + 8px);right:var(--board-gutter);z-index:31;width:min(480px,calc(100vw - 32px));padding:14px 16px;background:var(--surface-solid);box-shadow:var(--shadow-pop);white-space:normal}
+.ph-changed .ph-audit__changed{margin:0;font-size:15px;line-height:1.55}
+.ph-changed__by{margin:8px 0 0;font-size:14px;color:var(--text-3)}
+.ph-bar .ph-audit__open{display:grid;place-items:center;flex:none;width:32px;height:32px;color:var(--text-2)}
+.ph-bar .ph-audit__open:hover{background:var(--hover);color:var(--text)}
+.ph-bar>.ph-actions{flex:none;width:auto}
+.ph-bar>.ph-actions .ph-btn--primary{flex:none}
+.ph-bar:not(:has(.ph-audit__head))>.ph-actions{margin-left:auto}
+@container ph-page (max-width:760px){
+  .ph-bar{min-height:64px}
+  .ph-bar .ph-audit__meta,.ph-bar .ph-audit__sep{display:none}
+  .ph-bar .ph-audit__open{width:44px;height:44px}
+  .ph-audit__changes{min-height:44px}
+}
+/* Phone: the tabs and What changed; the name and "updated … by …" fold away; the actions take a second row. */
+@container ph-page (max-width:600px){
+  .ph-bar{flex-wrap:wrap;gap:4px 10px}
+  .ph-bar__title,.ph-bar__main,.ph-bar .ph-audit__meta,.ph-bar .ph-audit__sep{display:none}
+  .ph-bar>.ph-actions{order:3;width:100%;justify-content:flex-end}
+  .ph-changed{left:var(--board-gutter);width:auto}
+}
+
+/* #310: one left edge. The project page and the page it frames share one side gutter (shared/page-gutter.ts):
+   24 px, 16 px when the main area is 600 px wide or less. The content server gives every framed page the same
+   `--board-gutter`, measured on the same width (the frame is the main area's width). */
+.ph{container-name:ph-page;--board-gutter:24px}
+@container ph-page (max-width:600px){.ph__in{--board-gutter:16px}}
+.ph .ph__in.doc{padding-left:var(--board-gutter);padding-right:var(--board-gutter)}
+/* Both tabs start on the gutter edge, the same edge as the Work view's own heading above: a switch never moves the
+   title or the tabs sideways. Work keeps its 760 px column (712 px of content), left-aligned. Audit: the header takes
+   the page's container (the full main area), so the title, the properties line, the tabs, "updated … by" and
+   "What changed" start where the page's content starts. */
+.ph .ph__in.doc{margin:0}
+.ph--audit .ph__in.doc{max-width:none}
+/* His notes keep a reading measure, on the same left edge. */
+.ph--audit .ph-audit .pl-sec--body{max-width:704px}
+
+/* #381: Accueil without a living page: the plan that exists today, in Work's 712 px column on the bar's edge, then one
+   quiet line. Notes: the Markdown body alone, under the Work header, at Work's measure. */
+.ph--audit .ph-home{max-width:712px}
+
+.ph-home__none{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--text-3)}
+.ph-notes.pl-sec{margin-top:24px;padding-top:0;border-top:0}
+/* #381: three tabs in the bar. As the main area narrows, "updated … by" folds first (it stays in the What changed
+   popover), then the project's name, then "+ Add" keeps only its icon: nothing is cut to a stub or overlaps. */
+@container ph-page (max-width:1000px){
+  .ph-bar .ph-audit__meta,.ph-bar .ph-audit__sep{display:none}
+}
+@container ph-page (max-width:860px){
+  .ph-bar__title,.ph-bar__main{display:none}
+}
+@container ph-page (max-width:760px){
+  .ph-bar{gap:6px 10px}
+  .ph-bar .pl-addbtn span{display:none}
+  .ph-bar .pl-addbtn{width:44px;padding:0;justify-content:center}
+}
+/* #381, phone: two rows. The tabs and Open full page, then What changed and the actions. */
+@container ph-page (max-width:600px){
+  .ph-bar>.ph-audit__head{display:contents}
+  .ph-bar .ph-audit__open{order:1;margin-left:auto}
+  .ph-bar .ph-audit__changes{order:2}
+  .ph-bar:has(.ph-audit__head)>.ph-actions{order:3;width:auto;margin-left:auto}
+}
+
+/* #398: on Work and Notes the bar holds the tabs alone; the title starts under it with the page's own spacing. */
+.ph-bar--tabs{margin-bottom:28px}
+
+/* Chantier 3: the project's work mode (— / A / B / C), one compact segmented control in the properties. */
+.ph-mode{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:var(--r-control);background:var(--hover)}
+.ph-mode__seg{min-width:30px;height:26px;padding:0 8px;border:0;border-radius:max(var(--r-square), calc(var(--r-control) - var(--r-inset-offset)));background:none;font:500 14px var(--font);color:var(--text-2);cursor:pointer}
+.ph-mode__seg:hover{color:var(--text)}
+.ph-mode__seg.is-on{background:var(--bg);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ph-mode__seg:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ph-mode__hint{margin:0 8px 0 6px;color:var(--text-3);font-size:14px;white-space:nowrap}
+.ph-mode-badge{display:inline-flex;flex:none;align-items:center;padding:2px 8px;border-radius:var(--r-control);background:var(--hover);color:var(--text-2);font:500 13px var(--font);white-space:nowrap}
+
+/* ── Unified Project ↔ Library ↔ Work Hub (Executive Editorial) ── */
+.ph-num{font-variant-numeric:tabular-nums}
+
+.ph-sec__headrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ph-sec__headrow>h2{display:flex;align-items:baseline;gap:10px;margin:0;font:600 20px/1.3 var(--font);letter-spacing:var(--track-text)}
+.ph-sec__headrow>h2 span{font:400 13px var(--font);font-variant-numeric:tabular-nums;color:var(--text-3)}
+.ph-sec__links{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ph-sec__link{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 0;font:500 13.5px var(--font);color:var(--text-2);text-decoration:none;cursor:pointer;white-space:nowrap;transition:color .12s ease}
+.ph-sec__link:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.ph-sec__link:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:4px}
+
+.ph-pagegroup{margin-top:16px}
+.ph-pagegroup:first-of-type{margin-top:8px}
+.ph-pagegroup__h{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--line);font:500 12.5px/1.3 var(--font);letter-spacing:0.01em;color:var(--text-2)}
+.ph-pagegroup__h>svg{color:var(--text-3);flex-shrink:0}
+.ph-pagegroup__h .ph-num{margin-left:auto;font-size:12px;color:var(--text-3)}
+
+/* Project Hub — Library tab */
+.ph-lib{margin-top:20px;display:flex;flex-direction:column;gap:20px}
+.ph-lib__head{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ph-lib__summary{font:400 13.5px/1.4 var(--font);color:var(--text-2)}
+.ph-lib__dot{margin:0 7px;color:var(--text-3)}
+.ph-lib__acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ph-lib__btn{height:32px;padding:0 12px;font-size:13.5px;border-radius:var(--r-control, 8px);text-decoration:none}
+
+.ph-lib__composer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:var(--r-card, 10px);background:var(--surface)}
+.ph-lib__input{flex:1 1 220px;min-width:0;height:34px;padding:0 11px;border:1px solid var(--line);border-radius:var(--r-control, 8px);background:var(--bg);color:var(--text);font:400 14px var(--font);caret-color:var(--accent)}
+.ph-lib__input:focus-visible{outline:none;border-color:var(--text-2);box-shadow:var(--focus-ring)}
+.ph-lib__select{height:34px;max-width:220px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-control, 8px);background:var(--bg);color:var(--text);font:400 13.5px var(--font)}
+.ph-lib__select:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+.ph-lib__search{display:flex;align-items:center;gap:8px;height:34px;padding:0 11px;border:1px solid var(--line);border-radius:var(--r-control, 8px);background:var(--surface);color:var(--text-3);max-width:340px}
+.ph-lib__search input{flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--text);font:400 13.5px var(--font)}
+.ph-lib__clear{display:grid;place-items:center;width:20px;height:20px;border:0;background:none;color:var(--text-3);cursor:pointer;border-radius:4px}
+.ph-lib__clear:hover{color:var(--text);background:var(--hover)}
+
+.ph-lib__groups{display:flex;flex-direction:column;gap:26px}
+.ph-lib__sec{display:flex;flex-direction:column}
+.ph-lib__sechead{display:flex;align-items:center;gap:8px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.ph-lib__sechead>svg{color:var(--text-3);flex-shrink:0}
+.ph-lib__sechead>h3{margin:0;font:500 14px/1.3 var(--font);color:var(--text);letter-spacing:-0.005em}
+.ph-lib__sechead>.ph-num{font-size:12px;color:var(--text-3)}
+.ph-lib__secadd{margin-left:auto;display:grid;place-items:center;width:26px;height:26px;border:0;background:none;color:var(--text-3);border-radius:6px;cursor:pointer;opacity:.55;transition:opacity .12s ease,background .12s ease,color .12s ease}
+.ph-lib__sec:hover .ph-lib__secadd,.ph-lib__secadd:focus-visible{opacity:1}
+.ph-lib__secadd:hover{background:var(--hover);color:var(--text)}
+.ph-lib__secadd:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ph-lib__sublink{color:inherit;text-decoration:none}
+.ph-lib__sublink:hover{text-decoration:underline;text-underline-offset:3px}
+.ph-lib__subopen{margin-left:auto;font-size:12.5px}
+
+.ph-lib__rows{display:flex;flex-direction:column}
+.ph-lib__row{display:flex;align-items:center;gap:10px;padding:9px 8px;margin:0 -8px;border-bottom:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--text);font:400 14.5px/1.4 var(--font);transition:background .1s ease}
+.ph-lib__row:last-child{border-bottom-color:transparent}
+.ph-lib__row:hover,.ph-lib__row:focus-visible{background:var(--hover);outline:none}
+.ph-lib__row-icon{display:grid;place-items:center;width:18px;flex-shrink:0;color:var(--text-3)}
+.ph-lib__emoji{font-size:14px;line-height:1}
+.ph-lib__row-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:450}
+.ph-lib__row-lock{flex-shrink:0;color:var(--text-3)}
+.ph-lib__row-tag{flex-shrink:0;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 7px;border-radius:999px;background:var(--hover);font:400 12px var(--font);color:var(--text-3)}
+.ph-lib__row-date{flex-shrink:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+.ph-lib__emptysec{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:13.5px;color:var(--text-3)}
+
+/* Project Hub — Compact clickable Library preview on Home tab */
+.ph-lib-prev{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.ph-lib-prev__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ph-lib-prev__title{display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+.ph-lib-prev__title>svg{color:var(--text-3)}
+.ph-lib-prev__title>h3{margin:0;font:500 15px/1.3 var(--font)}
+.ph-lib-prev__title>.ph-num{font-size:12.5px;color:var(--text-3)}
+.ph-lib-prev__acts{display:inline-flex;align-items:center;gap:14px}
+.ph-lib-prev__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px 24px}
+.ph-lib-prev__group{min-width:0;display:flex;flex-direction:column}
+.ph-lib-prev__ghead{display:flex;align-items:center;gap:6px;padding:0 0 6px;border-bottom:1px solid var(--line);font:500 12.5px/1.3 var(--font);color:var(--text-2)}
+.ph-lib-prev__ghead>.ph-num{margin-left:auto;font-size:11.5px;color:var(--text-3)}
+.ph-lib-prev__gname,.ph-lib-prev__glink{display:inline-flex;align-items:center;gap:6px;min-width:0;color:inherit;text-decoration:none}
+.ph-lib-prev__glink:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.ph-lib-prev__gname>span,.ph-lib-prev__glink>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-lib-prev__ghead svg{color:var(--text-3);flex-shrink:0}
+.ph-lib-prev__list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.ph-lib-prev__item{display:flex;align-items:center;gap:7px;padding:5px 6px;margin:0 -6px;border-radius:6px;text-decoration:none;color:var(--text);font:400 13.5px/1.35 var(--font)}
+.ph-lib-prev__item:hover,.ph-lib-prev__item:focus-visible{background:var(--hover);outline:none}
+.ph-lib-prev__icon{display:grid;place-items:center;width:15px;flex-shrink:0;color:var(--text-3);font-size:12.5px}
+.ph-lib-prev__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-lib-prev__date{flex-shrink:0;font-size:11.5px;color:var(--text-3)}
+.ph-lib-prev__more{align-self:flex-start;margin-top:4px;border:0;background:none;padding:2px 0;font:500 12px var(--font);color:var(--text-3);cursor:pointer}
+.ph-lib-prev__more:hover{color:var(--text)}
+
+/* Work view — System/Repo Project Library pill & sectioned drawer */
+.wp-lib-pill{gap:6px}
+.work-lib-panel{margin:0;padding:16px 24px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.work-lib-panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.work-lib-panel__title{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--font);color:var(--text)}
+.work-lib-panel__title>svg{color:var(--text-3)}
+.work-lib-panel__meta{font-weight:400;font-size:12.5px;color:var(--text-3)}
+.work-lib-panel__acts{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.work-lib-panel__search{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text-3)}
+.work-lib-panel__search input{width:150px;border:0;outline:none;background:transparent;font:400 13px var(--font);color:var(--text)}
+.work-lib-panel__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px 24px;max-height:320px;overflow:auto;padding-right:4px}
+.work-lib-panel__group{min-width:0;display:flex;flex-direction:column}
+.work-lib-panel__ghead{display:flex;align-items:center;gap:6px;padding:0 0 6px;border-bottom:1px solid var(--line);font:500 12.5px/1.3 var(--font);color:var(--text-2)}
+.work-lib-panel__ghead>svg{color:var(--text-3);flex-shrink:0}
+.work-lib-panel__ghead>.ph-num{margin-left:auto;font-size:11.5px;color:var(--text-3)}
+.work-lib-panel__list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.work-lib-panel__row{display:flex;align-items:center;gap:7px;padding:5px 6px;margin:0 -6px;border-radius:6px;text-decoration:none;color:var(--text);font:400 13px/1.35 var(--font)}
+.work-lib-panel__row:hover,.work-lib-panel__row:focus-visible{background:var(--hover);outline:none}
+.work-lib-panel__icon{display:grid;place-items:center;width:15px;flex-shrink:0;color:var(--text-3);font-size:12px}
+.work-lib-panel__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-lib-panel__date{flex-shrink:0;font-size:11.5px;color:var(--text-3)}
+.work-lib-panel__empty{margin:4px 0 0;font-size:13.5px;color:var(--text-3)}
+
+@media (max-width:760px){
+  .ph-lib__search{max-width:none}
+  .ph-lib__row-tag{display:none}
+  .ph-lib-prev__grid,.work-lib-panel__grid{grid-template-columns:minmax(0,1fr)}
+  .work-lib-panel{padding:14px 16px}
+}

@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claimId": "duplicate-effect",
+      "quote": "Without a stored request key, the receiver can apply the operation twice.",
+      "sha256": "0b92951cb0cc730045d0e736f3ba2c04b4f9b844b907a00ec01eed04546dd480",
+      "locator": {
+        "kind": "paragraph",
+        "value": "Repeated operation"
+      },
+      "speaker": "Synthetic author",
+      "statedAt": "2026-01-02"
+    }
+  ],
+  "notes": [
+    {
+      "noteId": "retry-evolution",
+      "kind": "evolution",
+      "text": "The supporting source adds a stored result to the repeated-request problem. Both exact passages are retained.",
+      "at": "2026-01-03T10:00:00Z",
+      "status": "open",
+      "sourceIds": [
+        "synthetic-retry-request",
+        "synthetic-retry-result"
+      ],
+      "claimIds": [
+        "synthetic-retry-request/duplicate-effect",
+        "synthetic-retry-result/keep-key"
+      ],
+      "passages": [
+        {
+          "sourceId": "synthetic-retry-request",
+          "sha256": "0b92951cb0cc730045d0e736f3ba2c04b4f9b844b907a00ec01eed04546dd480",
+          "selector": {
+            "type": "TextQuoteSelector",
+            "exact": "Without a stored request key, the receiver can apply the operation twice.",
+            "prefix": "The client sends the request again.",
+            "suffix": "The example concerns one operation and two transmissions."
+          }
+        },
+        {
+          "sourceId": "synthetic-retry-result",
+          "sha256": "cdcdd210d97ecbe8f1604c907930ab544e2d92ac30a61af65a10f45b096f4d93",
+          "selector": {
+            "type": "TextQuoteSelector",
+            "exact": "Store a stable request key with the result.",
+            "prefix": "Synthetic supporting source for the same worked example.",
+            "suffix": "When that key appears again, return the stored result without applying the operation again."
+          }
+        }
+      ]
+    }
+  ]
+}

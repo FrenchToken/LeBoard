@@ -1,0 +1,38 @@
+{
+  "schema": "master-board.document/1",
+  "lang": "en",
+  "blocks": [
+    {
+      "id": "scope",
+      "type": "text",
+      "markdown": "Synthetic example only. The general notion first appears on 2026-01-02 and returns on 2026-01-03. The second distinct day qualifies this concept home. These dates are not learning evidence."
+    },
+    {
+      "id": "mechanism",
+      "type": "heading",
+      "level": 2,
+      "text": "One operation, repeated requests"
+    },
+    {
+      "id": "mechanism-text",
+      "type": "text",
+      "markdown": "An idempotent retry returns the same result for another transmission of one operation. Store the request key with the result, then reuse that result when the key returns."
+    },
+    {
+      "id": "dated-addition",
+      "type": "heading",
+      "level": 2,
+      "text": "2026-01-03 · Discussion addition"
+    },
+    {
+      "id": "stable-key",
+      "type": "text",
+      "markdown": "A new key on each retry defeats duplicate protection. Keep the key stable across transmissions of one operation. Recorded on the [source page](/bibliotheque/synthetic-retry-source-page), with the [original claim](/sources/synthetic-retry-request#claim=duplicate-effect) and [supporting claim](/sources/synthetic-retry-result#claim=keep-key)."
+    },
+    {
+      "id": "revision-rule",
+      "type": "text",
+      "markdown": "Future dated additions create a new revision of this same concept ID: idempotent-retries. They do not create parallel pages."
+    }
+  ]
+}

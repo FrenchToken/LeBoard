@@ -1,0 +1,59 @@
+/* #325: a linked CSV as a table on the project's Work tab. The table scrolls sideways in its own box at scale 1;
+   the page never does. Text is 14 px or more. The section's title, counters, table and status line share one left edge. */
+.csv__name{overflow-wrap:anywhere}
+.csv__refresh{margin-left:auto}
+.csv__spin{animation:csv-spin 1s linear infinite}
+@keyframes csv-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.csv__spin{animation:none}}
+.csv__counts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:14px;line-height:1.4;color:var(--text-2)}
+.csv__count{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.csv__count b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.csv__count--week{color:var(--text);font-weight:500}
+.csv__dot{width:8px;height:8px;border-radius:var(--r-circle);background:var(--text-3);flex:none}
+.csv__dot[data-status="envoye"]{background:var(--accent)}
+.csv__dot[data-status="repondu"],.csv__dot[data-status="cafe fixe"]{background:var(--caution)}
+.csv__dot[data-status="cafe fait"]{background:var(--text)}
+.csv__dot[data-status="pas de reponse"]{background:var(--danger)}
+.csv__scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overscroll-behavior-x:contain}
+.csv__scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.csv__table{border-collapse:collapse;min-width:100%;font-size:14px;line-height:1.4;color:var(--text)}
+.csv__table th,.csv__table td{padding:0 12px;height:40px;text-align:left;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line);vertical-align:middle}
+.csv__table th:first-child,.csv__table td:first-child{padding-left:0}
+.csv__table tbody tr:last-child td{border-bottom:0}
+.csv__table th.csv__long,.csv__table td.csv__long{max-width:280px}
+.csv__table th{position:sticky;top:0;background:var(--bg);font-weight:500}
+.csv__table th button{display:inline-flex;align-items:center;gap:4px;border:0;padding:0;background:none;color:var(--text-3);font:inherit;font-size:14px;cursor:pointer;max-width:100%}
+.csv__table th button>span{overflow:hidden;text-overflow:ellipsis}
+.csv__table th[aria-sort=ascending] button,.csv__table th[aria-sort=descending] button{color:var(--text);font-weight:600}
+.csv__table th button:hover,.csv__table th button:focus-visible{color:var(--text)}
+.csv__table td>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.csv__table tbody tr{cursor:pointer}
+.csv__table tbody tr:hover td,.csv__table tbody tr.is-open td{background:var(--hover)}
+.csv__table a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.csv__open{border:0;padding:0;background:none;color:var(--text);font:inherit;font-weight:600;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.csv__open:hover{text-decoration:underline;text-underline-offset:3px}
+.csv .system-select__trigger.csv__status{min-height:30px;padding:4px 8px;font-size:14px;background:transparent;gap:6px}
+.csv .system-select__trigger.csv__status:hover,.csv .system-select__trigger.csv__status[aria-expanded=true]{background:var(--press)}
+.csv__state{margin:8px 0 0;min-height:20px;font-size:14px;line-height:20px;color:var(--text-3)}
+.csv__state.is-bad{color:var(--danger-ink)}
+/* The row panel. */
+.csv-peek__state{font-size:14px;color:var(--text-3);min-width:120px;text-align:right}
+.csv-peek__body{display:grid;gap:14px}
+.csv-peek__field{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;align-items:start}
+.csv-peek__label{padding-top:7px;font-size:14px;color:var(--text-3);overflow-wrap:anywhere}
+.csv-peek__control{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.csv-peek__control input,.csv-peek__control textarea{flex:1;min-width:0;padding:6px 10px;border:1px solid transparent;border-radius:var(--r-square);background:var(--hover);color:var(--text);font:16px/1.5 var(--font)}
+.csv-peek__control textarea{resize:vertical;white-space:pre-wrap}
+.csv-peek__control input:focus,.csv-peek__control textarea:focus{outline:none;border-color:var(--focus);background:var(--surface)}
+.csv-peek__copy{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.csv-peek__field--status .system-select__trigger{font-size:15px;min-height:36px;background:var(--hover)}
+.csv-peek__field--long{grid-template-columns:1fr}
+.csv-peek__field--long .csv-peek__label{padding-top:0}
+/* The panel is 56 % of the view: under 1000 px a label sits above its field. */
+@media (max-width:1000px){
+  .csv-peek__field{grid-template-columns:1fr}
+  .csv-peek__label{padding-top:0}
+}
+.csv__table .system-select{margin-left:-8px}
+.csv__table td:has(.csv__status){max-width:none;overflow:visible}
+.csv__table .system-select,.csv__table .system-select__trigger.csv__status{max-width:none}

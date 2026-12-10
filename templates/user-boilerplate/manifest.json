@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "description": "Clean multi-user starter boilerplate for isolated La Régie personal spaces.",
+  "skills": [
+    "workspace-basics",
+    "memory-notes",
+    "wiki-authoring",
+    "board-questions"
+  ]
+}

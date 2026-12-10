@@ -1,0 +1,42 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "light",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "Keep the source and summary fixed",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, compare the same source document and summary. Both pictures start with the old review loop. Each dollar mark is one billed model call, with no claim that their prices are equal."
+      ]
+    },
+    {
+      "id": "checks",
+      "chapter": "Change the review mechanism",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "On the right, {change1}replace the three judges and two rewrites with code checks. The summary remains a model call. The checks reject a missing title, empty text, and truncated answers."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: count the calls",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. The illustrated old path uses six model calls. The new successful path uses one summary call and three code checks. Those checks do not prove factual accuracy."
+      ]
+    }
+  ]
+}

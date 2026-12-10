@@ -1,0 +1,13 @@
+/* #322: one quiet line, the action as a text link beside it. #330: the permission line uses the same links. */
+.cal-offline { margin: 0; color: var(--text-2); font-size: var(--fs-cap); }
+.cal-offline__reconnect { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.cal-offline__reconnect:hover { color: var(--text); }
+.cal-offline__reconnect:disabled { color: var(--text-3); cursor: default; }
+.cal-offline__failed { color: var(--caution-ink); }
+@media (max-width: 760px) { .cal-offline__reconnect { min-height: 44px; } a.cal-offline__reconnect { display: inline-flex; align-items: center; vertical-align: middle; } }
+.today-clock__offline { padding: 10px 28px 12px; border-top: 1px solid var(--line); }
+.cal__offline { padding: 8px 18px; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .today-clock__offline { padding: 4px 16px; } .cal__offline { padding: 0 16px; } }
+/* #330: the Settings link looks like Reconnect, not like a body link. */
+.cal-offline a.cal-offline__reconnect { color: var(--accent); }
+.cal-offline a.cal-offline__reconnect:hover { color: var(--text); }

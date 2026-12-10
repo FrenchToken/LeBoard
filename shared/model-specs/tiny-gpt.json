@@ -1,0 +1,18 @@
+{
+  "id": "tiny-gpt",
+  "name": "Tiny GPT",
+  "architecture": "gpt",
+  "layers": 3,
+  "queryHeads": 3,
+  "kvHeads": 3,
+  "hidden": 48,
+  "headDim": 16,
+  "intermediate": 192,
+  "vocab": 3,
+  "context": 11,
+  "norm": "LayerNorm",
+  "mlp": "GELU",
+  "example": { "tokens": 11, "cacheTokens": 11, "bytesPerValue": 2, "sliceSize": 4, "seed": 7, "period": 19, "divisor": 10 },
+  "source": "Tutor model explorer specification, 2026-11-05. The feed-forward width uses the teaching assumption 4 × hidden.",
+  "sourceUrl": "https://github.com/karpathy/nanoGPT/blob/master/model.py"
+}

@@ -1,0 +1,167 @@
+/*
+ * Focus (#156): the band at the top of Today, its one-line view, the other projects and the history sheet.
+ * Built on the redesign system (scratchpad mock-up focus.html): square edges, monochrome, one blue accent, nothing
+ * under 14 px. The app's warm tokens differ, so the system's tokens are scoped here, under .focus-scope.
+ */
+
+.focus-scope {
+  --fb-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --fb-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --fb-cap: 14px; --fb-call: 15px; --fb-body: 17px; --fb-track: -0.024em;
+  --fb-r-lg: var(--r-card); --fb-r-md: var(--r-control); --fb-r-sm: var(--r-control);
+  --fb-ease: cubic-bezier(.22, .9, .3, 1); --fb-d: 220ms;
+  --fb-surface: rgba(255, 255, 255, .78);
+  --fb-surface-solid: #FFFFFF;
+  --fb-hover: rgba(0, 0, 0, .04);
+  --fb-press: rgba(0, 0, 0, .07);
+  --fb-text: #1D1D1F;
+  --fb-text-2: #545458;
+  --fb-text-3: #707075;
+  --fb-line: rgba(0, 0, 0, .07);
+  --fb-line-2: rgba(0, 0, 0, .12);
+  --fb-accent: var(--ink-2);
+  /* The accent as words: the same blue, dark enough for 4.5:1 at 14 px on white. */
+  --fb-accent-ink: var(--ink-2);
+  --fb-accent-soft: var(--surface-muted);
+  --fb-on-accent: #FFFFFF;
+  font-family: var(--fb-font);
+  color: var(--fb-text);
+}
+:root[data-theme="dark"] .focus-scope {
+  --fb-surface: rgba(255, 255, 255, .045);
+  --fb-surface-solid: #1C1C1E;
+  --fb-hover: rgba(255, 255, 255, .06);
+  --fb-press: rgba(255, 255, 255, .1);
+  --fb-text: #F5F5F7;
+  --fb-text-2: #A1A1A6;
+  --fb-text-3: #8E8E93;
+  --fb-line: rgba(255, 255, 255, .07);
+  --fb-line-2: rgba(255, 255, 255, .12);
+  --fb-accent: var(--ink-2);
+  --fb-accent-ink: var(--ink-2);
+  --fb-accent-soft: var(--surface-muted);
+}
+
+/* Shared controls */
+.focus-link { border: 0; background: none; color: var(--fb-text-2); font: inherit; padding: 4px 6px; border-radius: var(--fb-r-sm); white-space: nowrap; }
+.focus-link:hover { background: var(--fb-hover); color: var(--fb-text); }
+.focus-btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 18px; border: 0; border-radius: var(--fb-r-md);
+  background: var(--fb-hover); color: var(--fb-text); font: 500 var(--fb-call)/1 var(--fb-font); white-space: nowrap;
+  transition: background var(--fb-d) var(--fb-ease), transform 140ms var(--fb-ease); }
+.focus-btn:hover { background: var(--fb-press); }
+.focus-btn:active { transform: scale(.97); }
+.focus-btn--primary { background: var(--fb-accent); color: var(--fb-on-accent); }
+.focus-btn--primary:hover { background: color-mix(in srgb, var(--fb-accent) 88%, black); }
+.focus-btn:disabled { opacity: .5; transform: none; }
+.focus-icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--fb-r-sm); background: transparent; color: var(--fb-text-2); }
+.focus-icon-btn:hover { background: var(--fb-hover); color: var(--fb-text); }
+
+/* The band */
+.focus-band, .focus-line, .focus-empty, .focus-warning { margin: 0 0 32px; }
+.focus-band:has(+ .focus-also) { margin-bottom: 12px; }
+.focus-band { border: .5px solid var(--fb-line-2); border-radius: var(--fb-r-lg); background: var(--fb-surface); overflow: hidden; }
+.focus-band__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; padding: 18px 22px 0; color: var(--fb-text-3); font-size: var(--fb-cap); line-height: 1.4; }
+.focus-band__when { color: var(--fb-text-2); font-weight: 600; margin-right: 6px; }
+.focus-band__space { flex: 1; }
+.focus-band__top .focus-link { margin: -4px 0; }
+.focus-band__title { margin: 6px 22px 0; font: 600 26px/1.2 var(--fb-display); letter-spacing: var(--fb-track); overflow-wrap: anywhere; }
+.focus-band__meta { margin: 6px 22px 0; color: var(--fb-text-2); font-size: var(--fb-call); line-height: 1.45; }
+.focus-band__tags { color: var(--fb-text-3); }
+
+/* Progress: one segment per step, in the Coach's order */
+.focus-band__track { display: flex; gap: 4px; margin: 16px 22px 0; }
+.focus-seg { flex: 1; height: 6px; border-radius: var(--r-sm); background: var(--fb-hover); transition: background var(--fb-d) var(--fb-ease); }
+.focus-seg.is-done { background: var(--fb-text); }
+.focus-seg.is-next { background: var(--fb-accent); }
+.focus-seg.is-missed { background: repeating-linear-gradient(135deg, var(--fb-text-3) 0 3px, transparent 3px 6px); }
+.focus-seg.is-agent { background: transparent; box-shadow: inset 0 0 0 1px var(--fb-line-2); }
+.focus-seg.is-dropped { background: linear-gradient(var(--fb-text-3), var(--fb-text-3)) center / 100% 1px no-repeat; }
+.focus-band__words { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 22px 0; color: var(--fb-text-3); font-size: var(--fb-cap); line-height: 1.4; }
+.focus-band__words b { color: var(--fb-text); font-weight: 600; }
+
+/* His next step */
+.focus-band__next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; margin: 18px 0 0; padding: 18px 22px 20px;
+  border-top: .5px solid var(--fb-line); animation: focus-enter var(--fb-d) var(--fb-ease); }
+.focus-band__label { grid-column: 1 / -1; color: var(--fb-accent-ink); font: 600 var(--fb-cap)/1.2 var(--fb-font); }
+.focus-band__what { margin: 0; font: 500 22px/1.3 var(--fb-display); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.focus-band__slot { margin: 6px 0 0; color: var(--fb-text-2); font-size: var(--fb-call); line-height: 1.4; }
+.focus-band__slot.is-late { color: var(--fb-text); font-weight: 600; }
+.focus-band__act { display: flex; flex-wrap: wrap; gap: 8px; }
+.focus-band__next.is-empty .focus-band__what { color: var(--fb-text-2); }
+@keyframes focus-enter { from { opacity: 0; transform: translateY(4px); } }
+
+/* All steps */
+.focus-band__steps { margin: 0; padding: 0; list-style: none; border-top: .5px solid var(--fb-line); }
+.focus-step { display: grid; grid-template-columns: 120px minmax(0, 1fr) 140px 110px; gap: 16px; align-items: baseline; min-height: 46px; padding: 12px 22px;
+  border-bottom: .5px solid var(--fb-line); font-size: var(--fb-call); line-height: 1.4; }
+.focus-step:last-child { border-bottom: 0; }
+.focus-step__time { color: var(--fb-text-3); font-variant-numeric: tabular-nums; }
+.focus-step__title { color: var(--fb-text); overflow-wrap: anywhere; }
+.focus-step__who { color: var(--fb-text-3); }
+.focus-step__state { text-align: right; color: var(--fb-text-3); }
+.focus-step.is-done .focus-step__title, .focus-step.is-dropped .focus-step__title { color: var(--fb-text-3); text-decoration: line-through; }
+.focus-step.is-done .focus-step__state { color: var(--fb-text-2); }
+.focus-step.is-missed .focus-step__state { color: var(--fb-text); font-weight: 600; }
+.focus-step.is-next { background: var(--fb-accent-soft); }
+.focus-step.is-next .focus-step__state { color: var(--fb-accent-ink); font-weight: 600; }
+
+/* The other current projects, quiet */
+.focus-also { margin: 0 0 32px; border: .5px solid var(--fb-line-2); border-radius: var(--fb-r-lg); }
+.focus-also__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px; align-items: baseline; padding: 14px 22px; font-size: var(--fb-call); line-height: 1.4; }
+.focus-also__row + .focus-also__row { border-top: .5px solid var(--fb-line); }
+.focus-also__title { font-weight: 600; font-size: var(--fb-body); overflow-wrap: anywhere; }
+.focus-also__next { color: var(--fb-text-2); overflow-wrap: anywhere; }
+.focus-also__count { color: var(--fb-text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The one-line view */
+.focus-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px 12px 18px; border: .5px solid var(--fb-line-2); border-radius: var(--fb-r-lg);
+  background: var(--fb-surface); font-size: var(--fb-call); line-height: 1.4; }
+.focus-line__label { color: var(--fb-accent-ink); font-weight: 600; }
+.focus-line__title { font-weight: 600; }
+.focus-line__space { flex: 1; }
+.focus-line__next { min-width: 0; overflow-wrap: anywhere; }
+
+/* Quiet states */
+.focus-empty { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; color: var(--fb-text-3); font-size: var(--fb-call); }
+.focus-empty p { margin: 0; }
+.focus-warning { color: var(--fb-text-3); font-size: var(--fb-cap); }
+
+/* Focus history: a sheet docked to the right */
+.dialog.focus-history { margin: 0 0 0 auto; width: min(560px, 100vw); height: 100dvh; max-height: 100dvh; border-radius: var(--r-pane); box-shadow: none;
+  border-left: .5px solid var(--fb-line-2); background: var(--fb-surface-solid); color: var(--fb-text); }
+.dialog.focus-history[open] { animation: focus-sheet-in var(--fb-d) var(--fb-ease); }
+@keyframes focus-sheet-in { from { opacity: 0; transform: translateX(24px); } }
+.focus-history .dialog__frame { height: 100%; }
+.focus-history__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 64px; padding: 0 12px 0 24px;
+  border-bottom: .5px solid var(--fb-line-2); color: var(--fb-text-3); font-size: var(--fb-cap); }
+.focus-history__body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 32px; }
+.focus-history__body h2 { margin: 0 0 4px; font: 600 22px/1.25 var(--fb-display); letter-spacing: var(--fb-track); }
+.focus-history__list { margin: 0; padding: 0; list-style: none; }
+.focus-history__row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 14px 0; border-bottom: .5px solid var(--fb-line);
+  font-size: var(--fb-call); line-height: 1.4; }
+.focus-history__period { color: var(--fb-text-3); }
+.focus-history__title { color: var(--fb-text); font-weight: 500; overflow-wrap: anywhere; }
+.focus-history__tags { color: var(--fb-text-3); font-weight: 400; }
+.focus-history__counts { display: block; margin-top: 4px; color: var(--fb-text-2); font-variant-numeric: tabular-nums; }
+.focus-history__empty { margin: 0; padding: 18px 0; color: var(--fb-text-3); font-size: var(--fb-call); }
+
+@media (max-width: 1100px) {
+  .focus-also__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .focus-step { grid-template-columns: 96px minmax(0, 1fr) 90px; }
+  .focus-step__who { display: none; }
+}
+@media (max-width: 760px) {
+  .focus-band__title, .focus-band__meta, .focus-band__track, .focus-band__words { margin-left: 18px; margin-right: 18px; }
+  .focus-band__top { padding: 16px 18px 0; }
+  .focus-band__next { grid-template-columns: minmax(0, 1fr); padding: 16px 18px 18px; }
+  .focus-step { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 18px; }
+  .focus-step__time, .focus-step__who { display: none; }
+  .focus-history__row { grid-template-columns: minmax(0, 1fr); }
+  /* The period on its own line, the controls under it. */
+  .focus-band__space { flex-basis: 100%; height: 0; }
+  .focus-band__top .focus-link:first-of-type { margin-left: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-band__next, .dialog.focus-history[open] { animation: none; }
+  .focus-btn, .focus-seg { transition: none; }
+}

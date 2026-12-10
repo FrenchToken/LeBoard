@@ -1,0 +1,262 @@
+/* Notion-style floating rich formatting toolbar above selected text in FlowEditor. */
+
+.flow-format-bar {
+  position: fixed;
+  z-index: 65;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.flow-format-bar__label-short {
+  display: none;
+}
+
+.flow-format-bar__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-2);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+}
+
+.flow-format-bar__sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--line);
+  flex: none;
+}
+
+.flow-format-bar__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.flow-format-bar__btn--wide {
+  padding: 0 9px;
+}
+
+.flow-format-bar__btn:hover {
+  background: var(--hover);
+}
+
+.flow-format-bar__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.flow-format-bar__btn.is-active {
+  background: var(--active);
+  color: var(--ink);
+}
+
+.flow-format-bar__btn--accent {
+  color: var(--accent);
+  padding: 0 9px;
+}
+
+.flow-format-bar__btn--accent:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.flow-format-bar__btn.is-suggest {
+  background: rgba(16, 185, 129, .14);
+  color: #047857;
+}
+
+[data-theme="dark"] .flow-format-bar__btn.is-suggest {
+  background: rgba(52, 211, 153, .18);
+  color: #34d399;
+}
+
+.flow-format-bar__dot {
+  position: absolute;
+  bottom: 3px;
+  width: 10px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+.flow-format-bar__dot--amber { background: #d97706; }
+.flow-format-bar__dot--blue { background: #2563eb; }
+.flow-format-bar__dot--green { background: #059669; }
+.flow-format-bar__dot--red { background: #dc2626; }
+.flow-format-bar__dot--purple { background: #7c3aed; }
+.flow-format-bar__dot--gray { background: var(--ink-3); }
+
+.flow-format-bar__popover {
+  margin-top: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+  padding: 6px;
+}
+
+/* Open popovers ABOVE the bar when room exists so they never cover the selected text or .note-bar below. */
+.flow-format-bar.is-pop-above .flow-format-bar__popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  margin-top: 0;
+}
+
+.flow-format-bar__popover--list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 168px;
+}
+
+.flow-format-bar__opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flow-format-bar__opt:hover {
+  background: var(--hover);
+}
+
+.flow-format-bar__popover--palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.flow-format-bar__section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+
+.flow-format-bar__swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.flow-format-bar__swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.flow-format-bar__swatch:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.flow-format-bar__swatch.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.flow-format-bar__swatch--text-amber { color: #b45309; }
+.flow-format-bar__swatch--text-blue { color: #1d4ed8; }
+.flow-format-bar__swatch--text-green { color: #047857; }
+.flow-format-bar__swatch--text-red { color: #b91c1c; }
+.flow-format-bar__swatch--text-purple { color: #6d28d9; }
+.flow-format-bar__swatch--text-gray { color: var(--ink-3); }
+[data-theme="dark"] .flow-format-bar__swatch--text-amber { color: #fbbf24; }
+[data-theme="dark"] .flow-format-bar__swatch--text-blue { color: #60a5fa; }
+[data-theme="dark"] .flow-format-bar__swatch--text-green { color: #34d399; }
+[data-theme="dark"] .flow-format-bar__swatch--text-red { color: #f87171; }
+[data-theme="dark"] .flow-format-bar__swatch--text-purple { color: #c084fc; }
+
+.flow-format-bar__swatch--hl-amber { background: rgba(245, 158, 11, .28); }
+.flow-format-bar__swatch--hl-blue { background: rgba(37, 99, 235, .24); }
+.flow-format-bar__swatch--hl-green { background: rgba(16, 185, 129, .26); }
+.flow-format-bar__swatch--hl-red { background: rgba(239, 68, 68, .24); }
+.flow-format-bar__swatch--hl-purple { background: rgba(139, 92, 246, .26); }
+
+.flow-format-bar__popover--link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.flow-format-bar__input {
+  width: 220px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface-muted);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.flow-format-bar__input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
+@media (max-width: 640px) {
+  .flow-format-bar__row {
+    gap: 1px;
+    padding: 3px 4px;
+  }
+  .flow-format-bar__sep {
+    margin: 0 2px;
+  }
+  .flow-format-bar__btn {
+    height: 36px;
+    min-width: 28px;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+  .flow-format-bar__btn--wide,
+  .flow-format-bar__btn--accent {
+    padding: 0 6px;
+  }
+  .flow-format-bar__label-full {
+    display: none;
+  }
+  .flow-format-bar__label-short {
+    display: inline;
+  }
+}

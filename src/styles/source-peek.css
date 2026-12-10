@@ -1,0 +1,300 @@
+/* Lot 2 Source Peek: the citation chip and the drawer that shows a cited file, dataset, table, PDF, conversation,
+   document, Board page, captured source or web address. Tokens only: it follows the light and dark Board themes. */
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text-2);
+  font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sp-chip:hover { border-color: var(--accent); color: var(--text); }
+.sp-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sp-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.sp-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(760px, 100vw);
+  height: 100%;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-sheet, -12px 0 32px rgb(0 0 0 / 0.14));
+  outline: none;
+  animation: sp-in 160ms ease-out;
+}
+@keyframes sp-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sp-panel { animation: none; } }
+
+.sp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.sp-head__title { display: grid; gap: 2px; min-width: 0; }
+.sp-head__kind { font: 600 11.5px/1.3 var(--font-mono, ui-monospace, monospace); color: var(--accent); }
+.sp-head__name { font-size: 15px; line-height: 1.3; color: var(--text); overflow-wrap: anywhere; }
+.sp-head__path {
+  font: 12px/1.35 var(--font-mono, ui-monospace, monospace);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+.sp-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface-muted);
+  color: var(--text-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sp-close:hover { color: var(--text); border-color: var(--text-3); }
+.sp-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sp-body { overflow: auto; padding: 12px 18px 24px; overscroll-behavior: contain; }
+.sp-status { margin: 24px 0; color: var(--text-2); font-size: 14px; }
+
+.sp-bar {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -12px -18px 10px;
+  padding: 10px 18px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.sp-bar__count { font-size: 12.5px; color: var(--text-3); }
+.sp-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-control); overflow: hidden; }
+.sp-toggle button {
+  padding: 4px 10px;
+  border: 0;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.sp-toggle button + button { border-left: 1px solid var(--line); }
+.sp-toggle button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent, #fff); }
+.sp-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Text and code: numbered lines, the cited lines lit. */
+.sp-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 12.5px/1.55 var(--font-mono, ui-monospace, monospace);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.sp-line { display: grid; grid-template-columns: 52px minmax(0, 1fr); }
+.sp-line__num {
+  padding: 0 10px 0 0;
+  text-align: right;
+  color: var(--text-3);
+  user-select: none;
+  border-right: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+.sp-line__text { padding: 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); font: inherit; background: none; }
+.sp-line.is-focus { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.sp-line.is-focus .sp-line__num { color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+/* JSONL formatted: one record card per line. */
+.sp-records { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sp-record {
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  overflow: hidden;
+}
+.sp-record.is-focus { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+.sp-record__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+.sp-record__num { font: 600 12px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--text-3); }
+.sp-record.is-focus .sp-record__num { color: var(--accent); }
+.sp-record__error { font-size: 12px; color: var(--danger, #b42318); }
+.sp-record__raw {
+  margin: 0;
+  padding: 8px 10px;
+  font: 12px/1.5 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+}
+.sp-kv { display: grid; margin: 0; padding: 4px 0; }
+.sp-kv__row { display: grid; grid-template-columns: minmax(90px, 28%) minmax(0, 1fr); gap: 12px; padding: 4px 10px; }
+.sp-kv__row + .sp-kv__row { border-top: 1px dashed var(--line); }
+.sp-kv__key { font: 600 12px/1.5 var(--font-mono, ui-monospace, monospace); color: var(--text-2); overflow-wrap: anywhere; }
+.sp-kv__value { margin: 0; min-width: 0; }
+.sp-v--str { font-size: 13.5px; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-v--lit { font: 12.5px/1.5 var(--font-mono, ui-monospace, monospace); color: var(--accent); }
+.sp-v--json {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--r-xs);
+  background: var(--surface-muted);
+  font: 12px/1.45 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+/* Conversation: the turns, the cited message lit, more on demand. */
+.sp-turns { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sp-turn {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.sp-turn.is-focus { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); box-shadow: inset 3px 0 0 var(--accent); }
+.sp-turn__meta { display: flex; gap: 8px; align-items: baseline; margin-bottom: 3px; font-size: 12.5px; color: var(--text-2); }
+.sp-turn__meta time { color: var(--text-3); font-size: 12px; }
+.sp-turn__text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-more {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 7px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface-muted);
+  color: var(--text-2);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.sp-more:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
+.sp-more:disabled { opacity: 0.6; cursor: progress; }
+
+/* Document: its blocks, the cited section lit. */
+.sp-doc { display: grid; gap: 6px; }
+.sp-block { padding: 4px 10px; border-left: 3px solid transparent; border-radius: var(--r-square) var(--r-control) var(--r-control) var(--r-square); }
+.sp-block--heading { margin: 10px 0 0; font-size: 15px; color: var(--text); }
+.sp-block.is-focus { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* Lot 2D: the exact cited passage, wherever it is shown. */
+.source-peek__mark {
+  padding: 0 1px;
+  border-radius: var(--r-mark);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: inherit;
+  box-shadow: 0 1px 0 var(--accent);
+}
+.sp-block.is-passage { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.sp-block--heading[data-level='1'] { font-size: 17px; }
+.sp-block--code {
+  margin: 0;
+  font: 12px/1.5 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface-muted);
+}
+.sp-block--quote { margin: 0; color: var(--text-2); font-style: italic; }
+p.sp-block { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+
+/* Header bar parts: badges, author, links out. */
+.sp-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.sp-meta__author { font-size: 12.5px; color: var(--text-2); }
+.sp-badge {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text-2);
+  font: 500 11.5px/1.5 var(--font-mono, ui-monospace, monospace);
+}
+.sp-badge.is-missing { border-style: dashed; color: var(--text-3); text-decoration: line-through; }
+.sp-links { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.sp-link { font-size: 12.5px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.sp-link:hover { text-decoration: underline; }
+.sp-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-mark); }
+
+/* The cited passage as a callout above the object. */
+.sp-callout {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.sp-callout__label { font: 600 11.5px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--accent); }
+.sp-callout__warn { color: var(--text-3); font-weight: 500; }
+.sp-callout__text { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+
+/* CSV / TSV: the table, the cited record lit. */
+.sp-table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); }
+.sp-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
+.sp-table th, .sp-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; max-width: 360px; overflow-wrap: anywhere; }
+.sp-table thead th { position: sticky; top: 0; background: var(--surface-muted); color: var(--text-2); font-weight: 600; }
+.sp-table tbody th { color: var(--text-3); font: 12px/1.45 var(--font-mono, ui-monospace, monospace); background: var(--surface-muted); }
+.sp-table tr.is-focus td, .sp-table tr.is-focus th { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.sp-table tr.is-focus th { color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+/* PDF: the page in the drawer. */
+.sp-pdf-wrap { display: grid; gap: 0; }
+.source-peek__pdf {
+  width: 100%;
+  height: calc(100vh - 190px);
+  min-height: 420px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface-muted);
+}
+
+/* Web address not captured yet. */
+.sp-web__url { margin: 0 0 6px; font: 12.5px/1.45 var(--font-mono, ui-monospace, monospace); color: var(--text-3); overflow-wrap: anywhere; }
+.sp-web__note { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: var(--text-2); }
+.sp-capture {
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-control);
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-capture:disabled { opacity: 0.65; cursor: progress; }
+.sp-capture:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The review card's source drawer: its badge and turns open the peek. */
+.rev-source__ref.sp-chip { margin-left: auto; }
+.rev-turn.is-peekable { cursor: pointer; }
+.rev-turn.is-peekable:hover { border-color: var(--accent); }
+.card-ref__peek { margin-left: auto; }

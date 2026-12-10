@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "note": "Provisional, display only (agora 2026-10-26, D21): each concept's home domain, one of the eight radar axes of learning-axes.json, and optional linked domains. MS&E435 homes come from the MS&E435 session's links.json (25/10); CS336 and the Reiner Pope calculations were placed by the Apprendre session. The Tutor's tree replaces this file once it owns the domains.",
+  "concepts": {
+    "tokenization": {
+      "home": "architectures"
+    },
+    "matmul-flops": {
+      "home": "ml-systems"
+    },
+    "training-flops-6nd": {
+      "home": "architectures",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "adam-optimizer": {
+      "home": "architectures",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "training-memory": {
+      "home": "ml-systems",
+      "linked": [
+        "architectures"
+      ]
+    },
+    "memory-reduction": {
+      "home": "ml-systems"
+    },
+    "arithmetic-intensity": {
+      "home": "ml-systems"
+    },
+    "mfu-roofline": {
+      "home": "ml-systems"
+    },
+    "normalization": {
+      "home": "architectures"
+    },
+    "gated-ffn": {
+      "home": "architectures"
+    },
+    "training-stability": {
+      "home": "architectures"
+    },
+    "attention-alternatives": {
+      "home": "architectures"
+    },
+    "mixture-of-experts": {
+      "home": "architectures",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "rotary-position": {
+      "home": "architectures"
+    },
+    "kv-cache-heads": {
+      "home": "architectures",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "moe-load-balancing": {
+      "home": "architectures"
+    },
+    "rappels-cs336": {
+      "home": "ml-systems"
+    },
+    "pas-de-decodage": {
+      "home": "ml-systems"
+    },
+    "economie-du-batch": {
+      "home": "ml-systems",
+      "linked": [
+        "hardware-economics"
+      ]
+    },
+    "moe-parallelisme": {
+      "home": "ml-systems",
+      "linked": [
+        "architectures"
+      ]
+    },
+    "entrainement-inference": {
+      "home": "ml-systems",
+      "linked": [
+        "hardware-economics"
+      ]
+    },
+    "detective": {
+      "home": "hardware-economics",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "ms-e435-value-triangle": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-layer-margins": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-capex-cycle": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-training-vs-inference-fleet": {
+      "home": "hardware-economics",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "ms-e435-consumer-arpu": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-chip-customer-concentration": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-digital-labor": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-energy-first-siting": {
+      "home": "hardware-economics",
+      "linked": [
+        "systems-design"
+      ]
+    },
+    "ms-e435-capex-building-power": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-capex-it-gpu": {
+      "home": "hardware-economics",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "ms-e435-gpu-useful-life": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-rental-revenue-payback": {
+      "home": "hardware-economics"
+    },
+    "ms-e435-inference-cogs": {
+      "home": "hardware-economics",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "ms-e435-open-closed-gap": {
+      "home": "hardware-economics",
+      "linked": [
+        "post-training"
+      ]
+    },
+    "ms-e435-prefill-decode": {
+      "home": "ml-systems",
+      "linked": [
+        "hardware-economics"
+      ]
+    },
+    "ms-e435-cost-per-token": {
+      "home": "ml-systems",
+      "linked": [
+        "hardware-economics"
+      ]
+    },
+    "ms-e435-multi-cloud-fungibility": {
+      "home": "systems-design",
+      "linked": [
+        "ml-systems"
+      ]
+    },
+    "ms-e435-rent-vs-own": {
+      "home": "hardware-economics",
+      "linked": [
+        "systems-design"
+      ]
+    },
+    "ms-e435-agentic-infra": {
+      "home": "harness",
+      "linked": [
+        "systems-design"
+      ]
+    },
+    "ms-e435-long-running-agents": {
+      "home": "systems-design",
+      "linked": [
+        "harness"
+      ]
+    },
+    "ms-e435-token-gateway": {
+      "home": "systems-design",
+      "linked": [
+        "harness",
+        "hardware-economics"
+      ]
+    },
+    "ms-e435-agent-sandbox": {
+      "home": "harness",
+      "linked": [
+        "systems-design",
+        "post-training"
+      ]
+    },
+    "ms-e435-block-economy": {
+      "home": "harness",
+      "linked": [
+        "code"
+      ]
+    },
+    "ms-e435-usage-pricing": {
+      "home": "hardware-economics",
+      "linked": [
+        "systems-design"
+      ]
+    },
+    "ms-e435-pre-vs-post-training": {
+      "home": "architectures",
+      "linked": [
+        "post-training"
+      ]
+    },
+    "ms-e435-post-training-compute-share": {
+      "home": "post-training",
+      "linked": [
+        "hardware-economics",
+        "architectures"
+      ]
+    },
+    "ms-e435-rlvr-verifiable-code": {
+      "home": "post-training",
+      "linked": [
+        "code",
+        "evals"
+      ]
+    },
+    "ms-e435-evals-roadmap": {
+      "home": "evals",
+      "linked": [
+        "post-training"
+      ]
+    },
+    "ms-e435-enterprise-specialization": {
+      "home": "post-training",
+      "linked": [
+        "harness",
+        "evals"
+      ]
+    },
+    "ms-e435-continual-learning": {
+      "home": "post-training",
+      "linked": [
+        "harness"
+      ]
+    },
+    "k8s-vm-node-pod-container": {
+      "home": "systems-design",
+      "linked": [
+        "hardware-economics"
+      ]
+    },
+    "k8s-ephemeral-vs-durable-storage": {
+      "home": "systems-design"
+    },
+    "k8s-requests-limits-allocatable": {
+      "home": "systems-design",
+      "linked": [
+        "hardware-economics"
+      ]
+    }
+  }
+}

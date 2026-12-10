@@ -1,0 +1,27 @@
+{
+  "id": "synthetic-retry-request",
+  "title": "Synthetic example: a repeated request",
+  "kind": "note",
+  "url": "https://example.org/synthetic-retry-request",
+  "author": "Synthetic author",
+  "date": "2026-01-02",
+  "added": "2026-01-03",
+  "synthetic": true,
+  "homeTopicId": "idempotent-retries",
+  "current": "0b92951cb0cc730045d0e736f3ba2c04b4f9b844b907a00ec01eed04546dd480",
+  "versions": [
+    {
+      "sha256": "379de3cbce1a0fa5af5598e1f290cb05f2c3d94cd006935362b036f796a12dde",
+      "file": "versions/379de3cbce1a0fa5af5598e1f290cb05f2c3d94cd006935362b036f796a12dde.md",
+      "added": "2026-01-02T10:00:00Z",
+      "supersedes": null
+    },
+    {
+      "sha256": "0b92951cb0cc730045d0e736f3ba2c04b4f9b844b907a00ec01eed04546dd480",
+      "file": "versions/0b92951cb0cc730045d0e736f3ba2c04b4f9b844b907a00ec01eed04546dd480.md",
+      "added": "2026-01-03T10:00:00Z",
+      "supersedes": "379de3cbce1a0fa5af5598e1f290cb05f2c3d94cd006935362b036f796a12dde"
+    }
+  ],
+  "page_artifact": "synthetic-retry-source-page"
+}

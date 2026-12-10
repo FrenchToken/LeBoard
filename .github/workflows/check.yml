@@ -1,0 +1,21 @@
+name: Local-first checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/check-release-files.mjs
+      - name: Scan checked-out sources for secrets
+        run: >-
+          docker run --rm --volume "$GITHUB_WORKSPACE:/src:ro" --workdir /src
+          ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          dir . --redact=100 --ignore-gitleaks-allow --no-banner
+      - run: npm ci
+      - run: npm run build
+      - run: node --import tsx --test tests/new-user-defaults.test.ts tests/managed-engine.test.ts

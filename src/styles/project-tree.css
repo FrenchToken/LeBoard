@@ -1,0 +1,123 @@
+/* #458: projects as pages inside pages. The three-line brief (Pourquoi / Maintenant / Vue d'ensemble), the sub-project
+   tree (Notion sub-pages: each child's goal, its short rail with today, NOW, its folded references, its own children),
+   the breadcrumb with Back, and « Lié depuis » (Obsidian's backlinks). Square, tone bands, no colour carries a state
+   (design direction 2); nothing under 14 px. The tree keeps the section's left edge. */
+
+/* ── The brief ── */
+.pb{display:grid;gap:10px;max-width:744px;box-sizing:border-box;margin:18px -16px 26px;padding:16px;background:var(--lane);border-radius:var(--r-control)}
+.pb__row{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr) 30px;gap:4px 16px;align-items:baseline}
+.pb__edit{grid-column:3;align-self:start;margin:-3px 0 0}
+.pb__v--now{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.pb__nowtext{margin:0;min-width:0}
+.pb__v--now .pl-now__acts{flex:0 0 auto}
+.pb__k{font:500 15px/1.5 var(--font);color:var(--text-3)}
+.pb__v{margin:0;min-width:0;font:400 17px/1.5 var(--font);color:var(--text)}
+.pb__v--stack{display:grid;gap:6px}
+.pb__v--why{display:block;font:500 22px/1.4 var(--font-title);letter-spacing:var(--track-text)}
+.pb__q{font:400 15px/1.5 var(--font);color:var(--text-3)}
+.pb__v--why .pb__q{font-family:var(--font)}
+.pb__hint{font:400 15px/1.5 var(--font);color:var(--text-3)}
+.pb__line{min-width:0}
+.pb__line--rail{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.pb__a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.pb__a:hover{text-decoration-color:currentColor}
+.pb__a--quiet{font-weight:500;color:var(--text-3)}
+.pb__a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@media (max-width:600px){
+  .pb{margin:14px -12px 22px;padding:14px 12px;gap:12px}
+  .pb__row{grid-template-columns:minmax(0,1fr) 30px}
+  .pb__k{grid-column:1}
+  .pb__row>.pb__v{grid-column:1 / -1}
+  .pb__edit{grid-row:1}
+}
+
+/* ── The short rail: where a project stands on its own dates ── */
+.pl-rail{position:relative;display:inline-block;flex:0 0 auto;width:160px;height:14px;vertical-align:middle}
+.pl-rail__line,.pl-rail__past{position:absolute;left:0;top:6px;height:2px;background:var(--line-2)}
+.pl-rail__line{right:0}
+.pl-rail__past{background:var(--text-3)}
+.pl-rail__pt,.pl-rail__end,.pl-rail__today{position:absolute;top:7px;transform:translate(-50%,-50%)}
+.pl-rail__pt{width:8px;height:8px;border-radius:var(--r-full);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--text-3)}
+.pl-rail__pt.is-done{background:var(--text-3);box-shadow:none}
+.pl-rail__pt.is-late{box-shadow:inset 0 0 0 2px var(--text)}
+.pl-rail__end{width:2px;height:10px;background:var(--text-3)}
+.pl-rail__today{width:3px;height:14px;background:var(--text);border-radius:var(--r-hairline)}
+.pl-rail__words{display:inline-flex;flex-wrap:wrap;gap:2px 12px;font:400 15px/1.45 var(--font);color:var(--text-2);min-width:0}
+.pl-rail__late{color:var(--text);font-weight:600}
+.pl-rail__next{color:var(--text-3)}
+
+/* ── The tree ── */
+.pl-subs__item{position:relative}
+.pl-subs .pl-subs__row{position:relative;grid-template-areas:"name counts go" "goal goal go" "state state go" "now now go"}
+.pl-subs__lock{margin-left:8px;vertical-align:-2px;color:var(--text-3)}
+.pl-subs .pl-refs li{border:0}
+.pl-subs__goal{grid-area:goal;min-width:0;font:400 16px/1.45 var(--font);color:var(--text)}
+.pl-subs__state{grid-area:state;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-width:0}
+.pl-subs__refs{padding:0 0 10px}
+.pl-subs__fold{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-left:-6px;padding:0 8px 0 4px;border:0;background:none;font:500 15px var(--font);color:var(--text-2);cursor:pointer;border-radius:var(--r-control)}
+.pl-subs__fold:hover{background:var(--hover);color:var(--text)}
+.pl-subs__fold:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pl-subs__chev{color:var(--text-3);transition:transform var(--d-2) var(--ease)}
+.pl-subs__fold[aria-expanded="true"] .pl-subs__chev{transform:rotate(90deg)}
+.pl-refs{list-style:none;margin:2px 0 4px 22px;padding:0;display:grid;gap:2px}
+.pl-refs li{display:flex;align-items:center;gap:8px;min-height:30px;min-width:0;color:var(--text-3)}
+.pl-refs li svg{flex:0 0 auto}
+.pl-refs__a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 15px/1.4 var(--font);color:var(--text);text-decoration:none}
+.pl-refs__a:hover{text-decoration:underline;text-underline-offset:3px}
+.pl-refs__a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pl-refs__q{flex:0 0 auto;font-size:14px;color:var(--text-3)}
+/* A sub-project's own sub-projects: indented under it, with a guide line (Notion's nested pages). */
+.pl-subs--nested{margin:0 0 8px 22px;padding-left:16px;border-left:1px solid var(--line-2)}
+.pl-subs--nested li:first-child{border-top:0}
+.pl-subs--nested li:last-child{border-bottom:0}
+.pl-subs__item.is-private .pl-subs__name{font-weight:500;color:var(--text-2)}
+@media (max-width:600px){
+  .pl-subs .pl-subs__row{grid-template-areas:"name go" "counts go" "goal go" "state go" "now go"}
+  .pl-subs--nested{margin-left:6px;padding-left:12px}
+}
+
+/* ── The breadcrumb: « Root › Parent › Child », Back at its end ── */
+.pl-crumb__path{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;min-width:0}
+.pl-crumb__step{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.pl-crumb__here{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500}
+.pl-crumb__back{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:30px;padding:0 10px;border:0;background:none;font:500 15px var(--font);color:var(--text-2);cursor:pointer;border-radius:var(--r-control)}
+.pl-crumb__back:hover{background:var(--hover);color:var(--text)}
+.pl-crumb__back:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pl-crumb__back{margin-left:auto}
+nav.pl-crumb{justify-content:space-between}
+.pl-crumb--paged{max-width:712px;margin:18px 0 0}
+
+/* ── « Lié depuis » ── */
+.lf{max-width:712px;margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.lf__h{margin:0 0 8px;font:600 17px/1.3 var(--font)}
+.lf__toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin-left:-6px;padding:0 8px 0 4px;border:0;background:none;font:inherit;color:var(--text);cursor:pointer;border-radius:var(--r-control)}
+.lf__toggle:hover{background:var(--hover)}
+.lf__toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.lf__chev{color:var(--text-3);transition:transform var(--d-2) var(--ease)}
+.lf__toggle[aria-expanded="true"] .lf__chev{transform:rotate(90deg)}
+.lf__n{font:500 14px var(--font);color:var(--text-3)}
+.lf__none{margin:0;font-size:15px;color:var(--text-3)}
+.lf__list{list-style:none;margin:0;padding:0;display:grid}
+.lf__row{display:grid;grid-template-columns:20px minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:4px 12px;min-height:40px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lf__icon{align-self:center;color:var(--text-3)}
+.lf__a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 16px/1.4 var(--font);color:var(--text);text-decoration:none}
+.lf__a:hover{text-decoration:underline;text-underline-offset:3px}
+.lf__a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.lf__why{min-width:0;font-size:15px;color:var(--text-3)}
+@media (max-width:600px){
+  .lf__row{grid-template-columns:20px minmax(0,1fr)}
+  .lf__why{grid-column:2}
+}
+/* In the page reader: under the page's end, on its measure. */
+.lf-page{width:min(760px,100% - 32px);margin:0 auto 56px}
+.lf-page .lf{max-width:none;margin-top:0}
+/* On Accueil the band is the header: the week's goal sits under it, one step smaller than the band's « But ». */
+.ph-home .pl-goal.pl-goal--compact{font-size:20px}
+.pb__v--now .pl-btn{height:32px}
+
+/* #458 round 3: a private project above (« Projet privé », lock), the Show private control, and « + N plus profonds ». */
+.pl-crumb__lock { margin-right: 4px; vertical-align: -1px; }
+.pl-subs__reveal { margin-left: auto; font-size: 14px; font-weight: 500; }
+.pl-subs__deeper { display: inline-block; margin: 2px 0 6px 28px; font-size: 14px; color: var(--text-2); text-decoration: none; }
+.pl-subs__deeper:hover { text-decoration: underline; }
+.lf__a--private { color: var(--text-2); }

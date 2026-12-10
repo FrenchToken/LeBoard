@@ -1,0 +1,181 @@
+/* Today: size and weight carry importance. All four zones share the same neutral ink. */
+.today-zones { font-size: 17px; line-height: 1.6; color: var(--ink); }
+.today-zones .today-zones__inner { width: 100%; max-width: 1240px; margin: 0 auto; padding: 36px 40px 56px; }
+.today-zones__header { margin-bottom: 32px; }
+.today-zones__header h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.today-zones__header p { margin: 0; color: var(--ink-2); font-size: 17px; }
+.today-zones__top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(230px, 1fr); gap: 30px; align-items: start; }
+.today-zone { min-width: 0; }
+.today-zones .today-zone > h2 { margin: 0 0 20px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.today-zone--day { border-left: 1px solid var(--line); padding-left: 24px; }
+.today-zones__day-date { font-weight: 600; margin: 0 0 12px; }
+.today-zones .today-zones__quiet { margin: 8px 0 20px; color: var(--ink-2); font-size: 17px; }
+.today-zones .today-zones__meta { display: block; font-size: 14px; color: var(--ink-2); margin: 12px 0; }
+.today-zones a.today-zones__meta { width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.today-now-card { padding: 0 0 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.today-now-card:last-of-type { border-bottom: 0; margin-bottom: 0; }
+.today-zones .today-now-card__labels { display: flex; flex-direction: column; gap: 2px; margin: 0 0 16px; font-size: 14px; color: var(--ink-2); }
+.today-zones .today-now-card__effort { margin: 16px 0 12px; font-size: 14px; color: var(--ink-2); }
+.today-zones .qcard { padding: 0; margin: 0; border: 0; background: none; box-shadow: none; }
+.today-zones .qcard__stakes { display: none; }
+.today-zones .qcard__recap { display: block; padding: 0; margin: 0 0 14px; border: 0; background: none; font-size: 17px; }
+.today-zones .qcard__recap > div { display: block; }
+.today-zones .qcard__recap dt { display: none; }
+.today-zones .qcard__recap dd { margin: 0 0 4px; color: var(--ink-2); font-size: 17px; }
+.today-zones .qcard :where(p, dt, dd, li, code, figcaption, span, pre, summary, button) { font-size: 17px; }
+.today-zones .qform, .today-zones .qform *, .today-zones .qcard__context *, .today-zones .qcard__lead * { font-size: 17px; }
+.today-zones .qcard__ask, .today-zones .qcard__ask *, .today-zones .qcard__plain, .today-zones .qcard__plain * { font-size: 20px; font-weight: 600; line-height: 1.35; }
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qcard__ask,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qcard__ask *,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qcard__plain,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qcard__plain *,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qpart:first-of-type .qpart__ask,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qpart:first-of-type .qpart__ask *,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qpart:first-of-type .qpart__heading,
+.today-zones .today-now-card:nth-child(1 of .today-now-card:not(.is-private)) .qpart:first-of-type .qpart__heading * { font-size: 24px; font-weight: 600; line-height: 1.35; }
+.today-zones .qpart { min-width: 0; padding: 20px 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); }
+.today-zones .qpart__heading { font-size: 20px; font-weight: 600; line-height: 1.35; }
+.today-zones .qopts { display: flex; flex-wrap: wrap; gap: 8px; background: transparent; border-radius: var(--r-square); overflow: visible; }
+/* The base list is a column: a flex basis would set each option's height, so options fit their content. */
+.today-zones .qopts__item { flex: 0 0 auto; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-control); background: transparent; color: var(--ink); box-shadow: none; transition: background var(--d-1) var(--ease), border-color var(--d-1) var(--ease), color var(--d-1) var(--ease); }
+.today-zones .qopts__item:hover { background: var(--hover); border-color: var(--line-strong); }
+.today-zones .qopts__item.is-checked, .today-zones .qopts__item[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); box-shadow: none; }
+.today-zones .qopts__item::before { display: none; }
+.today-zones .qopts__label { color: var(--ink); font-weight: 600; }
+.today-zones .qopts__line, .today-zones .qopts__line--cost { color: var(--ink-2); }
+/* attention.css makes part consequences and recommendations 13 px; Today keeps every text at 14 px or more. */
+.today-zones .qpart .qopts__line, .today-zones .qpart .qopts__rec, .today-zones .qparts .kbd { font-size: 14px; }
+.today-zones .qform__bar { margin-top: 16px; }
+.today-zones .qform .qform__close, .today-zones .qform .qform__close *, .today-zones .qform .qform__keys * { font-size: 14px; color: var(--ink-2); }
+.today-zones .qform__send { background: var(--ink); color: var(--surface); border-color: var(--ink); box-shadow: none; }
+.today-zones .qform__text { min-height: 64px; }
+.today-zones .today-zones__more { display: inline-block; margin: 0 0 20px; font-size: 17px; }
+.today-zone--changes { margin-top: 36px; }
+.today-zones__changes, .today-zones__calendar { list-style: none; margin: 0; padding: 0; }
+.today-zones__changes li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.today-zones__calendar li { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.today-zones__changes time, .today-zones__calendar time { color: var(--ink-2); font-size: 14px; }
+.today-zones a { color: inherit; }
+.today-zones__changes a, .today-zones__calendar a { font-size: 17px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.today-zone--done { margin-top: 36px; padding: 20px 0; border-top: 1px solid var(--line); }
+.today-zone--done > summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.today-zone--done > summary span { margin-left: 8px; }
+.today-zones__footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.today-zones__footer .mainagents-line, .today-zones__footer .mainagents-line * { font-size: 14px; color: var(--ink-2); }
+.today-zones__footer .mainagents-line { margin: 0; }
+.today-zones__footer .mainagents-line__dot { display: none; }
+.today-zones__footer .mainagents__unread { background: none; box-shadow: none; }
+@media (max-width: 900px) {
+  .today-zones .today-zones__inner { padding: 28px 24px 48px; }
+  .today-zones__top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .today-zone--day { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
+}
+@media (max-width: 480px) {
+  .today-zones .today-zones__inner { padding: 24px 16px 40px; }
+  .today-zones .qopts { flex-direction: column; }
+  .today-zones .qopts__item { width: 100%; }
+  .today-zones .qform__bar { flex-wrap: wrap; }
+  .today-zones__changes li { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+}
+
+.today-zones .qform .qform__send:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--surface); box-shadow: none; }
+
+/* The page uses the shared system. These rules own only Today, Focus and the review layout. */
+.today-zones .today-zones__inner { max-width: none; padding: 0 28px 56px; }
+.today-zones__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 -28px 24px; padding: 18px 24px; border-bottom: var(--pane-line); }
+.today-zones__header h1 { font-size: 26px; letter-spacing: var(--track-display); }
+.today-zones__header p { font-size: var(--fs-cap); color: var(--text-3); }
+.today-zones__header .system-segmented { flex-shrink: 0; }
+.today-zones__top { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; }
+.today-zones .today-zone > h2 { font-size: var(--fs-call); font-weight: 600; color: var(--text); margin-bottom: 14px; }
+.today-zones .today-now-card { border: 0; background: transparent; border-radius: 0; box-shadow: none; padding: 0; margin: 0 0 18px; }
+.today-zones .today-now-card.is-private { border-color: var(--line-2); }
+.today-zones .today-now-card__labels { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; color: var(--text-3); }
+.today-zones .qform__send { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.today-zones .qform .qform__send:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); filter: brightness(1.12); }
+.today-zones .qopts__item.is-checked { background: var(--accent-soft); border-color: var(--accent); }
+.today-zones__calendar li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; border-bottom: 0; padding: 10px 0; }
+.today-next-step { color: var(--accent) !important; font-size: var(--fs-body); }
+.today-layout--column .today-zones__top { grid-template-columns: minmax(0, 1fr); }
+.today-layout--column .today-zones__inner > :not(.today-zones__header) { max-width: 760px; margin-left: auto; margin-right: auto; }
+.today-layout--column .today-zone--day { border-left: 0; border-top: var(--pane-line); padding: 24px 0 0; }
+.today-zones .focus-scope { --fb-font: var(--font); --fb-display: var(--font-display); --fb-r-lg: var(--r-lg); --fb-r-md: var(--r-md); --fb-r-sm: var(--r-sm); --fb-surface: var(--surface); --fb-text: var(--text); --fb-text-2: var(--text-2); --fb-text-3: var(--text-3); --fb-line: var(--line); --fb-line-2: var(--line-2); --fb-accent: var(--accent); --fb-accent-ink: var(--accent); --fb-on-accent: var(--on-accent); --fb-accent-soft: var(--accent-soft); }
+.night-review { border: 0; border-radius: 0; background: transparent; box-shadow: none; margin: 0; overflow: visible; }
+.night-review__head { padding: 0; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.night-review h2 { color: var(--accent); font-size: var(--fs-call); font-weight: 600; margin: 0 0 8px; }
+.night-review__head p { margin: 0 0 6px; }
+.night-review__head p:first-of-type { font-size: var(--fs-title); font-weight: 600; letter-spacing: var(--track-display); }
+.night-review .night-review__meta { font-size: var(--fs-cap); font-weight: 400; color: var(--text-3); }
+.night-review__track { display: flex; gap: 4px; margin: 16px 22px; }
+.night-review__track span { height: 3px; flex: 1; background: var(--line); }
+.night-review__track .is-draft { background: var(--accent); }
+.night-review__track .is-saved { background: var(--text); }
+.night-review__item { min-width: 0; border: 0; border-top: 1px solid var(--line); padding: 16px 22px; margin: 0; }
+.night-review__item legend { float: left; width: 54%; padding: 4px 16px 0 32px; position: relative; font-size: var(--fs-body); line-height: 1.45; }
+.night-review__item legend > span { position: absolute; left: 0; color: var(--text-3); font-size: var(--fs-cap); }
+.night-review__answer, .night-review__result { margin-left: 54%; }
+.night-review__answer { display: flex; align-items: start; justify-content: end; flex-wrap: wrap; gap: 8px; }
+.night-review__options { display: flex; flex-wrap: wrap; gap: 6px; }
+.night-review__answer button, .night-review__field input, .night-review__field textarea { border: 1px solid var(--line-2); border-radius: var(--r-control); color: var(--text); background: transparent; padding: 8px 12px; font: inherit; font-size: var(--fs-call); transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease), border-color var(--d-1) var(--ease); }
+.night-review__answer button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.night-review__field { min-width: 0; flex: 1; }
+.night-review__field input, .night-review__field textarea { width: 100%; min-width: 80px; resize: vertical; }
+.night-review__answer .night-review__skip { border-color: transparent; color: var(--text-3); font-size: var(--fs-cap); }
+.night-review__result { font-size: var(--fs-call); overflow-wrap: anywhere; }
+.night-review__result p, .night-review__line { margin: 4px 0; }
+.night-review__nav, .night-review__send { padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); font-size: var(--fs-cap); flex-wrap: wrap; }
+.night-review__send { justify-content: end; }
+.night-review__send p { margin: 0; }
+/* #467: under each question, quiet and always visible: where it comes from, and its concept. The question stays the loudest line. */
+.night-review__from { display: block; margin-top: 8px; color: var(--text-3); font-size: var(--fs-cap); line-height: 1.45; overflow-wrap: anywhere; }
+.night-review__from a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.night-review__from a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.night-review__from .night-review__concept { text-decoration: none; border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 0 8px; white-space: nowrap; }
+.night-review__from .night-review__concept:hover { border-color: var(--accent); }
+.night-review .night-review__meta a, .night-review--done a { color: var(--accent); text-decoration: none; }
+.night-review .night-review__meta a:hover, .night-review--done a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.night-review--notice { padding: 18px 22px; }
+.night-review--notice p { margin: 0; font-size: var(--fs-call); }
+.evening-review { padding-bottom: 8px; }
+.evening-review__causes { list-style: none; margin: 4px -22px 0; padding: 0; }
+.evening-review__causes li + li { border-top: 1px solid var(--line); }
+.evening-review__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 12px 22px; color: var(--text); text-decoration: none; min-height: 44px; transition: background var(--d-1) var(--ease); }
+a.evening-review__row:hover { background: var(--hover); }
+a.evening-review__row:hover .evening-review__line { text-decoration: underline; text-underline-offset: 3px; }
+.evening-review__line { grid-column: 1; font-size: var(--fs-body); line-height: 1.45; }
+.evening-review__meta { grid-column: 1; font-size: var(--fs-cap); color: var(--text-3); margin-top: 2px; }
+.evening-review__go { grid-column: 2; grid-row: 1 / span 2; color: var(--text-3); }
+.night-review--notice .evening-review__quiet { color: var(--text-2); font-size: var(--fs-body); }
+@media (max-width: 1100px) {
+  .today-zones__header { align-items: start; flex-direction: column; }
+  .today-zones__top { grid-template-columns: minmax(0, 1fr); }
+  .today-zone--day { border-left: 0; border-top: var(--pane-line); padding: 24px 0 0; }
+}
+@media (max-width: 760px) {
+  .today-zones .today-zones__inner { padding: 0 16px 48px; }
+  .today-zones__header { margin: 0 -16px 20px; padding: 16px; gap: 12px; }
+  .today-zones__header .system-segmented { max-width: 100%; }
+  .today-zones__header .system-segmented button { padding: 8px; }
+  .today-zones .today-now-card { padding: 18px 16px; }
+  .night-review__head { flex-direction: column; align-items: start; padding: 16px 16px 0; }
+  .night-review__track { margin: 14px 16px; }
+  .night-review__item { padding: 14px 16px; }
+  .night-review__item legend { float: none; width: auto; padding: 8px 0 0 28px; }
+  .night-review__answer, .night-review__result { margin: 12px 0 0 28px; justify-content: start; }
+  .night-review__send, .night-review__nav { padding: 14px 16px; }
+}
+.today-next { margin: 28px 0; }
+.today-next h3 { margin: 0 0 10px; font-size: var(--fs-call); font-weight: 600; }
+.today-next h3 span { margin-left: 8px; color: var(--text-3); font-weight: 400; }
+.today-next__row { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: var(--r-control); padding: 14px 0; background: none; color: var(--text); text-align: left; font: inherit; font-size: var(--fs-body); transition: background var(--d-1) var(--ease); }
+.today-next__row:hover { background: var(--hover); }
+.today-zones.today-layout--column .today-zones__top { grid-template-columns: minmax(0, 1fr); }
+:root[data-theme] .today-zones .focus-scope { --fb-surface: var(--surface); --fb-text: var(--text); --fb-text-2: var(--text-2); --fb-text-3: var(--text-3); --fb-line: var(--line); --fb-line-2: var(--line-2); --fb-accent: var(--accent); --fb-accent-ink: var(--accent); --fb-accent-soft: var(--accent-soft); }
+/* #344: the now line can pass under the total (a phone at night); the total keeps its own ground. */
+[data-strip-selected] { background: var(--hover); box-shadow: inset 2px 0 0 var(--text-2); }
+
+/* #398 (third Sol pass): the floating assistant button (48 px, 20 px from the right edge) covered 6×36 px of the
+   Learning tile's Start at 1440 px. Today's right gutter keeps its corner clear, as the document reader does. */
+@media (min-width: 761px) {
+  :root:has(.cbubble) .today-zones .today-zones__inner { padding-right: 76px; }
+}

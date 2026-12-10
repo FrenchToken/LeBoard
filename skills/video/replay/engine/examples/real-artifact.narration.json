@@ -1,0 +1,52 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "light",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "Read the real tool payload",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, inspect an illustrative tool call for the command that prints a greeting. The provider item and tool pairing have different identifiers. The adjacent row shows fields from a sample database schema."
+      ]
+    },
+    {
+      "id": "name",
+      "chapter": "Keep the canonical tool name",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The {change1}name becomes the tool name in the row. The tool pairing identifier stays the same. The outer provider item identifier is a separate value."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "input",
+      "chapter": "Decode the arguments",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Next, {change2}decode the argument string into structured input. The command text stays unchanged. The table shows a projection of the payload, not evidence that a live insert happened."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: identity links the evidence",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. The call identifier links provider evidence and our storage. The command name and decoded input survive normalization. Reading the payload beside the row makes those links inspectable."
+      ]
+    }
+  ]
+}

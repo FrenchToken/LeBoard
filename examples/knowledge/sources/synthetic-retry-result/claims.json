@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "claimId": "keep-key",
+      "quote": "Store a stable request key with the result.",
+      "sha256": "cdcdd210d97ecbe8f1604c907930ab544e2d92ac30a61af65a10f45b096f4d93",
+      "locator": {
+        "kind": "paragraph",
+        "value": "Stored result"
+      },
+      "speaker": "Synthetic author",
+      "statedAt": "2026-01-03"
+    }
+  ],
+  "notes": []
+}

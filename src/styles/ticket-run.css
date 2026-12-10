@@ -1,0 +1,573 @@
+/* Unified Ticket Agent Runner (RunTicketSheet, TicketRunStrip, and quick run controls). */
+
+.trun-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trun-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trun-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trun-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trun-spec-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trun-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--text-2);
+}
+
+.trun-pill--ok {
+  border-color: color-mix(in srgb, var(--live) 35%, var(--line));
+  background: color-mix(in srgb, var(--live-soft) 70%, transparent);
+  color: var(--live-ink);
+}
+
+.trun-pill--warn {
+  border-color: color-mix(in srgb, var(--signal) 35%, var(--line));
+  background: color-mix(in srgb, var(--signal-soft, var(--accent-soft)) 65%, transparent);
+  color: var(--signal-ink);
+}
+
+.trun-pill--accent {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.trun-link-btn {
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  border-radius: var(--r-control);
+  font: 500 12.5px var(--font);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.trun-link-btn:hover {
+  background: var(--accent-soft);
+}
+
+.trun-spec {
+  width: 100%;
+  min-height: 92px;
+  max-height: 220px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 14px/1.5 var(--font);
+}
+
+.trun-spec:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* Quick @tag chips */
+.trun-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trun-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: 500 13px var(--font);
+  cursor: pointer;
+  transition: border-color var(--d-1) var(--ease), background var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+
+.trun-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--hover);
+  color: var(--text);
+}
+
+.trun-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.trun-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mode tabs (New agent vs Existing agent) */
+.trun-tabs {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-control);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+}
+
+.trun-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: calc(var(--r-control) - 2px);
+  background: transparent;
+  color: var(--text-2);
+  font: 500 13.5px var(--font);
+  cursor: pointer;
+}
+
+.trun-tab:hover {
+  color: var(--text);
+}
+
+.trun-tab.is-active {
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+
+/* New agent config card */
+.trun-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface-muted);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trun-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .trun-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trun-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trun-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.trun-select,
+.trun-input {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 13.5px var(--font);
+}
+
+.trun-select:focus,
+.trun-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.trun-exec-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .trun-exec-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trun-exec-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.trun-exec-card:hover {
+  border-color: var(--line-strong);
+}
+
+.trun-exec-card.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.trun-exec-card__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trun-exec-card__hint {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* Searchable existing agent list */
+.trun-list {
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+.trun-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-3);
+  padding: 6px 4px 2px;
+}
+
+.trun-agent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 13.5px var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.trun-agent-row:hover {
+  background: var(--hover);
+}
+
+.trun-agent-row.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.trun-agent-row__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.trun-agent-row__name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trun-agent-row__meta {
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+  flex: none;
+}
+
+.trun-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  flex: none;
+}
+
+.trun-dot.is-live {
+  background: var(--live);
+}
+
+.trun-dot.is-wait {
+  background: var(--signal);
+}
+
+.trun-empty {
+  font-size: 13px;
+  color: var(--text-3);
+  padding: 8px 4px;
+  margin: 0;
+}
+
+.trun-offline {
+  font-size: 12.5px;
+  color: var(--text-3);
+  padding: 8px 10px;
+  border-radius: var(--r-control);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+}
+
+/* Schedule custom date input */
+.trun-date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.trun-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--r-control);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  color: var(--danger-ink, #dc2626);
+  font-size: 13px;
+}
+
+/* Compact split/run buttons on Kickoff, Work cards, and WorkItemPage */
+.kickoff-split {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--r-control);
+  overflow: hidden;
+}
+
+.kickoff-split .kickoff-btn-promote {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.kickoff-btn-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-left: 0;
+  border-radius: 0 var(--r-control) var(--r-control) 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 13px var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease);
+}
+
+.kickoff-btn-run:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.kickoff-btn-run:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Run button on WorkItemPage top bar */
+.doc-run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--r-control);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 13.5px var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.doc-run-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Active / scheduled run strip inside WorkItemPage */
+.trun-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.trun-strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  font-size: 13.5px;
+}
+
+.trun-strip-row__info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.trun-strip-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Subtle run badge on Work cards */
+.wp-card__run-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wp-card__run-badge.is-scheduled {
+  background: color-mix(in srgb, var(--signal-soft, var(--accent-soft)) 70%, transparent);
+  color: var(--signal-ink, var(--accent));
+}
+
+/* Inline Run selector inside WorkSquare NewPopover */
+.wsq-run-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-control);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wsq-run-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.wsq-run-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font: 500 12.5px var(--font);
+  cursor: pointer;
+}
+
+.wsq-run-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.wsq-run-chip.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wsq-run-date {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  font: 400 12.5px var(--font);
+}
+
+@media (max-width: 600px) {
+  .trun-chip,
+  .trun-tab,
+  .trun-select,
+  .trun-input,
+  .trun-spec {
+    font-size: 16px;
+    min-height: 40px;
+  }
+}

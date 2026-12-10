@@ -1,0 +1,114 @@
+/* Board flow figure: the board's palette and fonts, no page around it, no inner scrollbar. */
+
+:root {
+  color-scheme: light;
+  --bg: transparent; --card: #ffffff; --soft: #f1efea; --ink: #1d1b18; --ink-2: #57534c; --ink-3: #6b665e; --line: rgba(60, 48, 30, .17);
+  --on: #4c6ef5; --on-soft: rgba(76, 110, 245, .12); --down: #b4372a; --down-soft: rgba(180, 55, 42, .1); --changed: rgba(214, 160, 40, .2);
+  --node: #8a857c;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "New York", ui-serif, "Iowan Old Style", Charter, "Source Serif 4", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --card: #232220; --soft: #2b2a27; --ink: #f0ede6; --ink-2: #c9c4bb; --ink-3: #a9a49b; --line: rgba(255, 245, 230, .16);
+  --on: #8199ff; --on-soft: rgba(129, 153, 255, .18); --down: #f08a7e; --down-soft: rgba(240, 138, 126, .14); --changed: rgba(226, 178, 92, .22);
+  --node: #8f8a80;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font-sans); }
+/* No inner scrollbar, unless the figure is taller than its declared maxHeight. */
+html { overflow: hidden; }
+html.flow-clamped { overflow-y: auto; }
+.flow { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; }
+
+/* Map */
+.flow__mapbox { width: 100%; }
+/* Sized by its width only: a height tied to the frame would feed back into the frame's own height. */
+.flow__map { display: block; width: 100%; height: auto; }
+.flow-node__box { fill: var(--card); stroke: var(--node); stroke-width: 1.5; }
+.flow-node[data-color="blue"] { --node: #4a7bd0; }
+.flow-node[data-color="green"] { --node: #2f8f5f; }
+.flow-node[data-color="teal"] { --node: #23898a; }
+.flow-node[data-color="orange"] { --node: #c7742a; }
+.flow-node[data-color="yellow"] { --node: #b8961f; }
+.flow-node[data-color="red"] { --node: #c0463a; }
+.flow-node[data-color="pink"] { --node: #c05487; }
+.flow-node[data-color="purple"] { --node: #7d5bc4; }
+.flow-node[data-color="gray"], .flow-node[data-color="grey"] { --node: #8a857c; }
+.flow-node__title { fill: var(--ink); font: 600 13.5px var(--font-sans); }
+.flow-node__line { fill: var(--ink-3); font: 11.5px var(--font-mono); }
+.flow-node__down { fill: var(--down); font: 700 10px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; visibility: hidden; }
+.flow-node.is-on .flow-node__box { fill: var(--on-soft); stroke: var(--on); stroke-width: 2.5; }
+.flow-node.is-down .flow-node__box { fill: var(--down-soft); stroke: var(--down); stroke-dasharray: 6 4; stroke-width: 2; }
+.flow-node.is-down .flow-node__down { visibility: visible; }
+
+.flow-edge__line { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.flow-arrow { fill: var(--ink-3); }
+.flow-arrow-on { fill: var(--on); }
+.flow-edge__label { fill: var(--ink-3); font: 11.5px var(--font-sans); }
+.flow-edge__token { fill: var(--on); font: 600 11px var(--font-mono); }
+.flow-edge.is-on .flow-edge__line { stroke: var(--on); stroke-width: 2.5; }
+.flow-edge.is-on .flow-edge__label { fill: var(--ink); font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-node__box, .flow-edge__line { transition: fill .2s, stroke .2s, stroke-width .2s; }
+}
+
+/* Controls */
+.flow__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow__btn { min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 500 13px var(--font-sans); cursor: pointer; }
+.flow__btn:hover:not(:disabled) { border-color: var(--ink-3); }
+.flow__btn:disabled { opacity: .45; cursor: default; }
+.flow__btn--play { background: var(--ink); border-color: var(--ink); color: var(--card); min-width: 84px; }
+.flow__btn:focus-visible, .flow__dot:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+.flow__count { margin-left: 6px; color: var(--ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.flow__dots { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.flow__dot { width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink-3); font: 500 11.5px var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; }
+.flow__dot.is-done { border-color: var(--ink-3); color: var(--ink-2); }
+.flow__dot.is-current { background: var(--on); border-color: var(--on); color: #fff; }
+
+/* Caption and state */
+.flow__step { display: flex; flex-direction: column; gap: 4px; min-height: 1px; }
+.flow__title { margin: 0; font: 500 17px/1.3 var(--font-serif); }
+.flow__path { margin: 0; color: var(--ink-2); font: 12.5px/1.45 var(--font-mono); overflow-wrap: anywhere; }
+.flow__text { margin: 0; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; }
+.flow__ref { margin: 0; color: var(--ink-3); font-size: 12px; overflow-wrap: anywhere; }
+/* Inline code and bold from the step text: text only, never HTML. */
+.flow-code { padding: .08em .36em; border-radius: 5px; background: var(--soft); font: .88em/1.4 var(--font-mono); white-space: pre-wrap; overflow-wrap: break-word; }
+.flow__text strong, .flow__ref strong, .flow__title strong { font-weight: 650; }
+
+/*
+ * State tables: each takes room in proportion to its columns, so narrow
+ * tables share a row and a wide one gets a row of its own. Cells never break
+ * inside an identifier; only prose values wrap. A table still wider than its
+ * place scrolls sideways, with soft edges showing there is more.
+ */
+.flow__state { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.flow__state-title { flex: 1 1 100%; margin: 0; color: var(--ink-3); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.flow-table {
+  flex: 1 1 calc(var(--cols, 3) * 8.5rem); min-width: min(100%, 14rem); max-width: 100%;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+}
+.flow-table--wide { flex-basis: 100%; }
+.flow-table__title { margin: 0 0 6px; color: var(--ink-2); font-size: 12px; font-weight: 600; overflow-wrap: break-word; }
+.flow-table__empty { margin: 0; color: var(--ink-3); font-size: 12.5px; font-style: italic; }
+.flow-table__scroll {
+  overflow-x: auto; overscroll-behavior-x: contain; border-radius: 6px;
+  background:
+    linear-gradient(to right, var(--card) 40%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .16), transparent) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .16), transparent) right center / 10px 100% no-repeat scroll;
+}
+.flow-table__scroll:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+.flow-table table { width: max-content; min-width: 100%; border-collapse: collapse; font: 12px/1.45 var(--font-mono); }
+.flow-table th, .flow-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.flow-table td.is-prose { white-space: normal; font-family: var(--font-sans); font-size: 12.5px; }
+.flow-prose { display: block; min-width: 18ch; max-width: 42ch; overflow-wrap: break-word; }
+.flow-table th { color: var(--ink-3); font-weight: 600; }
+.flow-table tr:last-child td { border-bottom: 0; }
+.flow-table tr.is-changed td, .flow-table td.is-changed { background: var(--changed); }
+.flow-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flow__problem { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--down-soft); color: var(--ink); font-size: 13.5px; }

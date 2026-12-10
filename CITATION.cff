@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use LeBoard in your work, please cite this software."
+title: "LeBoard"
+type: software
+authors:
+  - name: "FrenchToken"
+repository-code: "https://github.com/FrenchToken/LeBoard"
+license: MIT

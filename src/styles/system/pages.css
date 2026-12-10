@@ -1,0 +1,126 @@
+/* #152: every page takes the Work page's anatomy where it applies. Layout and behaviour stay in each page's own
+   stylesheet; this file only aligns titles, filters, rows and depth with the shared parts in components.css.
+   Rules start with :root because page stylesheets load later, with their view. */
+
+/* 1. Page titles: serif, 32 px (30 px on a phone), one meta line under them. */
+/* Usage lists shrink with the reader. Long labels wrap; only table frames scroll sideways. */
+:root .stats__inner, :root .fusage, :root .fusage__cols > div { min-width: 0; }
+:root .fusage__head { flex-wrap: wrap; }
+:root .fusage__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root .fusage__list li { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+:root .fusage__list li :is(span, a) { min-width: 0; max-width: none; white-space: normal; overflow-wrap: anywhere; }
+:root .fusage__list li b { float: none; white-space: nowrap; }
+@media (max-width: 760px) { :root .fusage__cols { grid-template-columns: minmax(0, 1fr); } }
+
+:root :is(.today-zones__header h1, .inbox-toolbar h1, .alibrary__top h1, .wg-title, .cal__title, .acanvas__header h1, .ph-title, .apage__title) {
+  font: 500 var(--fs-page)/1.1 var(--font-title); letter-spacing: -.01em; color: var(--text);
+}
+:root :is(.notes-list__head, .notes-list__title, .crail__title, .ap__title) { font-family: var(--font-title); font-weight: 500; letter-spacing: -.01em; }
+:root .notes-list__head { font-size: 26px; }
+:root .crail__title { font-size: 26px; }
+:root .ap__title { font-size: 26px; color: var(--text); }
+:root .cal__title { font-size: 28px; }
+:root :is(.today-zones__header p, .inbox-toolbar__title > span, .wg-sub) { margin-top: 8px; color: var(--text-3); font-size: 15px; }
+:root .matin__date { font-family: var(--font-title); letter-spacing: -.015em; }
+
+/* 2. Headers: no hairline under the title band; Work's padding. */
+:root .today-zones__header { border-bottom: 0; padding: 22px var(--page-x) 12px; margin: 0 calc(-1 * var(--page-x)) 16px; }
+:root .inbox-toolbar { border-bottom: 0; padding: 22px var(--page-x) 8px; row-gap: 14px; }
+:root .wg-head { padding: 22px var(--page-x) 6px; }
+
+/* 3. Tabs that filter read as chips (Inbox states, Workflows status); tabs that switch a view read as a segmented control. */
+:root .inbox-toolbar__tabs { gap: 6px; padding: 2px; }
+:root .inbox-toolbar__tabs > button { padding: 5px 10px; border: 1px solid transparent; border-radius: var(--r-control); font-size: 15px; color: var(--text-2); }
+:root .inbox-toolbar__tabs > button:hover { background: var(--hover); }
+:root .inbox-toolbar__tabs > [aria-current] { background: var(--surface); border-color: var(--line-2); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+:root .inbox-toolbar__tabs > :is(a, button):not([aria-current]) { border-bottom-color: transparent; }
+
+:root .alibrary__tabs { border-bottom: 0; }
+:root .alibrary__tabs [role=tablist] { display: flex; width: max-content; max-width: 100%; gap: 2px; padding: 2px; border-radius: var(--r-control); background: var(--press); }
+:root .alibrary__tabs [role=tab] { padding: 5px 12px; border: 0; border-radius: var(--r-control); font-size: 15px; color: var(--text-2); }
+:root .alibrary__tabs [role=tab][aria-selected=true] { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+:root .alibrary__tabs [role=tab] span { font-size: 14px; color: var(--text-3); }
+
+:root .ap__bar { align-items: center; border-bottom: 0; }
+:root .ap__title { align-items: center; padding: 16px 20px 12px; border-right: 0; }
+:root .ap__tabs { justify-self: start; width: max-content; gap: 2px; padding: 2px; margin: 0 var(--ap-gutter, 24px); border-radius: var(--r-control); background: var(--press); }
+:root .ap__tab { padding: 5px 12px; border-radius: var(--r-control); font-size: 15px; color: var(--text-2); }
+:root .ap__tab.is-current { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+:root .ap__tab.is-current::after { display: none; }
+
+:root .wg-tabs { width: max-content; max-width: calc(100% - 2 * var(--page-x)); gap: 2px; margin: 8px var(--page-x) 14px; padding: 2px; border-radius: var(--r-control); background: var(--press); }
+:root .wg-tabs > :is(a, button) { margin: 0; border-bottom: 0; border-radius: var(--r-control); padding: 5px 12px; color: var(--text-2); font-size: 15px; }
+:root .wg-tabs > [aria-current], :root .wg-tabs > .is-on, :root .wg-tabs > [aria-selected=true] { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+:root .wg-chip { border: 1px solid transparent; background: none; color: var(--text-2); font-size: 15px; }
+:root .wg-chip:hover { background: var(--hover); }
+:root .wg-chip.is-on { background: var(--surface); border-color: var(--line-2); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+
+/* Calendar's Day, Week, Month: the shared segmented look. */
+:root .cal__modes { gap: 2px; padding: 2px; border-radius: var(--r-control); background: var(--press); box-shadow: none; }
+:root .cal__modes button { border-radius: var(--r-control); background: transparent; color: var(--text-2); font-size: 15px; }
+:root .cal__modes button.is-on { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow-1); }
+
+/* 4. Rows and depth: white rows on warm paper, a soft shadow, no raw boxes. */
+:root .inbox-cardbox { border: 0; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-2); }
+:root .alibrary .library-table__group, :root .alibrary .library-table__head { background: var(--surface-muted); }
+:root .alibrary .library-table__row { background: var(--surface); }
+:root .today-now-card { background: var(--surface-muted); box-shadow: none; }
+:root .notes-list .notes-row.is-current, :root .notes-list [aria-current="page"] { background: var(--surface); box-shadow: var(--shadow-1); }
+
+/* 5. Phones: Work's 16 px gutter. */
+@media (max-width: 720px) {
+  :root { --page-x: 16px; }
+  :root :is(.today-zones__header h1, .inbox-toolbar h1, .alibrary__top h1, .wg-title, .acanvas__header h1, .ph-title, .apage__title) { font-size: 30px; }
+  :root .cal__title { font-size: 24px; }
+  :root .inbox-toolbar { padding: 18px 16px 8px; }
+}
+
+/* Workflows: the place filter is a second chip row. */
+:root .wg-places__label { align-self: center; color: var(--text-3); font-size: 14px; margin-right: 2px; white-space: nowrap; }
+
+/* Workflows list, map panel and detail: depth by tone and a soft shadow, not a raw border (#152). */
+:root :is(.wg-rows, .wm-panel, .wp-step, .wp-doc, .wp-runs) { border-color: transparent; border-radius: var(--r-card); box-shadow: var(--shadow-2); }
+:root .wm-wf { border-color: transparent; box-shadow: var(--shadow-2); }
+
+/* Library list in the reader's narrow column: the type tabs wrap as chips, so none is cut (#152 follow-up).
+   The column keeps its scrollbar gutter, so a taller list never changes the reader's width. */
+:root .alibrary__side { scrollbar-gutter: stable; }
+:root .alibrary__side .alibrary__tabs [role=tablist] { flex-wrap: wrap; overflow: visible; width: 100%; max-width: 100%; min-width: 0; gap: 4px; padding: 0; background: none; }
+:root .alibrary__side .alibrary__tabs [role=tab] { padding: 4px 10px; border: 1px solid transparent; }
+:root .alibrary__side .alibrary__tabs [role=tab][aria-selected=true] { border-color: var(--line-2); }
+@media (max-width: 720px) {
+  :root .alibrary__tabs [role=tablist] { flex-wrap: wrap; overflow: visible; width: auto; max-width: none; gap: 4px; padding: 0; background: none; }
+  :root .alibrary__tabs [role=tab] { padding: 4px 10px; border: 1px solid transparent; }
+  :root .alibrary__tabs [role=tab][aria-selected=true] { border-color: var(--line-2); }
+}
+
+/* Today's day list: Work's compact one-line rows. Title, then its details on the same line at the right;
+   a long title wraps under itself, the details stay. White rows on the warm page. */
+:root .today-zone--day :is(.today-work-requests, .today-zones__calendar) { margin-bottom: 12px; }
+:root .today-zone--day .today-work-requests, :root .today-zone--day .today-zones__calendar {
+  background: var(--lane); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: none; overflow: hidden; }
+:root .today-zone--day .work-request.work-request--compact {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 40px; padding: 8px 12px; border-top: 1px solid var(--line); }
+:root .today-zone--day .today-work-requests > .work-request--compact:first-child, :root .today-zone--day .work-late > .work-request--compact:first-of-type { border-top: 0; }
+/* One line when title and details fit; otherwise the details wrap under the title, right-aligned. Nothing is cut. */
+:root .today-zone--day .work-request--compact .work-request__control { flex: none; width: 20px; padding-top: 0; align-self: center; }
+:root .today-zone--day .work-request--compact .work-request__title { flex: 1 1 12em; min-width: 0; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+:root .today-zone--day .work-request--compact .work-request__line { flex: 0 1 auto; margin-left: auto; text-align: right; color: var(--text-3); font-size: 14px; }
+:root .today-zone--day .today-zones__calendar li { grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px; border-top: 1px solid var(--line); }
+:root .today-zone--day .today-zones__calendar li:first-child { border-top: 0; }
+:root .today-zone--day .today-zones__calendar time { color: var(--text-3); font-size: 14px; white-space: nowrap; }
+:root .today-zone--day .today-zones__calendar :is(a, span) { font-size: 16px; }
+
+/* Accent text that sits on a selected (tinted) row uses the deeper signal ink (#152 review). */
+:root .alibrary .library-table__need, :root .qrow__activity--manager { color: var(--signal-ink); }
+
+/* Workflows data map on a narrow screen: the canvas takes the column width; the map scrolls inside it and the legend
+   wraps, so the page never opens scrolled sideways (#152 follow-up). */
+@media (max-width: 900px) {
+  :root .wm-body { align-items: stretch; }
+  :root .wm-canvas { width: 100%; max-width: 100%; overflow-x: auto; }
+}
+
+/* Counts and diagnostic codes on toned chips keep 4.5:1 in both themes (#152 follow-up). */
+:root .block__count:not(.block__count--signal) { color: var(--text); }
+:root .wdiag { color: var(--text-2); }

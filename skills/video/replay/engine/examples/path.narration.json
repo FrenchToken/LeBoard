@@ -1,0 +1,72 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "light",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "Find the host",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, follow the browser request for the shop host. The board keeps the browser, routing records, and three populated machines visible. These addresses are illustrative."
+      ]
+    },
+    {
+      "id": "https",
+      "chapter": "Connect on 443",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The browser uses the DNS answer, then {change1}connects to the load balancer on the HTTPS port. DNS answers the lookup. It does not forward the application request."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "ingress",
+      "chapter": "Read the hostname",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The request {change2}reaches Traefik, the ingress controller. Its rule maps the shop host to the shop service. Both stay on the same board."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "endpoint",
+      "chapter": "Select one endpoint",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Traefik {change3}selects one pod from the service endpoints. The service record names two possible destinations. The record itself is not a network hop."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "pod",
+      "chapter": "Reach port 8080",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The request {change4}arrives at the pod on node two. Its address and application port are written on that pod. The other replica stays idle."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: one destination",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. DNS resolved the host. The load balancer reached ingress, and ingress selected a pod endpoint. The request ended at the application port on node two."
+      ]
+    }
+  ]
+}

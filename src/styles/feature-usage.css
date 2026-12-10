@@ -1,0 +1,21 @@
+.fusage { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; margin: 0 0 24px; font-size: 15px; }
+.fusage__head { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.fusage__title { margin: 0; font-size: 19px; }
+.fusage__sub, .fusage__none { margin: 2px 0 0; color: var(--ink-3); font-size: 14px; }
+.fusage__actors { display: flex; gap: 4px; }
+.fusage__actors button { font: inherit; font-size: 14px; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent; color: var(--ink-2); cursor: pointer; }
+.fusage__actors button.is-on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.fusage__h { margin: 16px 0 8px; font-size: 15px; color: var(--ink-2); }
+.fusage__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fusage__bars li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.fusage__name { color: var(--ink); }
+.fusage__bar { height: 10px; background: var(--surface-muted); border-radius: var(--r-sm); overflow: hidden; }
+.fusage__bar span { display: block; height: 100%; background: var(--ink-2); border-radius: var(--r-sm); }
+.fusage__num { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fusage__unused { margin: 12px 0 0; color: var(--ink-3); font-size: 14px; }
+.fusage__unused span { color: var(--caution-ink); }
+.fusage__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fusage__list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.fusage__list li span, .fusage__list li a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; max-width: 85%; vertical-align: bottom; }
+.fusage__list li b { float: right; font-weight: 600; color: var(--ink-2); }
+@media (max-width: 760px) { .fusage__cols { grid-template-columns: 1fr; } .fusage__bars li { grid-template-columns: 90px minmax(0, 1fr); } .fusage__num { grid-column: 1 / -1; } }

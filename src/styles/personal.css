@@ -1,0 +1,466 @@
+/* ───────────────────────── Learning and Workflows ───────────────────────── */
+
+/*
+ * Two read-only pages. Assessed, estimated and unknown values differ by shape
+ * as well as color (filled, hollow and dashed, a question mark), so they read
+ * apart in both themes and without color. Unknown is never an empty bar.
+ */
+
+.plearn, .pflows {
+  --assessed: var(--codex);
+  --estimated: var(--caution);
+  --unknown: var(--ink-4);
+}
+
+.ppage { width: 100%; max-width: 1120px; margin: 0 auto; padding: 30px 40px 64px; }
+
+.phead { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+.phead__titles { flex: 1; min-width: 0; }
+.phead__subtitle { max-width: 700px; line-height: 1.5; }
+.phead__meta { display: flex; flex: none; align-items: center; gap: 8px; color: var(--ink-3); font-size: var(--fs-cap); }
+.phead__demo { gap: 4px; }
+
+.pnotices { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.pnotice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 6px; padding: 8px 12px;
+  border-radius: var(--r); background: var(--surface-muted); color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.45;
+}
+.pnotice > svg { flex: none; color: var(--ink-3); }
+.pnotice > span:first-of-type { flex: 1 1 260px; min-width: 0; }
+.pnotice--warn { background: var(--caution-soft); color: var(--caution-ink); }
+.pnotice--warn > svg { color: inherit; }
+
+/* Card text, shared by both pages. */
+.pcard__eyebrow { display: flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.pcard__text { color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.5; overflow-wrap: anywhere; }
+.pcard__missing { color: var(--ink-3); font-size: var(--fs-cap); font-style: italic; }
+.pcard__note { margin-top: auto; padding-top: 6px; color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.4; }
+
+.pactions { display: flex; flex-direction: column; gap: 8px; }
+.paction { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.paction__title { font-size: var(--fs-cap); font-weight: 500; overflow-wrap: anywhere; }
+.paction__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--ink-3); font-size: var(--fs-cap); }
+.paction.is-overdue .paction__when { color: var(--caution-ink); }
+
+.pskill-chip {
+  display: inline-block; height: 20px; max-width: 100%; padding: 0 7px; overflow: hidden;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: transparent; color: var(--ink-2); font-size: var(--fs-cap); line-height: 18px; text-overflow: ellipsis; white-space: nowrap;
+}
+.pskill-chip:hover { border-color: var(--ink-4); color: var(--ink); }
+
+.psessions { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.psession { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; color: var(--ink-2); font-size: var(--fs-cap); }
+.psession > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.psession:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.psession.is-missing { color: var(--ink-3); font-style: italic; }
+
+/* Sections. */
+.psection { margin-top: 34px; }
+.psection--first { margin-top: 8px; }
+.psection__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.psection__title { font: 500 20px/1.25 var(--font-serif); letter-spacing: -.01em; }
+.psection__intro { max-width: 720px; margin: 4px 0 14px; color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.5; }
+
+/*
+ * Skills: the eight-axis radar beside its axis list. One point per axis, the
+ * mean of its skills' known levels, and the area they enclose, in the board's
+ * accent. Estimated points are hollow; an all-estimated area is lighter with a
+ * dashed outline. The radar draws at one pixel per unit, so its text keeps the
+ * sizes below.
+ */
+.plearn {
+  --radar: var(--signal);
+  --radar-fill: color-mix(in srgb, var(--signal) 32%, transparent);
+  --radar-fill-estimated: color-mix(in srgb, var(--signal) 20%, transparent);
+  --radar-plate: var(--surface);
+  --radar-band: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --radar-grid: var(--line);
+  --radar-rim: var(--ink-4);
+}
+:root[data-theme="dark"] .plearn {
+  --radar-fill: color-mix(in srgb, var(--signal) 38%, transparent);
+  --radar-fill-estimated: color-mix(in srgb, var(--signal) 26%, transparent);
+  --radar-band: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --radar-grid: var(--line-strong);
+}
+.pskills { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 24px 36px; align-items: start; }
+.pradar { min-width: 0; margin: 0; }
+.pradar__box { position: relative; width: 100%; }
+.pradar__svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.pradar__band { fill: var(--radar-plate); stroke: var(--radar-grid); stroke-width: 1; stroke-linejoin: round; pointer-events: none; }
+.pradar__band.is-alt { fill: var(--radar-band); }
+.pradar__band.is-zero { stroke-dasharray: 3 3; }
+.pradar__band.is-outer { stroke: var(--radar-rim); stroke-width: 1.25; }
+.pradar__sector { fill: transparent; cursor: pointer; }
+.pradar__sector:hover { fill: color-mix(in srgb, var(--hover) 80%, transparent); }
+.pradar__sector.is-open { fill: color-mix(in srgb, var(--radar) 9%, transparent); }
+.pradar__axis { stroke: var(--radar-grid); stroke-width: 1; pointer-events: none; }
+.pradar__axis.is-empty { stroke-dasharray: 2 4; stroke-linecap: round; }
+.pradar__axis.is-open { stroke: var(--ink-3); stroke-width: 1.5; }
+.pradar__area {
+  fill: var(--radar-fill); stroke: var(--radar); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; pointer-events: none;
+}
+.pradar__area.is-estimated { fill: var(--radar-fill-estimated); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.pradar__area.is-line { fill: none; }
+.pradar__tick { fill: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--radar-plate); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.pradar__dot { cursor: pointer; }
+.pradar__point { fill: var(--radar); stroke: var(--radar-plate); stroke-width: 2; }
+.pradar__dot.is-estimated .pradar__point { fill: var(--radar-plate); stroke: var(--radar); stroke-width: 2.5; }
+.pradar__dot:hover .pradar__point { stroke-width: 3.25; }
+.pradar__halo { fill: none; stroke: var(--radar); stroke-width: 1.5; opacity: .55; }
+
+/* Axis names and values beside the spoke tips; on a narrow page, numbered badges with their value, names in the list. */
+.pradar__label {
+  position: absolute; display: flex; flex-direction: column; gap: 2px; width: max-content; padding: 3px 6px;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-2); font-size: 15px; font-weight: 500; line-height: 1.3; text-align: left;
+}
+.pradar__label--middle { align-items: center; text-align: center; }
+.pradar__label--end { align-items: flex-end; text-align: right; }
+.pradar__label:hover, .pradar__label.is-open { background: var(--hover); color: var(--ink); }
+.pradar__label.is-open .pradar__name { font-weight: 650; }
+.pradar__label.is-empty { color: var(--ink-3); }
+.pradar__name { overflow-wrap: anywhere; }
+.pradar__value { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pradar__empty { color: var(--ink-3); font-size: 14px; font-style: italic; font-weight: 400; }
+.pradar__badge {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  transform: translate(-50%, -50%); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface);
+  color: var(--ink-2); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.pradar__badge:hover { border-color: var(--ink-4); color: var(--ink); }
+.pradar__badge.is-open { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.pradar__badge.is-empty { border-style: dashed; color: var(--ink-3); }
+.pradar__badge.is-empty.is-open { color: var(--on-ink); }
+.pradar__badge-value { position: absolute; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; pointer-events: none; }
+.pradar__badge-value--right { left: calc(100% + 5px); top: 50%; transform: translateY(-50%); }
+.pradar__badge-value--left { right: calc(100% + 5px); top: 50%; transform: translateY(-50%); }
+.pradar__badge-value--below { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+
+/* One legend under the radar: what a point is, then what a hollow one means, each sentence on its own line. */
+.pradar__legend { margin: 14px 0 0; color: var(--ink-3); font-size: 14px; line-height: 1.5; text-align: center; }
+.pradar__estimated { display: block; }
+.pradar__estimated .pmark { margin: 0 6px 0 2px; vertical-align: -1px; }
+
+.pmark { display: inline-flex; flex: none; box-sizing: border-box; align-items: center; justify-content: center; width: 12px; height: 12px; border-radius: var(--r-sm); font-size: var(--fs-cap); font-style: normal; font-weight: 700; line-height: 1; }
+.pmark--hollow { border: 2.5px solid var(--radar); background: var(--radar-plate); }
+
+/* The axis list, in the radar's order. */
+.paxes { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.paxes__list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.paxis { border-bottom: 1px solid var(--line); }
+.paxis__head {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 6px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--ink); text-align: left;
+}
+.paxis__head:hover { background: var(--hover); }
+.paxis__num { flex: none; min-width: 22px; padding-top: 2px; color: var(--ink-3); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.paxis__titles { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.paxis__name { font-size: 17px; font-weight: 550; line-height: 1.35; overflow-wrap: anywhere; }
+.paxis__summary { color: var(--ink-3); font-size: 14px; }
+.paxis.is-empty .paxis__summary { font-style: italic; }
+.paxis__value {
+  display: inline-flex; flex: none; align-items: center; gap: 7px; margin-top: 1px; color: var(--ink);
+  font-size: 19px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums;
+}
+.paxis__dot { width: 11px; height: 11px; border-radius: var(--r-sm); background: var(--radar); box-shadow: 0 0 0 2px var(--radar-plate); }
+.paxis__value.is-estimated .paxis__dot { border: 2.5px solid var(--radar); background: var(--radar-plate); box-shadow: none; }
+.paxis__chevron { flex: none; margin-top: 4px; color: var(--ink-3); transition: transform .15s ease; }
+.paxis.is-open .paxis__chevron { transform: rotate(180deg); }
+.paxis.is-open > .paxis__head .paxis__name { font-weight: 650; }
+
+.pcomps { display: flex; flex-direction: column; gap: 4px; padding: 2px 0 12px 34px; }
+.pcomps__empty { padding: 0 6px 14px 40px; color: var(--ink-3); font-size: 15px; font-style: italic; }
+.pcomp { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: var(--r-sm); }
+.pcomp.is-selected { background: var(--surface); box-shadow: var(--shadow-2); }
+.pcomp__main { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; }
+.pcomp__main:hover .pcomp__name { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.pcomp__name { font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.pcomp__main .plevel { flex-direction: row; align-items: center; gap: 10px; }
+.pcomp__main .plevel__track { flex: none; width: 120px; }
+.pcomp__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+.pcomp__pending { display: inline-flex; align-items: center; gap: 4px; color: var(--signal-ink); }
+.pcomp--missing .pcomp__name { font-size: 15px; }
+
+/* Outside the radar: waiting to be split, and to sort. */
+.pextra { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); }
+.pextra--warn { border-color: color-mix(in srgb, var(--caution) 45%, var(--line-strong)); background: var(--caution-soft); }
+.pextra__title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+.pextra__title > svg { flex: none; color: var(--ink-3); }
+.pextra--warn .pextra__title > svg { color: var(--caution-ink); }
+.pextra__note { color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.pextra .pcomps { padding: 4px 0 0; }
+.pextra .pcomp { padding-inline: 0; }
+
+.plevel { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.plevel__track { position: relative; display: block; height: 6px; overflow: hidden; border-radius: var(--r-sm); background: var(--active); }
+/* A known level of 0 keeps a visible tick: known, and zero, unlike an unknown level. */
+.plevel__fill { position: absolute; inset: 0 auto 0 0; min-width: 2px; border-radius: inherit; }
+.plevel--assessed .plevel__fill { background: var(--assessed); }
+.plevel--estimated .plevel__fill { background: repeating-linear-gradient(90deg, var(--estimated) 0 5px, transparent 5px 8px); box-shadow: inset 0 0 0 1px var(--estimated); }
+/* Unknown: a hatched track with a question mark, never an empty bar that would read as zero. */
+.plevel--unassessed .plevel__track { height: 12px; background: repeating-linear-gradient(-45deg, var(--hover) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.plevel__unknown { position: absolute; inset: 0; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 700; line-height: 12px; text-align: center; }
+.plevel__text { color: var(--ink-2); font-size: var(--fs-cap); white-space: nowrap; }
+.plevel--estimated .plevel__text { font-style: italic; }
+.plevel--unassessed .plevel__text { color: var(--ink-3); font-style: italic; }
+.pskill__meta .plevel { width: min(240px, 100%); }
+
+/* One skill: its evidence, next actions and pending checkpoints. */
+.pskill { margin-top: 18px; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-2); }
+.pskill__head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.pskill__titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pskill__title { font: 500 21px/1.25 var(--font-serif); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.pskill__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pskill__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+.pskill__col { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--ink-2); font-size: var(--fs-cap); font-weight: 650; }
+.pcheckpoints { display: flex; flex-direction: column; gap: 10px; }
+.pcheckpoints > li { display: flex; flex-direction: column; gap: 4px; }
+
+/* Daily attempts. */
+.pdaily { max-width: 820px; }
+.pdaily__legend { display: flex; gap: 14px; margin-bottom: 6px; color: var(--ink-3); font-size: var(--fs-cap); }
+.pdaily__legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.pdaily__key { display: inline-block; width: 10px; height: 10px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--assessed) 28%, transparent); }
+.pdaily__key--ind { background: var(--assessed); }
+.pdaily__bars { display: flex; align-items: flex-end; gap: 3px; height: 112px; padding: 6px 0 0; border-bottom: 1px solid var(--line); }
+.pday {
+  position: relative; display: flex; flex: 1 1 0; align-items: flex-end; justify-content: center; min-width: 6px; max-width: 28px; height: 100%;
+  padding: 0; border: 0; border-radius: var(--r-sm) var(--r-sm) var(--r-pane) var(--r-pane); background: transparent;
+}
+.pday:hover { background: var(--hover); }
+.pday.is-selected { background: var(--active); box-shadow: inset 0 -2px 0 var(--ink); }
+.pday__bar { display: flex; flex-direction: column-reverse; width: 72%; overflow: hidden; border-radius: var(--r-sm) var(--r-sm) var(--r-pane) var(--r-pane); background: color-mix(in srgb, var(--assessed) 28%, transparent); }
+.pday__ind { display: block; width: 100%; background: var(--assessed); }
+.pday__dot { width: 4px; height: 4px; margin-bottom: 4px; border-radius: var(--r-sm); background: var(--ink-4); }
+.pday.is-dim .pday__bar { opacity: .3; }
+.pdaily__axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+
+/* Evidence. */
+.pevidence { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; }
+.pev { display: flex; flex-direction: column; gap: 3px; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+.pev:last-child { border-bottom: 0; }
+.pev__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pev__time { flex: none; min-width: 54px; color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+.pev__title { flex: 1 1 200px; min-width: 0; font-size: var(--fs-cap); font-weight: 500; overflow-wrap: anywhere; }
+.pev__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-left: 64px; color: var(--ink-3); font-size: var(--fs-cap); }
+.pev__result { color: var(--ink-2); }
+.pev__proof { padding-left: 64px; color: var(--ink-3); font-size: var(--fs-cap); }
+.pev__proof summary { width: fit-content; cursor: pointer; }
+.pev__proof p { margin-top: 4px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pevidence--compact .pev__meta, .pevidence--compact .pev__proof { padding-left: 0; }
+.pevidence--compact .pev__time { min-width: 0; }
+
+/* Sources. */
+.psrc-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.psrc-chip {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 220px; height: 20px; padding: 0 7px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-muted); color: var(--ink-3); font-size: var(--fs-cap); text-overflow: ellipsis; white-space: nowrap;
+}
+.psrc-chip > svg { flex: none; }
+button.psrc-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.psrc-chip.is-missing { border-style: dashed; text-decoration: line-through; text-decoration-color: var(--ink-4); }
+.psrc-chip.is-unknown { border-style: dashed; font-style: italic; }
+
+/* All of a page's sources, once each, in a fold closed by default at the bottom. */
+.psources-fold { border-top: 1px solid var(--line); padding-top: 14px; }
+.psources-fold__summary { display: flex; align-items: center; gap: 10px; width: fit-content; cursor: pointer; list-style: none; }
+.psources-fold__summary::-webkit-details-marker { display: none; }
+.psources-fold__summary::before {
+  content: ''; flex: none; width: 8px; height: 8px; margin-right: 2px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+  transform: rotate(-45deg); transition: transform .15s ease;
+}
+.psources-fold[open] > .psources-fold__summary::before { transform: rotate(45deg); }
+.psources-fold__summary:hover .psection__title { color: var(--signal-ink); }
+.psources-fold[open] > .psources-fold__summary { margin-bottom: 4px; }
+.psources-fold > .psource__warn { margin-bottom: 8px; }
+.psources { display: flex; flex-direction: column; gap: 1px; max-width: 820px; }
+.psource { display: flex; align-items: flex-start; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+.psource:last-child { border-bottom: 0; }
+.psource .source__dot { margin-top: 6px; }
+.psource__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.psource__label { font-size: var(--fs-cap); font-weight: 600; }
+.psource__state { margin-left: 4px; color: var(--ink-3); font-weight: 400; }
+.psource.is-missing .psource__state { color: var(--caution-ink); }
+.psource__path { overflow: hidden; color: var(--ink-3); text-overflow: ellipsis; white-space: nowrap; }
+.psource__dates { color: var(--ink-3); font-size: var(--fs-cap); }
+.psource__warn { display: flex; align-items: center; gap: 5px; color: var(--caution-ink); font-size: var(--fs-cap); }
+.psource-dialog__meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.psource-dialog__meta code { max-width: 100%; overflow-wrap: anywhere; }
+.psource-dialog__text {
+  margin: 0; padding: 12px 14px; border-radius: var(--r); background: var(--surface-muted); color: var(--ink);
+  font-size: var(--fs-cap); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+/*
+ * Learning reading sizes: body text 17px, nothing under 14px. Scoped to the
+ * Learning page; Workflows shares the classes above and keeps its own sizes.
+ */
+.plearn .eyebrow { font-size: 14px; }
+.plearn .view__subtitle { font-size: 17px; line-height: 1.5; }
+.plearn .phead__meta { font-size: 14px; }
+.plearn .tag { height: 24px; padding: 0 8px; font-size: 14px; }
+.plearn .block__count { min-width: 24px; height: 24px; padding: 0 7px; font-size: 14px; line-height: 24px; }
+.plearn .btn--sm { height: 32px; font-size: 14px; }
+.plearn .mono { font-size: max(var(--fs-cap), 1em); }
+.plearn .pnotice { font-size: 15px; }
+.plearn .pcard__text, .plearn .pcard__missing { font-size: 17px; }
+.plearn .pcard__note { font-size: 14px; }
+.plearn .paction__title { font-size: 17px; }
+.plearn .paction__meta, .plearn .psession { font-size: 14px; }
+.plearn .pskill-chip { height: 26px; padding: 0 9px; font-size: 14px; line-height: 24px; }
+.plearn .psection__title { font-size: 23px; }
+.plearn .psection__intro { font-size: 17px; }
+.plearn .plevel__track { height: 8px; }
+.plearn .plevel--unassessed .plevel__track { height: 18px; }
+.plearn .plevel__unknown { font-size: 14px; line-height: 18px; }
+.plearn .plevel__text { font-size: 14px; }
+.plearn .pskill__title { font-size: 23px; }
+.plearn .pskill__col { font-size: 14px; }
+.plearn .pdaily__legend, .plearn .pdaily__axis { font-size: 14px; }
+.plearn .pdaily__key { width: 12px; height: 12px; }
+.plearn .pev__time, .plearn .pev__meta, .plearn .pev__proof { font-size: 14px; }
+.plearn .pev__title { font-size: 17px; }
+.plearn .pev__meta, .plearn .pev__proof { padding-left: 72px; }
+.plearn .pev__time { min-width: 62px; }
+.plearn .pevidence--compact .pev__meta, .plearn .pevidence--compact .pev__proof { padding-left: 0; }
+.plearn .psource__label { font-size: 17px; }
+.plearn .psource__path, .plearn .psource__dates, .plearn .psource__warn { font-size: 14px; }
+
+/* ───────────── Workflows ───────────── */
+
+.pflows__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+.pflows__count { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pflows__total { font-size: var(--fs-cap); }
+
+.pflow-list { display: flex; flex-direction: column; gap: 10px; }
+.pflow { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-1); }
+.pflow.is-open { box-shadow: var(--shadow-2); }
+.pflow.has-waiting { border-color: color-mix(in srgb, var(--signal) 40%, var(--line)); }
+.pflow__head { font: inherit; }
+.pflow__toggle {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; padding: 13px 16px 4px;
+  border: 0; border-radius: var(--r-lg) var(--r-lg) var(--r-pane) var(--r-pane); background: transparent; color: var(--ink); text-align: left;
+}
+.pflow__toggle > svg { flex: none; color: var(--ink-3); }
+.pflow__title { flex: 0 1 auto; min-width: 0; font: 500 17px/1.3 var(--font-serif); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.pflow__toggle:hover .pflow__title { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.pflow__waiting { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: var(--r-sm); background: var(--signal-soft); color: var(--signal-ink); font-size: var(--fs-cap); font-weight: 600; }
+.pflow__facts { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 4px 16px 13px 40px; font-size: var(--fs-cap); }
+.pflow__facts > div { display: flex; gap: 6px; min-width: 0; }
+.pflow__facts dt { color: var(--ink-3); }
+.pflow__facts dd { min-width: 0; overflow-wrap: anywhere; }
+.pflow__body { display: flex; flex-direction: column; gap: 16px; padding: 4px 16px 18px 40px; border-top: 1px solid var(--line); }
+.pflow__about { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.5; }
+.pflow__about b { color: var(--ink); font-weight: 600; }
+
+.pstate { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border-radius: var(--r-sm); font-size: var(--fs-cap); font-weight: 600; white-space: nowrap; }
+.pstate--enabled { background: var(--live-soft); color: var(--live-ink); }
+.pstate--paused { background: var(--active); color: var(--ink-2); }
+.pstate--unknown { border: 1px dashed var(--line-strong); color: var(--ink-3); }
+
+.poutcome { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.poutcome--complete > svg { color: var(--live); }
+.poutcome--partial > svg { color: var(--caution); }
+.poutcome--failed { color: var(--danger-ink); }
+.poutcome--running > svg { color: var(--codex); }
+.poutcome--unknown { color: var(--ink-3); }
+
+.pflow__compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pcompare { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: var(--r); }
+.pcompare--observed { background: var(--surface-muted); }
+.pcompare--planned { border: 1px dashed var(--line-strong); }
+.pcompare__lead { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; }
+.pcompare--planned .pcompare__lead { font-weight: 500; }
+
+.pstages { display: flex; flex-direction: column; gap: 10px; }
+.pstages__legend { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; color: var(--ink-3); font-size: var(--fs-cap); }
+.pstages__legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.pstages__key { display: inline-block; width: 22px; border-top: 1.6px solid var(--ink-3); }
+.pstages__key.is-defined { border-top-style: dashed; }
+
+.pgraph { padding: 6px 2px 10px; overflow-x: auto; }
+.pgraph__canvas { position: relative; }
+.pgraph__edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.pgraph__edge { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+.pgraph__edge.is-defined { stroke-dasharray: 5 4; }
+.pgraph__edge.is-near { stroke: var(--ink); stroke-width: 2.2; }
+.pgraph__head { fill: var(--ink-3); }
+
+.pnode {
+  --state: var(--unknown);
+  position: absolute; display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 8px 10px 8px 12px; overflow: hidden;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); text-align: left;
+  box-shadow: var(--shadow-1), inset 3px 0 0 var(--state);
+}
+.pnode--observed { --state: var(--live); }
+.pnode--failed { --state: var(--danger); }
+.pnode--waiting-human { --state: var(--signal); border-color: color-mix(in srgb, var(--signal) 50%, var(--line-strong)); background: color-mix(in srgb, var(--signal-soft) 60%, var(--surface)); }
+.pnode--unknown { border-style: dashed; }
+.pnode:hover { border-color: var(--ink-4); }
+.pnode.is-selected { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--shadow-2), inset 3px 0 0 var(--state); }
+.pnode__top { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.pnode__state { display: inline-flex; flex: none; margin-top: 1px; color: var(--state); }
+.pnode--unknown .pnode__state { color: var(--ink-3); }
+.pnode__title {
+  min-width: 0; font-size: var(--fs-cap); font-weight: 600; line-height: 1.3;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.pnode__owner { padding-left: 19px; overflow: hidden; color: var(--ink-3); font-size: var(--fs-cap); text-overflow: ellipsis; white-space: nowrap; }
+/* The arrows say it in the drawing; the text says it when stages stack. */
+.pnode__next { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pstage { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); box-shadow: inset 3px 0 0 var(--state); }
+.pstage__head { display: flex; align-items: flex-start; gap: 10px; }
+.pstage__head > div { flex: 1; min-width: 0; }
+.pstage__title { font: 500 16px/1.3 var(--font-serif); }
+.pstage__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px; color: var(--ink-3); font-size: var(--fs-cap); }
+.pstate--stage-observed { background: var(--live-soft); color: var(--live-ink); }
+.pstate--stage-failed { background: var(--danger-soft); color: var(--danger-ink); }
+.pstate--stage-waiting-human { background: var(--signal-soft); color: var(--signal-ink); }
+.pstate--stage-unknown { border: 1px dashed var(--line-strong); color: var(--ink-3); }
+.pstage__io { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pstage__io > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-muted); }
+.pstage__io dt { color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.pstage__io dd { color: var(--ink-2); font-size: var(--fs-cap); line-height: 1.45; overflow-wrap: anywhere; }
+.pstage__sessions { display: flex; flex-direction: column; gap: 4px; }
+
+/* ───────────── Narrower: the width the page actually has ───────────── */
+
+@container main (max-width: 980px) {
+  .pskill__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container main (max-width: 900px) {
+  .pskills { grid-template-columns: minmax(0, 1fr); }
+  .pradar { width: 100%; max-width: 640px; margin: 0 auto; }
+}
+
+@container main (max-width: 760px) {
+  .ppage { padding: 22px 16px 48px; }
+  /* The introduction takes the full width; freshness and refresh follow it on their own line, still one tap away. */
+  .phead { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+  .phead__titles { flex: 1 1 100%; }
+  .phead__meta { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; row-gap: 4px; }
+  .pcomps { padding-left: 0; }
+  .pcomps__empty { padding-left: 6px; }
+  .pskill__cols { grid-template-columns: minmax(0, 1fr); }
+  .pev__meta, .pev__proof, .plearn .pev__meta, .plearn .pev__proof { padding-left: 0; }
+  .pflow__facts, .pflow__body { padding-left: 16px; }
+  .pflow__compare, .pstage__io { grid-template-columns: minmax(0, 1fr); }
+  /* Stages stack in reading order; each says what it leads to. */
+  .pgraph { overflow: visible; }
+  .pgraph__canvas { display: flex; flex-direction: column; gap: 6px; width: auto !important; height: auto !important; }
+  .pgraph__edges { display: none; }
+  .pnode { position: static; width: auto !important; height: auto !important; }
+  .pnode__next { position: static; width: auto; height: auto; overflow: visible; clip: auto; padding-left: 19px; color: var(--ink-3); font-size: var(--fs-cap); white-space: normal; }
+}
+
+@media (pointer: coarse) {
+  .pday { min-height: 40px; }
+  .psrc-chip, .pskill-chip { height: 26px; }
+}
+/* #398 (third Sol pass): a skill's name in an attempt line wraps inside its chip instead of ending in an ellipsis
+   (one needed 1189 px in a 734 px button). */
+.pskill-chip, .plearn .pskill-chip { height: auto; min-height: 20px; white-space: normal; overflow-wrap: break-word; text-overflow: clip; text-align: left; }
+.plearn .pskill-chip { min-height: 26px; padding-block: 1px; }
+@media (pointer: coarse) { .psrc-chip, .pskill-chip { min-height: 26px; } }

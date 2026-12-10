@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene page starter</title>
+<style>
+/* A scene page: one 16:9 stage, the sentence of the moment under it, then controls and chapters.
+   Replace the two sample scenes with yours; keep the player. */
+:root { --bg:#15171c; --stage:#1b1e24; --line:#2c313a; --fg:#e8e6e1; --muted:#9aa0aa; --blue:#58c4dd; --yellow:#f2c94c; --green:#83c167; color-scheme:dark; }
+html, body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui, -apple-system, sans-serif; }
+.wrap { max-width:1100px; margin:0 auto; padding:20px 16px 40px; display:grid; gap:14px; }
+h1 { font:600 clamp(1.3rem,3vw,1.8rem)/1.2 Georgia, serif; margin:0; }
+header p { margin:4px 0 0; color:var(--muted); }
+.screen { background:var(--stage); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+svg#stage { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+.caption { min-height:3.6em; padding:12px 18px; border-top:1px solid var(--line); font:clamp(1rem,2.3vw,1.2rem)/1.45 Georgia, serif; }
+.controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.controls button, .chapters button { font:inherit; font-size:.9rem; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:8px; padding:8px 12px; cursor:pointer; min-height:40px; }
+.controls button.play { background:var(--fg); color:var(--bg); min-width:96px; }
+.time { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.85rem; }
+.track { position:relative; height:8px; background:var(--line); border-radius:4px; cursor:pointer; }
+.track .fill { position:absolute; inset:0 auto 0 0; width:0; background:var(--blue); border-radius:4px; }
+.track .tick { position:absolute; top:-3px; width:2px; height:14px; background:var(--bg); }
+.chapters { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:0; }
+.chapters button { border-radius:999px; font-size:.82rem; color:var(--muted); min-height:32px; padding:5px 11px; }
+.chapters button[aria-current="true"] { background:var(--blue); color:var(--bg); border-color:var(--blue); }
+button:focus-visible, .track:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+</style></head><body>
+<div class="wrap">
+  <header><h1>One worker, or three in parallel?</h1><p>Two scenes, a sample. One idea per scene.</p></header>
+  <div class="screen">
+    <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animation: tasks waiting in a queue, then three threads at once"></svg>
+    <div class="caption" id="caption" aria-live="polite"></div>
+  </div>
+  <div class="controls">
+    <button id="prev" type="button">◀ Scene</button>
+    <button id="play" type="button" class="play">❚❚ Pause</button>
+    <button id="next" type="button">Scene ▶</button>
+    <button id="restart" type="button">Restart</button>
+    <span class="time" id="time">0:00 / 0:00</span>
+  </div>
+  <div class="track" id="track" tabindex="0" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+  <ul class="chapters" id="chapters"></ul>
+</div>
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('stage');
+const C = { fg:'#e8e6e1', muted:'#9aa0aa', line:'#3a404b', blue:'#58c4dd', yellow:'#f2c94c', green:'#83c167' };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const P = (t, a, b) => ease(clamp((t - a) / (b - a)));          // 0 → 1 between times a and b
+const lerp = (a, b, k) => a + (b - a) * k;
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function text(parent, s, attrs = {}) { const t = el('text', Object.assign({ 'text-anchor':'middle', 'dominant-baseline':'middle', fill:C.fg, 'font-size':26 }, attrs), parent); t.textContent = s; return t; }
+const TASKS = [['Task A', C.blue], ['Task B', C.yellow], ['Task C', C.green]];
+
+/* A scene: a short name (its chapter: the idea in a few words), a duration in seconds,
+   captions [time, sentence], and build(g) that draws once and returns update(t). */
+const sQueue = {
+  name: 'One worker: the tasks wait', dur: 10,
+  captions: [[0, 'One worker takes one task at a time.'], [4, 'The others wait in the queue until it is free.']],
+  build(g) {
+    text(g, 'One worker', { x: 640, y: 80, 'font-size': 34, 'font-weight': 600 });
+    el('rect', { x: 540, y: 270, width: 200, height: 150, rx: 14, fill: 'none', stroke: C.fg, 'stroke-width': 2.5 }, g);
+    text(g, 'worker', { x: 640, y: 445, fill: C.muted, 'font-size': 20 });
+    const cards = TASKS.map(([l, c]) => { const k = el('g', {}, g); el('rect', { x: -80, y: -26, width: 160, height: 52, rx: 8, fill: c, 'fill-opacity': .15, stroke: c, 'stroke-width': 2.5 }, k); text(k, l, { 'font-size': 22 }); return k; });
+    const start = i => 1 + 3 * i;
+    return t => cards.forEach((k, i) => {
+      let q = i; for (let j = 0; j < i; j++) q -= P(t, start(j), start(j) + .6);   // place in the queue
+      const inW = P(t, start(i), start(i) + .6), out = P(t, start(i) + 2.4, start(i) + 3);
+      const x = lerp(lerp(220, 640, inW), 1060, out), y = lerp(lerp(200 + q * 90, 345, inW), 200 + i * 90, out);
+      k.setAttribute('transform', `translate(${x},${y})`);
+      k.style.opacity = P(t, .1 * i, .6 + .1 * i) * (1 - .5 * out);
+    });
+  }
+};
+const sThreads = {
+  name: 'Three threads: they advance at once', dur: 9,
+  captions: [[0, 'Now each task has its own thread.'], [3, 'The three advance at the same time, and all are done at the end of one slot.']],
+  build(g) {
+    text(g, 'Three threads', { x: 640, y: 80, 'font-size': 34, 'font-weight': 600 });
+    const bars = TASKS.map(([l, c], i) => {
+      text(g, l, { x: 260, y: 230 + i * 120, 'text-anchor': 'end', 'font-size': 22 });
+      el('rect', { x: 300, y: 210 + i * 120, width: 700, height: 40, rx: 6, fill: 'none', stroke: c, 'stroke-opacity': .5 }, g);
+      return el('rect', { x: 300, y: 210 + i * 120, width: 0, height: 40, rx: 6, fill: c, 'fill-opacity': .85 }, g);
+    });
+    const done = text(g, 'all done', { x: 1060, y: 350, fill: C.green, 'text-anchor': 'start', 'font-weight': 600 });
+    return t => { bars.forEach((b, i) => { b.style.opacity = P(t, .3 * i, .3 * i + .5); b.setAttribute('width', 700 * clamp((t - 2) / 5)); }); done.style.opacity = P(t, 7, 7.6); };
+  }
+};
+
+const SCENES = [sQueue, sThreads];            // the last scene puts the ideas side by side, then concludes
+let acc = 0; SCENES.forEach(s => { s.start = acc; acc += s.dur; }); const TOTAL = acc;
+
+/* The player: plays on open like a video; pause, scenes, restart, timeline, chapters, space bar. */
+const cap = document.getElementById('caption'), playBtn = document.getElementById('play'), fill = document.getElementById('fill'), track = document.getElementById('track'), timeEl = document.getElementById('time'), chapters = document.getElementById('chapters');
+SCENES.forEach((s, i) => {
+  if (i) { const tick = document.createElement('div'); tick.className = 'tick'; tick.style.left = (100 * s.start / TOTAL) + '%'; track.appendChild(tick); }
+  const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + '. ' + s.name;
+  b.addEventListener('click', () => { seek(s.start); play(); }); li.appendChild(b); chapters.appendChild(li); s.btn = b;
+});
+let T = 0, playing = false, cur = -1, update = null, last = null;
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function render() {
+  let idx = SCENES.findIndex(s => T < s.start + s.dur); if (idx < 0) idx = SCENES.length - 1;
+  const sc = SCENES[idx];
+  if (idx !== cur) { svg.replaceChildren(); update = sc.build(el('g', {}, svg)); cur = idx; SCENES.forEach((s, i) => s.btn.setAttribute('aria-current', String(i === idx))); }
+  const lt = Math.min(T - sc.start, sc.dur); update(lt);
+  let c = sc.captions[0][1]; for (const [ct, s] of sc.captions) if (lt >= ct) c = s;
+  if (cap.textContent !== c) cap.textContent = c;
+  fill.style.width = (100 * T / TOTAL) + '%'; track.setAttribute('aria-valuenow', Math.round(100 * T / TOTAL)); timeEl.textContent = fmt(T) + ' / ' + fmt(TOTAL);
+}
+function loop(now) { if (playing) { if (last != null) T = Math.min(TOTAL, T + (now - last) / 1000); last = now; if (T >= TOTAL) pause(); } render(); requestAnimationFrame(loop); }
+function play() { if (T >= TOTAL) T = 0; playing = true; last = null; playBtn.textContent = '❚❚ Pause'; }
+function pause() { playing = false; last = null; playBtn.textContent = T >= TOTAL ? '▶ Replay' : '▶ Play'; }
+function seek(t) { T = clamp(t, 0, TOTAL); last = null; }
+playBtn.addEventListener('click', () => playing ? pause() : play());
+document.getElementById('restart').addEventListener('click', () => { seek(0); play(); });
+document.getElementById('prev').addEventListener('click', () => { const s = SCENES[cur]; seek(T - s.start > 1.5 ? s.start : SCENES[Math.max(0, cur - 1)].start); });
+document.getElementById('next').addEventListener('click', () => { if (cur < SCENES.length - 1) seek(SCENES[cur + 1].start); });
+track.addEventListener('click', e => { const r = track.getBoundingClientRect(); seek(TOTAL * (e.clientX - r.left) / r.width); });
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seek(T + 5); if (e.key === 'ArrowLeft') seek(T - 5); });
+document.addEventListener('keydown', e => { if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); playing ? pause() : play(); } });
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) pause(); else play();
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

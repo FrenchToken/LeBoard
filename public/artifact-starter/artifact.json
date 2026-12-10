@@ -1,0 +1,23 @@
+{
+  "schema": "master-board.artifact/1",
+  "id": "starter-cached-request",
+  "title": "Starter: how a cached request travels",
+  "kind": "demo",
+  "context": "study",
+  "summary": "A synthetic starter page: clickable stages, a hit/miss diagram and an inline answer that shares its draft with the board.",
+  "entry": "index.html",
+  "creator": null,
+  "links": [],
+  "conceptIds": [],
+  "questions": [
+    {
+      "id": "cache-miss-path",
+      "title": "What a miss adds",
+      "prompt": "On a miss, which extra stages run, and what might the reader notice compared with a hit?",
+      "purpose": "practice",
+      "intent": "understanding",
+      "taskId": "starter-cache-miss-path",
+      "revealPolicy": "review-only"
+    }
+  ]
+}

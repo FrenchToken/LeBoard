@@ -1,0 +1,54 @@
+.artifact-status { min-width: 0; margin: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 14px/1.5 var(--font-sans); overflow-wrap: anywhere; }
+.artifact-status__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.artifact-status h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.artifact-status button { color: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--r-xs); padding: 5px 8px; font: inherit; cursor: pointer; text-align: left; }
+.artifact-status button:disabled { cursor: wait; opacity: .65; }
+.artifact-status button:focus-visible, .artifact-status a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.artifact-status p { margin: 10px 0 0; }
+.artifact-status__time, .artifact-status__age { color: var(--ink-3); font-size: var(--fs-cap); }
+.artifact-status__age, .artifact-status__code span { display: block; }
+.artifact-status ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.artifact-status li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(105px, auto); align-items: start; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.artifact-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.artifact-status__features button { border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.artifact-status__code { border-top: 1px solid var(--line); padding-top: 10px; }
+@media (max-width: 600px) { .artifact-status { margin: 12px; padding: 12px; } .artifact-status li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* #425: the Inbox card's page pane. One quiet line under the pane's title; it opens a panel over the page, which never moves. */
+.artifact-status--line { position: relative; z-index: 6; flex: none; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: var(--r-square); background: var(--surface-muted); color: var(--ink-2); container-type: inline-size; }
+.artifact-status--line > summary { display: flex; align-items: center; gap: 4px 10px; min-height: 32px; padding: 4px 12px; list-style: none; cursor: pointer; white-space: nowrap; overflow: hidden; }
+.artifact-status--line > summary::-webkit-details-marker { display: none; }
+.artifact-status--line > summary:hover { background: var(--hover); }
+.artifact-status--line > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.artifact-status__lead { flex: none; color: var(--ink-3); }
+.artifact-status__wide { display: contents; }
+.artifact-status__narrow { display: none; }
+.artifact-status__chip { flex: 0 3 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.artifact-status__chip[data-state="merged"], .artifact-status__chip[data-state="completed"], .artifact-status__chip[data-state="live"] { color: var(--live-ink); }
+/* The states give way first (they shrink most); the alerts keep their short form; the badge and the chevron never move. */
+.artifact-status__counts { flex: 0 3 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+/* An alert never shrinks: the narrow line uses its short form; the states give way instead. */
+.artifact-status__warn { flex: none; color: var(--caution-ink); }
+.artifact-status--line > summary .artifact-status__time { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.artifact-status__badge { flex: none; padding: 0 6px; border-radius: var(--w-tag); background: var(--signal-soft); color: var(--signal-ink); font-weight: 600; }
+.artifact-status__caret { flex: none; margin-left: auto; width: 16px; text-align: center; color: var(--ink-3); transition: transform var(--d-2) var(--ease); }
+.artifact-status__caret::before { content: '›'; }
+.artifact-status--line[open] .artifact-status__caret { transform: rotate(90deg); }
+/* A medium pane drops the lead and the time; a narrow one counts the states and shortens the alert. The badge and the
+   chevron always stay (#425, Sol review: the alert keeps its meaning at 528 px, nothing is clipped at 390 px). */
+@container (max-width: 900px) {
+  .artifact-status--line > summary .artifact-status__lead, .artifact-status--line > summary .artifact-status__time { display: none; }
+}
+@container (max-width: 640px) {
+  .artifact-status--line > summary .artifact-status__wide { display: none; }
+  .artifact-status--line > summary .artifact-status__narrow { display: inline; }
+  .artifact-status--line > summary .artifact-status__counts { display: block; }
+  /* An alert is never cut: its short form keeps its full width; the states give way (their full text is in the title and the panel). */
+  .artifact-status--line > summary .artifact-status__warn { flex: none; }
+}
+.artifact-status--line .artifact-status__body:focus { outline: none; }
+.artifact-status--line .artifact-status__body { position: absolute; top: 100%; left: 8px; right: 8px; max-height: min(60vh, 560px); overflow: auto; margin: 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-pop); overscroll-behavior: contain; }
+/* The line already says « Current status »: the opened panel keeps only its Refresh button in its head. */
+.artifact-status--line .artifact-status__body h2 { display: none; }
+.artifact-status--line .artifact-status__head { justify-content: flex-end; }

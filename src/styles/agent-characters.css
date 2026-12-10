@@ -1,0 +1,84 @@
+.agent-character {
+  --character-outline: color-mix(in srgb, var(--text, #1f2328) 28%, transparent);
+  --character-detail: var(--text, #1f2328);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--character-size, 64px);
+  height: var(--character-size, 64px);
+  flex: none;
+}
+:root[data-theme="dark"] .agent-character {
+  --character-outline: color-mix(in srgb, var(--text, #eef0f4) 26%, transparent);
+}
+.agent-character svg { display: block; overflow: visible; }
+
+.agent-glyph .glyph-shell {
+  fill: color-mix(in srgb, var(--coat) 28%, var(--surface, #fff));
+  stroke: var(--character-outline);
+  stroke-width: 2;
+}
+.agent-glyph .glyph-inner {
+  fill: color-mix(in srgb, var(--coat) 12%, var(--surface-2, var(--bg, #f7f7f8)));
+  stroke: color-mix(in srgb, var(--coat) 55%, var(--character-outline));
+  stroke-width: 1.5;
+}
+.agent-glyph .glyph-rivet {
+  fill: var(--character-outline);
+}
+.agent-glyph .glyph-ticks {
+  fill: none;
+  stroke: var(--character-outline);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.agent-glyph .glyph-reticle {
+  fill: none;
+  stroke: var(--character-detail);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .82;
+}
+.agent-glyph .glyph-core {
+  fill: var(--character-detail);
+  opacity: .72;
+}
+.agent-glyph .glyph-led {
+  fill: var(--ok, #16a34a);
+  stroke: var(--surface, #fff);
+  stroke-width: 2.5;
+}
+.agent-glyph .glyph-orbit {
+  fill: none;
+  stroke: var(--aqua, #095fd0);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 50px 50px;
+  animation: glyph-spin 2.8s linear infinite;
+}
+.agent-glyph .glyph-alert-ring {
+  fill: none;
+  stroke: var(--warn, #d97706);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.agent-glyph .glyph-fault {
+  fill: none;
+  stroke: var(--danger, #dc2626);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.agent-glyph.state-working .glyph-led { fill: var(--aqua, #095fd0); }
+.agent-glyph.state-waiting .glyph-led { fill: var(--warn, #d97706); }
+.agent-glyph.state-failed .glyph-led { fill: var(--danger, #dc2626); }
+.agent-glyph.state-finished .glyph-led { fill: var(--text-3, #71717a); }
+.agent-glyph.state-elsewhere .glyph-shell { fill: transparent; stroke-dasharray: 4 4; }
+.agent-glyph.state-elsewhere .glyph-inner { fill: transparent; }
+.agent-glyph.state-off { opacity: .58; }
+
+@keyframes glyph-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .agent-character, .agent-character * { animation: none !important; transition: none !important; }
+}

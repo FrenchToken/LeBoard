@@ -1,0 +1,12 @@
+{
+  "schema": "master-board.artifact/1",
+  "id": "model-explorer-example",
+  "title": "A tiny GPT, then Llama",
+  "kind": "demo",
+  "summary": "An offline model explorer with tensor shapes, illustrative slices and lesson steps.",
+  "document": "document.json",
+  "creator": null,
+  "links": [],
+  "conceptIds": [],
+  "questions": []
+}

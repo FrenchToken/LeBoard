@@ -1,0 +1,131 @@
+/*
+ * #478 part 2: Today as one list of the day (the owner's choice, 19 Nov). Old palette tokens only; text at least 14 px.
+ * The rows are the « What's left » rows of #478 part 1 (today-left.css): time column, box or mark, title, controls.
+ */
+
+/* One quiet line under the title: what Today is, against Work. */
+.today-zones .today-zones__header p.today-day__model { margin-top: 4px; font-size: 14px; color: var(--ink-3, var(--ink-2)); }
+
+/* ───────────── The 24-hour line: compact, 56 px (64 px with the agents' lane) ───────────── */
+.today-clock { position: relative; margin: 0 0 16px; }
+.today-clock__line { position: relative; height: 56px; }
+.today-clock__line.has-agents { height: 64px; }
+.today-clock__next { position: absolute; top: 0; height: 20px; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 14px; line-height: 20px; color: var(--text); }
+.today-clock__next time { font-weight: 600; margin-right: 6px; }
+.today-clock__axis { position: absolute; left: 0; right: 0; top: 33px; height: 1px; background: var(--line-2); }
+.today-clock__fold { position: absolute; top: 29px; height: 9px; border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2);
+  background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line-2) 4px 5px); }
+.today-clock__fold span { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); color: var(--text-3); font-size: 12px; line-height: 14px; white-space: nowrap; }
+.today-clock__hour { position: absolute; top: 40px; transform: translateX(-50%); color: var(--text-3); font-size: 12px; line-height: 14px; }
+.today-clock__hour.is-quiet { top: 31px; width: 1px; height: 5px; background: var(--line-2); }
+.today-clock__bar { position: absolute; top: 28px; height: 10px; box-sizing: border-box; min-width: 6px; padding: 0; border: 0; border-radius: var(--r-mark); background: var(--text-2); cursor: pointer; font: inherit; }
+.today-clock__bar::after { content: ''; position: absolute; inset: -8px 0; }
+.today-clock__bar.is-past { background: var(--line-strong, var(--line-2)); }
+.today-clock__bar.is-done { opacity: .45; }
+.today-clock__bar:hover, .today-clock__bar:focus-visible { background: var(--text); opacity: 1; z-index: 3; outline: 2px solid var(--text-2); outline-offset: 1px; }
+.today-clock__tip { display: none; position: absolute; bottom: calc(100% + 6px); left: var(--tip-shift, 0px); z-index: 4; width: max-content; max-width: var(--tip-max, 320px); box-sizing: border-box; padding: 4px 8px; border-radius: var(--r-compact);
+  background: var(--surface-solid, var(--surface)); box-shadow: 0 0 0 1px var(--line-2), 0 4px 12px rgba(0, 0, 0, .12); color: var(--text); font-size: 14px; line-height: 20px; text-align: left; white-space: normal; overflow-wrap: anywhere; pointer-events: none; }
+.today-clock__bar:hover .today-clock__tip, .today-clock__bar:focus-visible .today-clock__tip { display: block; }
+.today-clock__now { position: absolute; top: 24px; height: 18px; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; z-index: 2; }
+.today-clock__now-time { position: absolute; top: 40px; font-size: 13px; line-height: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; z-index: 2; background: var(--bg); padding: 0 2px; }
+.today-clock__agents { position: absolute; left: 0; right: 0; top: 56px; height: 8px; }
+.today-clock__work { position: absolute; top: 2px; height: 4px; display: block; background: var(--text-3); }
+.today-clock__work:hover, .today-clock__work:focus-visible { background: var(--text); }
+.today-clock__work.is-private { background: var(--line-2); }
+
+/* ───────────── The list ───────────── */
+.today-day { margin: 0 0 28px; min-width: 0; }
+.today-zones .today-day__title { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.today-zones .today-day__quiet { margin: 6px 0; color: var(--ink-2); font-size: 15px; }
+.today-day__list { display: grid; max-width: 820px; border-top: 1px solid var(--line); }
+.today-day__list > .work-request--compact, .today-day__list > details > .work-request--compact,
+.today-agenda__rows > .work-request--compact { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.today-day .work-request__title { font-size: 17px; }
+.today-day .private-group { padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+/* The row grid of part 1, with one more control column for « Not today » and the « … » menu. */
+.today-day .work-request.work-request--compact.has-lead { grid-template-columns: 52px 20px minmax(0, 1fr) auto; position: relative; }
+.today-day .has-lead > .work-request__lead { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+.today-day .has-lead > .work-request__control { grid-column: 2; grid-row: 1; }
+.today-day .has-lead > .work-request__title, .today-day .has-lead > .work-request__edit-title { grid-column: 3; grid-row: 1; }
+.today-day .has-lead > .work-request__line, .today-day .has-lead > .todo-postponed { grid-column: 3; }
+.today-day .has-lead > .todo-more, .today-day .has-lead > .work-request__acts, .today-day .today-left__now.has-lead > .today-left__acts { grid-column: 4; grid-row: 1 / span 2; align-self: center; }
+.today-day .work-request__acts, .today-day .today-left__acts { display: flex; align-items: center; gap: 4px; position: relative; z-index: 1; }
+.today-day .is-openable:hover { background: var(--surface-muted); }
+.today-day .is-openable > .work-request__lead, .today-day .is-openable > .work-request__control, .today-day .is-openable > .todo-more,
+.today-day .is-openable a, .today-day .is-openable input { position: relative; z-index: 1; }
+
+/* « Not today »: the « … » button's place and look; shown on hover and focus, always on a touch screen. */
+.today-day__skip { opacity: 0; }
+.today-day__row:hover .today-day__skip, .today-day__row:focus-within .today-day__skip, .today-day__skip:focus-visible { opacity: 1; }
+@media (hover: none), (max-width: 600px) { .today-day__skip { opacity: 1; } }
+/* On a phone, a to-do keeps one button: « Not today » is the first line of its « … » menu. */
+@media (max-width: 600px) { .today-day__skip.has-menu { display: none; } }
+
+/* A late row: its time in bold, like a late date on Work. A done row stays in place, struck (work-board.css). */
+.today-day .today-left__time.is-late { font-weight: 700; }
+.today-day .today-day__row.is-done > .work-request__lead .today-left__time { color: var(--ink-2); }
+
+/* A calendar block alone: a square mark where a to-do has its box. */
+.today-day__block { display: block; width: 10px; height: 10px; margin: 5px 0 0 3px; background: var(--ink-3, var(--ink-2)); }
+.today-day__event.is-done .work-request__title { text-decoration: line-through; color: var(--ink-2); }
+
+/* Earlier: past blocks, folded and counted. */
+.today-day__earlier > summary, .today-day__older > summary { cursor: pointer; padding: 8px 0; font-size: 14px; color: var(--ink-2); list-style: none; border-bottom: 1px solid var(--line); }
+.today-day__earlier > summary::-webkit-details-marker, .today-day__older > summary::-webkit-details-marker { display: none; }
+.today-day__earlier > summary::before, .today-day__older > summary::before { content: '▸'; display: inline-block; width: 16px; }
+.today-day__earlier[open] > summary::before, .today-day__older[open] > summary::before { content: '▾'; }
+
+/* Now: one rule across the list, its time on the left edge. */
+.today-day__now { position: relative; height: 0; border-top: 2px solid var(--ink); margin: 11px 0; }
+.today-day__now > em { position: absolute; left: 0; top: -12px; padding: 1px 6px; background: var(--ink); color: var(--bg, var(--surface)); font-size: 14px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 20px; }
+
+/* Today, no time. */
+.today-day__untimed { margin-top: 20px; }
+.today-zones .today-day__section { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.today-day__count { font-variant-numeric: tabular-nums; color: var(--ink-3, var(--ink-2)); }
+
+/* Later · n → Work: one line, never the rows. */
+.today-day__later { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 820px; margin-top: 16px; padding: 10px 0;
+  border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15px; text-decoration: none; }
+.today-zones a.today-day__later { color: var(--ink-2); }
+.today-zones a.today-day__later:hover { color: var(--ink); }
+.today-day__later-n { color: var(--ink); font-weight: 500; }
+.today-day__later-go { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.today-day__later:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 2px; }
+
+/* The cards to answer, above the list. */
+.today-zones .today-day__cards { max-width: 820px; margin: 0 0 24px; }
+
+/* The block part of a row's peek (#446): « Open » and the notes. */
+.today-day__peek-block { margin-top: 18px; }
+.today-day__peek-block .cal-panel__label { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.today-day__peek-block .cal-panel__notes { margin-top: 12px; }
+
+/* ───────────── Agenda: the timed day by hour; untimed rows and Later on the right ───────────── */
+.today-agenda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 32px; align-items: start; }
+.today-agenda__day { min-width: 0; border-top: 1px solid var(--line); }
+.today-agenda__hour { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; border-bottom: 1px solid var(--line); }
+.today-agenda__h { padding-top: 8px; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.today-agenda__rows { min-width: 0; }
+.today-agenda__rows > .work-request--compact:last-child { border-bottom: 0; }
+.today-agenda__side .today-day__untimed { margin-top: 0; }
+.today-agenda__side .today-day__later { margin-top: 12px; }
+.today-agenda .today-day__earlier > summary { padding-left: 0; }
+
+@media (max-width: 900px) {
+  .today-agenda { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 600px) {
+  .today-day .work-request.work-request--compact.has-lead { grid-template-columns: 48px 20px minmax(0, 1fr) auto; }
+  .today-agenda__hour { grid-template-columns: 28px minmax(0, 1fr); }
+  .today-day__later { min-height: 44px; }
+  .today-day__earlier > summary, .today-day__older > summary { min-height: 44px; box-sizing: border-box; display: flex; align-items: center; }
+}
+
+/* #446's « Open » and notes, on Today's peek: the button and its destination side by side; the notes keep their lines. */
+.today-day__peek-block .cal-panel__go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.today-day__peek-block .cal-panel__dest { color: var(--ink-2); font-size: 14px; overflow-wrap: anywhere; }
+.today-day__peek-block .cal-panel__quiet { margin: 0; color: var(--ink-2); font-size: 15px; }
+.today-day__peek-block .cal-panel__detail { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5; }

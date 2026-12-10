@@ -1,0 +1,37 @@
+/*
+ * Board adapter for a self-contained source panel. Loaded after the source
+ * styles: it gives the page tokens the board's palette and fonts and removes
+ * the page around the panel. The panel's own controls, grid and tables keep
+ * their source layout; semantic colours stay as the source defines them.
+ * Tokens harmonized: --bg --surface --ink --muted --line --code-bg
+ * --font-display --font-body --font-mono.
+ */
+
+:root[data-theme], :root[data-theme] body {
+  --font-display: "New York", ui-serif, "Iowan Old Style", Charter, "Source Serif 4", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="light"], :root[data-theme="light"] body {
+  color-scheme: light;
+  --bg: #f5f4f0; --surface: #ffffff; --ink: #1d1b18; --muted: #6b665e; --line: rgba(60, 48, 30, .17); --code-bg: #f1efea;
+}
+:root[data-theme="dark"], :root[data-theme="dark"] body {
+  color-scheme: dark;
+  --bg: #1c1b19; --surface: #232220; --ink: #f0ede6; --muted: #a9a49b; --line: rgba(255, 245, 230, .16); --code-bg: #2b2a27;
+}
+
+/* No page around the panel: the board's own frame is the only box. */
+html, body { margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; background: transparent !important; }
+html { overflow: hidden; }
+html.bpa-clamped { overflow-y: auto; }
+body { color: var(--ink); font: 15px/1.5 var(--font-body); -webkit-text-size-adjust: 100%; }
+.bpa { position: relative; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 14px 16px 16px; }
+.bpa > * { margin-top: 0; margin-bottom: 0; max-width: none; }
+
+/* Positioned to the page in the source (a sticky step bar): in its own frame it simply leads the panel. */
+.bpa [data-board-unpinned] { position: static !important; top: auto !important; bottom: auto !important; box-shadow: none !important; }
+
+.bpa-notice { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--bg); color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.bpa-notice.is-alert { background: rgba(180, 55, 42, .12); color: var(--ink); }
+.bpa-notice code { font: 12px/1.4 var(--font-mono); overflow-wrap: anywhere; }

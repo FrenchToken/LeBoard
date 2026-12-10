@@ -1,0 +1,162 @@
+/* Replay engine 1: the page shell. inject.py inlines this file in place of <link rel="stylesheet" href="engine.css">.
+   Neutral tokens only. A page adds its own world tokens (one colour per part of its world) in its own <style>,
+   after this file, for light and dark. Never rename these tokens to a domain (pod, runner...) here. */
+:root {
+  --bg: #edf0f3; --surface: #ffffff; --surface-2: #f6f8fa; --ink: #18212b; --muted: #5a6672; --line: #c6cfd8;
+  --accent: #4a4fb0;           /* buttons, focus ring */
+  --ok: #2c7a43; --bad: #b2362b; --warn: #9c5d0c;
+  --ok-tint: #e8f4ec; --bad-tint: #fbeceb; --warn-tint: #fbf1e3;
+  --hi-bg: #fff3c9;            /* a value that changed in this step */
+  --hi-stroke: #e0a800;        /* pulse ring and auto glow */
+  --code-bg: #f3f5f8; --band: #e3e8ed;
+  /* six categorical hues for the parts of a world; tints are computed */
+  --hue-1: #2f62a8; --hue-2: #17768a; --hue-3: #9c5d0c; --hue-4: #7a4ca0; --hue-5: #3d556e; --hue-6: #4a4fb0;
+  --hue-1-tint: color-mix(in srgb, var(--hue-1) 10%, var(--surface)); --hue-2-tint: color-mix(in srgb, var(--hue-2) 10%, var(--surface));
+  --hue-3-tint: color-mix(in srgb, var(--hue-3) 10%, var(--surface)); --hue-4-tint: color-mix(in srgb, var(--hue-4) 10%, var(--surface));
+  --hue-5-tint: color-mix(in srgb, var(--hue-5) 10%, var(--surface)); --hue-6-tint: color-mix(in srgb, var(--hue-6) 10%, var(--surface));
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161c; --surface: #19212a; --surface-2: #1e2731; --ink: #e7ecf1; --muted: #9eabb7; --line: #364452;
+    --accent: #a6a9f2; --ok: #7fd096; --bad: #f28b80; --warn: #e6a650;
+    --ok-tint: #17291e; --bad-tint: #33191a; --warn-tint: #2c2214;
+    --hi-bg: #3d3520; --code-bg: #141a21; --band: #0c1015;
+    --hue-1: #7fb2ef; --hue-2: #5fc3d6; --hue-3: #e6a650; --hue-4: #c79ff0; --hue-5: #8ea8c3; --hue-6: #a6a9f2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161c; --surface: #19212a; --surface-2: #1e2731; --ink: #e7ecf1; --muted: #9eabb7; --line: #364452;
+  --accent: #a6a9f2; --ok: #7fd096; --bad: #f28b80; --warn: #e6a650;
+  --ok-tint: #17291e; --bad-tint: #33191a; --warn-tint: #2c2214;
+  --hi-bg: #3d3520; --code-bg: #141a21; --band: #0c1015;
+  --hue-1: #7fb2ef; --hue-2: #5fc3d6; --hue-3: #e6a650; --hue-4: #c79ff0; --hue-5: #8ea8c3; --hue-6: #a6a9f2;
+  color-scheme: dark;
+}
+
+/* ---- page ---- */
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); margin: 0;
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; }
+.wrap > section { display: grid; gap: 16px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 27px; font-weight: 700; }
+h3 { font-size: 20px; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+code, pre { font-family: var(--font-mono); font-size: 14.5px; }
+:not(pre) > code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--font-display); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { font-size: 19px; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+.src { font-size: 14px; color: var(--muted); }
+header.top { display: grid; gap: 12px; }
+.video { background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); margin: 0; }
+.video video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.answer h3 { font-size: 18px; }
+.answer .q { font-size: 15px; color: var(--muted); font-style: italic; }
+.checks { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+button { font: inherit; font-size: 15px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
+
+/* ---- the replay widget (built by the engine inside #replay) ---- */
+.mapbox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: grid; gap: 6px; }
+.mapscroll { overflow-x: auto; }
+.mapscroll svg { display: block; width: 100%; min-width: 980px; height: auto; }
+.capline { min-height: 1.6em; font-size: 17px; text-align: center; color: var(--ink); padding: 2px 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dots { display: flex; flex-wrap: wrap; gap: 5px; }
+.dots button { width: 34px; padding: 5px 0; font-family: var(--font-mono); font-size: 14px; }
+.dots button[aria-current="step"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+#replay { display: grid; gap: 16px; }
+.replaygrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .replaygrid { grid-template-columns: 1fr; } }
+.stepcard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
+.stepcard .mode { justify-self: start; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 10px; border-radius: 99px; border: 2px solid currentColor; }
+.stepcard .path { font-family: var(--font-mono); font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.stepcard .basis { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; border-top: 1px dashed var(--line); padding-top: 8px; }
+
+/* ---- the state panel: blocks of kind tree, list, table, kv, verdict ---- */
+.state { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px; min-width: 0; }
+.state h3 { font-size: 15px; font-family: var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+.state h3 code { text-transform: none; letter-spacing: 0; }
+.state .blk { display: grid; gap: 4px; min-width: 0; }
+.tree { font-family: var(--font-mono); font-size: 14px; line-height: 1.6; overflow-x: auto; white-space: pre; margin: 0; padding: 8px 10px; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--line); }
+.plist { list-style: none; margin: 0; padding: 4px 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.5; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--line); overflow-x: auto; }
+.plist li { padding: 2px 10px; overflow-wrap: anywhere; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.ptable { border-collapse: collapse; width: 100%; font-family: var(--font-mono); font-size: 14px; }
+.ptable th { text-align: left; font-weight: 600; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 4px 10px; white-space: nowrap; }
+.ptable td { padding: 4px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.ptable tbody tr:first-child td { border-top: 0; }
+.pkv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; padding: 8px 10px; font-family: var(--font-mono); font-size: 14px; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--line); }
+.pkv dt { color: var(--muted); }
+.pkv dd { margin: 0; overflow-wrap: anywhere; }
+.verdict { font-family: var(--font-mono); font-size: 14px; padding: 6px 10px; border-radius: 6px; border: 2px solid var(--line); }
+.verdict.tone-bad { border-color: var(--bad); color: var(--bad); }
+.verdict.tone-ok { border-color: var(--ok); color: var(--ok); }
+.chg, .verdict.chg, .plist li.chg, .ptable .chg, .pkv dd.chg { background: var(--hi-bg); }
+.t-ok { color: var(--ok); } .t-bad { color: var(--bad); } .t-mut { color: var(--muted); } .t-warn { color: var(--warn); }
+.t-new { color: var(--accent); font-weight: 700; }
+.note { font-size: 15px; color: var(--muted); }
+
+/* ---- drill ("Your turn") ---- */
+.ex { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: grid; gap: 12px; min-width: 0; }
+.ex .tag { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+pre.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0; line-height: 1.5; }
+pre.code .ln { color: var(--muted); user-select: none; display: inline-block; width: 3.4em; }
+textarea { width: 100%; min-height: 100px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
+.sendbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---- the world (SVG) ---- */
+/* white-space: pre keeps leading spaces, so code and terminal lines can be indented */
+svg.world text { font-family: var(--font-body); fill: var(--ink); white-space: pre; }
+svg.world .ti { font-family: var(--font-display); font-weight: 700; }
+svg.world .mo { font-family: var(--font-mono); }
+svg.world .mu { fill: var(--muted); }
+svg.world .it { font-style: italic; }
+svg.world .b { font-weight: 700; }
+svg.world text.f-ok { fill: var(--ok); } svg.world text.f-bad { fill: var(--bad); } svg.world text.f-warn { fill: var(--warn); }
+svg.world text.f-accent { fill: var(--accent); }
+svg.world text.f-hue-1 { fill: var(--hue-1); } svg.world text.f-hue-2 { fill: var(--hue-2); } svg.world text.f-hue-3 { fill: var(--hue-3); }
+svg.world text.f-hue-4 { fill: var(--hue-4); } svg.world text.f-hue-5 { fill: var(--hue-5); } svg.world text.f-hue-6 { fill: var(--hue-6); }
+.box { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+/* the pulse ring; a world drawn in rooms at 1/3 size sets --hl-width: 2.5 (it renders at 7.5 px) */
+.hl { fill: none; stroke: var(--hi-stroke); stroke-width: var(--hl-width, 7); opacity: 0; }
+.ico { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.tok text { font-family: var(--font-mono); }
+.row.ghost text { opacity: .55; }
+.row.ghost .nm { text-decoration: line-through; }
+/* ghost(id, t): a part that is no longer live stays legible as a dashed, muted outline (not the 28 % of dim).
+   stroke and fill-opacity inherit, so the text rule restores them: words stay unstroked and fully legible */
+svg.world .ghosted :not(text):not(tspan), svg.world .ghosted:not(text) { stroke: var(--muted) !important; stroke-dasharray: 8 7 !important; fill-opacity: .25; }
+svg.world .ghosted text, svg.world .ghosted tspan, svg.world text.ghosted { fill: var(--muted) !important; fill-opacity: 1; stroke: none !important; }
+
+/* ---- capture stage (video only, ?capture=1): 74 px header, the 1920x856 world, 150 px caption band ---- */
+#stage { display: none; }
+html.capture body { padding: 0; margin: 0; overflow: hidden; width: 1920px; height: 1080px; }
+html.capture #page { display: none; }
+html.capture #stage { display: grid; position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; grid-template-rows: 74px 856px 150px; background: var(--bg); }
+#stage .top { display: flex; align-items: center; gap: 18px; padding: 0 40px; border-bottom: 1px solid var(--line); background: var(--surface); }
+#stage .pill { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .07em; text-transform: uppercase; padding: 4px 14px; border-radius: 99px; border: 3px solid currentColor; white-space: nowrap; }
+#stage .chap { font-family: var(--font-display); font-weight: 700; font-size: 32px; white-space: nowrap; }
+#stage .basis { margin-left: auto; font-size: 19px; color: var(--muted); text-align: right; max-width: 980px; line-height: 1.25; }
+#stage .worldslot svg { display: block; width: 1920px; height: 856px; }
+#stage .cap { display: flex; align-items: center; justify-content: center; padding: 0 140px; background: var(--band); border-top: 1px solid var(--line); }
+#stage .cap span { font-size: 38px; line-height: 1.3; text-align: center; color: var(--ink); text-wrap: balance; }

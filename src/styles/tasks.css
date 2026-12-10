@@ -1,0 +1,60 @@
+/* #365: a task's owner groups (« À toi », « Aux agents »), its hover card, its peek and his Inbox list. */
+
+/* Owner groups on the project page: one quiet header each, the same row as before inside. */
+.ph-owner{margin-top:14px}
+.ph-owner+.ph-owner{margin-top:34px}
+.ph-owner__h{display:flex;align-items:baseline;gap:8px;margin:0;padding:0 0 6px;font:600 17px/1.3 var(--font);color:var(--text)}
+.ph-owner__h span{font:400 14px var(--font);color:var(--text-3)}
+.ph-owner .ph-group>h4{display:flex;align-items:baseline;gap:8px;margin:0 0 2px;font:600 15px var(--font);color:var(--text-2)}
+.ph-owner .ph-group>h4 span{font-weight:400;color:var(--text-3);font-size:14px}
+.ph-owner .ph-group:first-of-type{margin-top:6px}
+.ph-foldmore{margin-top:10px}
+
+/* « Aux agents »: one line per agent, folded; its tasks open under it. */
+.ph-agent{border-bottom:1px solid var(--line)}
+.ph-agent__line{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 2px;border:0;background:none;cursor:pointer;font:400 17px var(--font);color:var(--text);text-align:left}
+.ph-agent__line svg{color:var(--text-3);flex-shrink:0;transition:transform .15s var(--ease)}
+.ph-agent__line[aria-expanded="true"] svg{transform:rotate(90deg)}
+.ph-agent__line:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ph-agent__name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ph-agent__counts{margin-left:auto;font-size:15px;color:var(--text-3);white-space:nowrap}
+@media (max-width:760px){.ph-agent__counts{white-space:normal;text-align:right;line-height:1.3;max-width:62%}}
+.ph-agent__counts .is-active{color:var(--live-ink)}
+.ph-agent .ph-group{margin:0 0 8px;padding-left:22px}
+.ph-agent .ph-task:last-child{border-bottom:0}
+.task-ring{flex:none;width:12px;height:12px;margin:0 3.5px;border:1.5px solid var(--text-3);border-radius:var(--r-circle)}
+.task-ring--in-progress{border-color:var(--live)}
+.task-ring--done{border-color:var(--text-3);background:var(--text-3)}
+.ph-task--agent .ph-task__due{font-size:15px}
+.ph-task--agent .ph-task__due.is-active{color:var(--live-ink)}
+.ph-task__meta .task-links{display:inline-flex;flex-wrap:wrap;gap:4px 10px;margin-left:6px}
+
+/* The title opens the peek; hovering it shows why and done-when over the row, never pushing it. */
+.task-title{position:relative;display:inline-flex;min-width:0;max-width:100%}
+.task-title__open{display:block;min-width:0;max-width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.task-title__open:hover{text-decoration:underline;text-decoration-color:var(--line-strong,var(--text-3));text-underline-offset:3px}
+.task-title__open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.task-hint{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;width:max-content;max-width:min(440px,72vw);padding:10px 12px;
+  background:var(--surface-solid);box-shadow:var(--shadow-sheet);color:var(--text);font:400 15px/1.4 var(--font);white-space:normal;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s var(--ease) 0s,visibility 0s linear .12s}
+.task-title:hover .task-hint,.task-title__open:focus-visible+.task-hint{opacity:1;visibility:visible;transition-delay:.35s,.35s}
+.task-hint__row{display:contents}
+.task-hint__row b{font-weight:600;font-size:14px;color:var(--text-2);white-space:nowrap}
+.task-hint .is-empty,.task-part__v.is-empty{color:var(--text-3);font-style:italic}
+@media (hover:none){.task-hint{display:none}}
+
+/* The peek: the four parts, in order, each with a quiet label. */
+.task-peek__body{padding:22px 28px 56px}
+.task-peek__kicker{margin:0 0 6px;font:600 14px var(--font);color:var(--text-3)}
+.task-peek__title{margin:0 0 16px;font:600 30px/1.2 var(--font-title);letter-spacing:var(--track-display);overflow-wrap:anywhere}
+.task-part{margin-top:22px}
+.task-part h3{margin:0 0 4px;font:600 15px var(--font);color:var(--text-2)}
+.task-part__v{display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.task-part__note{font-size:15px;color:var(--text-3)}
+.task-quote{font-style:italic;color:var(--text-2)}
+.task-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.task-link{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.task-link.is-path{text-decoration:none;font-family:var(--mono);font-size:14px;color:var(--text-2)}
+@media (max-width:760px){.task-peek__body{padding:18px 16px 56px}.task-peek__title{font-size:26px}}
+
+.ph-owner__none{padding:10px 2px;border-bottom:1px solid var(--line)}

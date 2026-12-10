@@ -1,0 +1,22 @@
+{
+  "id": "coach",
+  "title": "Coach",
+  "enabled": false,
+  "purpose": "User-enabled coach support.",
+  "steps": [
+    {
+      "id": "manual",
+      "title": "Discuss the next step",
+      "actor": "agent:coach",
+      "trigger": "Only after the user enables this role",
+      "reads": [
+        "User goals"
+      ],
+      "writes": [
+        "Dated notes with evidence"
+      ],
+      "status": "not built",
+      "does": "No schedule is installed by this template."
+    }
+  ]
+}

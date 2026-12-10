@@ -1,0 +1,67 @@
+/*
+ * Focus, English: the Coach's project of the week or weekend at the top of Today (#156).
+ */
+
+export const focusEn = {
+  label: 'Focus',
+  horizon: { weekend: 'weekend', week: 'week', month: 'month' },
+  /** "This weekend", "This week", "This month". */
+  current: { weekend: 'This weekend', week: 'This week', month: 'This month' },
+  past: { weekend: 'Weekend', week: 'Week', month: 'Month' },
+  today: 'Today', tomorrow: 'Tomorrow', yesterday: 'Yesterday',
+  allSteps: (n: number) => `All ${n} steps`,
+  hideSteps: 'Hide steps',
+  history: 'History',
+  historyTitle: 'Focus history',
+  historyHeading: 'Weeks and weekends',
+  historyEmpty: 'Past weeks and weekends appear here as they end, with what got done.',
+  compact: 'Compact',
+  compactTitle: 'Show this project on one line',
+  full: 'Full view',
+  fullTitle: 'Show the whole project',
+  doneOf: (done: number, total: number) => ({ count: String(done), rest: ` of ${total} done` }),
+  missedCount: (n: number) => ({ count: String(n), rest: ' missed' }),
+  withAgent: (n: number) => `${n} with an agent`,
+  progressLabel: (done: number, total: number, missed: number, agent: number) =>
+    `${done} of ${total} steps done${missed ? `, ${missed} missed` : ''}, ${agent} with an agent`,
+  nextForYou: 'Next for you',
+  missedWas: (slot: string) => `Missed · was ${slot}`,
+  missedHint: 'Reschedule it, or drop it.',
+  noSlot: 'No slot yet',
+  inTime: (words: string) => `in ${words}`,
+  nowOn: 'now',
+  nothingLeft: 'Nothing left for you.',
+  agentsHaveRest: 'The agents have the rest.',
+  later: 'Later',
+  laterTitle: 'Move it to the next day, same time',
+  tomorrowButton: 'Tomorrow',
+  tomorrowTitle: 'Move it to tomorrow, same time',
+  drop: 'Drop',
+  done: 'Done',
+  next: 'Next',
+  you: 'You',
+  state: { done: 'Done', dropped: 'Dropped', missed: 'Missed', todo: 'To do', open: 'Open' },
+  stepsLabel: 'Steps',
+  nextLine: (title: string, slot: string) => `Next: ${title}${slot ? ` · ${slot}` : ''}`,
+  missedLine: (title: string, slot: string) => `Missed: ${title}${slot ? ` · ${slot}` : ''}`,
+  noNext: 'Nothing left for you',
+  doneCount: (done: number, total: number) => `${done} of ${total} done`,
+  historyCounts: (done: number, missed: number, dropped: number, open: number) =>
+    `${done} done · ${missed} missed · ${dropped} dropped${open ? ` · ${open} open` : ''}`,
+  empty: 'No project for this week or weekend yet. The Coach sets one.',
+  unreadable: 'Projects file unreadable',
+  unreadableTitle: (detail: string) => `The Coach's projects.json does not match its contract: ${detail}`,
+  privateProject: 'Private project',
+  privateStep: 'Private step',
+  toast: {
+    done: 'Done · the Coach sees it',
+    dropped: 'Dropped · the Coach sees it',
+    moved: (slot: string) => `Moved to ${slot} · the Coach sees it`,
+    undo: 'Undo',
+    conflict: 'The Coach changed this project just now. It is reloaded: choose again.',
+    readOnly: 'Observer mode is read-only. Nothing was saved.',
+    failed: 'Your change could not be saved. The project is reloaded.',
+  },
+};
+
+export type FocusMessages = typeof focusEn;

@@ -1,0 +1,385 @@
+/*
+ * Apprendre: one space, three tabs (Sources, Savoir, Progrès) and one tree.
+ * The tree hugs the app's sidebar, the reading column follows it at 68ch,
+ * a document's own contents take the right margin only when there is room.
+ * Body text 17px, nothing under 14px, serif titles, hairlines instead of
+ * boxes, one accent (--signal). Below 880px of page, or with the assistant
+ * open, the tree folds behind a toggle under the tabs.
+ */
+
+.ap { --ap-tree: var(--column-learn-w, 288px); --ap-gutter: 44px; --measure: 68ch; container: ap / inline-size; position: relative; min-height: 0; }
+
+/* ───────────── Tabs ───────────── */
+
+.ap__bar {
+  flex: none; display: grid; grid-template-columns: var(--ap-tree) minmax(0, 1fr) auto; align-items: end;
+  border-bottom: 1px solid var(--line); background: var(--canvas);
+}
+.ap__title {
+  align-self: stretch; display: flex; align-items: flex-end; padding: 0 20px 13px; border-right: 1px solid var(--line);
+  font: 600 20px/1.2 var(--font-serif); letter-spacing: -.01em; color: var(--ink);
+}
+.ap__tabs { display: flex; gap: 28px; min-width: 0; padding: 0 var(--ap-gutter); }
+.ap__tab {
+  position: relative; display: inline-flex; align-items: center; padding: 18px 0 13px; color: var(--ink-3);
+  font-size: 16px; font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap;
+}
+.ap__tab:hover { color: var(--ink); }
+.ap__tab.is-current { color: var(--ink); font-weight: 600; }
+.ap__tab.is-current::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: var(--r-sm) var(--r-sm) var(--r-pane) var(--r-pane); background: var(--signal); }
+.ap__tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.ap__notes { display: flex; align-items: end; justify-content: flex-end; gap: 16px; min-width: 0; }
+.ap__warn { display: inline-flex; align-items: center; gap: 6px; margin: 0 var(--ap-gutter) 13px 0; color: var(--caution-ink); font-size: 14px; }
+
+/* ───────────── The tree beside the reading ───────────── */
+
+.ap__body { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--ap-tree) minmax(0, 1fr); }
+.ap__tree { position: relative; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 12px 48px 10px; border-right: 1px solid var(--line); }
+.ap__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.ap .ctree__doc--group > .ctree__docs { margin-top: 2px; }
+.ap .ctree__link { color: var(--ink-2); }
+.ap .ctree__link.is-current:not([aria-current]) { color: var(--ink); }
+
+/* ───────────── Reading: the reader in this space ───────────── */
+
+.ap .ndoc, .ap .ndoc.has-nav { display: block; max-width: none; margin: 0; padding: 30px var(--ap-gutter) 88px; }
+.ap .ndoc__nav { display: none; }
+.ap .ndoc.is-wide .ndoc__layout { grid-template-columns: minmax(0, var(--measure)) 220px; gap: 48px; }
+.ap .ndoc.is-wide .ndoc__toc { top: 24px; }
+.ap .ndoc__eyebrow { margin-bottom: 4px; }
+@container reading (max-width: 880px) {
+  .ap .ndoc.has-nav > .ndoc__nav, .ap .ndoc.has-nav .ndoc__main > * { margin-inline: 0; }
+}
+
+/* What a page is, at a glance: a source in neutral, a concept in the accent. */
+.ap-label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--ink-3); font-size: 14px; }
+.ap-kind {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 4px 12px 4px 9px; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .01em;
+}
+.ap-kind svg { flex: none; }
+.ap-label--source .ap-kind { color: var(--ink-2); background: var(--surface-muted); box-shadow: inset 0 0 0 1px var(--line); }
+.ap-label--concept .ap-kind { color: var(--signal-ink); background: var(--signal-soft); }
+.ap-label__where { color: var(--ink-3); text-decoration: none; }
+a.ap-label__where:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ap-label__original { display: inline-flex; align-items: center; gap: 4px; color: var(--signal-ink); font-weight: 500; text-decoration: none; }
+.ap-label__original:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/*
+ * The reader's measure is 68ch of its 14px base (600px): the blocks added to it
+ * and the space's own pages keep that same column, their text at 17px inside.
+ */
+.ap-intro { max-width: calc(68ch * 14 / 17); margin: -6px 0 26px; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.ap-intro__label { color: var(--signal-ink); font-weight: 600; }
+.ap-after { max-width: 68ch; margin-top: 44px; font-size: 14px; }
+.ap-after > * { font-size: 17px; }
+.ap-after .nlesson-steps { margin-top: 32px; }
+.ap-note { max-width: 68ch; margin-top: 24px; }
+
+/* ───────────── Pages of the space (lists, a collection, a concept) ───────────── */
+
+.apage-view { scroll-padding-top: 16px; }
+.apage { max-width: calc(68ch + 2 * var(--ap-gutter)); padding: 30px var(--ap-gutter) 88px; color: var(--ink); font-size: 14px; line-height: 1.6; }
+.apage > * { font-size: 17px; }
+.apage--wide { max-width: calc(960px + 2 * var(--ap-gutter)); }
+.apage__head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+.apage__head .ap-label { margin-bottom: 6px; }
+.apage__title { font: 600 clamp(28px, 3.2vw, 36px)/1.15 var(--font-serif); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.apage__lead { color: var(--ink-2); font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+.apage .cnote { margin-top: 4px; }
+
+/* Sections apart by space alone: the rows inside carry the hairlines. */
+.asec { margin-top: 46px; }
+.apage__head + .asec { margin-top: 10px; }
+.asec__title { display: flex; align-items: baseline; gap: 10px; font: 600 22px/1.25 var(--font-serif); letter-spacing: -.01em; color: var(--ink); }
+.asec__count { color: var(--ink-3); font: 500 15px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.asec__intro { margin-top: 4px; color: var(--ink-3); font-size: 15px; line-height: 1.5; }
+.asec__empty { margin-top: 8px; color: var(--ink-2); font-size: 17px; line-height: 1.55; }
+
+/* Lists of collections and resources: one line each, on hairlines. */
+.alist { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.alist__item { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.alist__title { color: var(--ink); font: 600 18px/1.3 var(--font-serif); text-decoration: none; overflow-wrap: anywhere; }
+.alist__title::after { content: ""; position: absolute; inset: 0; }
+.alist__item:hover { background: linear-gradient(to right, transparent, var(--hover) 12%, var(--hover) 88%, transparent); }
+.alist__title:focus-visible { outline: none; }
+.alist__title:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r-sm); }
+.alist__meta { color: var(--ink-3); font-size: 15px; }
+
+/* The concepts a source or a collection feeds. */
+.ap-concepts { margin-top: 40px; }
+.ap-concepts__list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
+.ap-concepts__list li { display: flex; flex-direction: column; gap: 1px; padding: 9px 0 9px 22px; border-bottom: 1px solid var(--line); }
+.ap-concept-link { position: relative; align-self: flex-start; color: var(--ink); font-weight: 600; text-decoration: none; }
+.ap-concept-link svg { position: absolute; left: -22px; top: .3em; color: var(--signal-ink); }
+.ap-concept-link:hover { color: var(--signal-ink); }
+.ap-concepts__domain { color: var(--ink-3); font-size: 14px; }
+
+/* Savoir's map: each domain, its concepts in columns. */
+.adomain__list { list-style: none; margin: 12px 0 0; padding: 0; columns: 2 300px; column-gap: 44px; }
+.adomain__list li { break-inside: avoid; padding: 5px 0; line-height: 1.4; }
+.adomain__concept { color: var(--ink); text-decoration: none; }
+.adomain__concept:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.adomain__mark { margin-left: 8px; color: var(--signal-ink); font-size: 14px; }
+
+/* « Vu dans »: where the concept is explained, collection by collection. */
+.aseen__group, .averify__doc { margin-top: 16px; }
+.aseen__collection { margin-bottom: 4px; color: var(--ink-3); font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+.aseen__list, .averify__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.aseen__doc { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.aseen__link { align-self: flex-start; color: var(--ink); font-weight: 600; text-decoration: none; }
+.aseen__link:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.aseen__place { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.aseen__place::before { content: "↳ "; color: var(--ink-3); }
+
+/* « Vérifier »: links to the questions where they live, with where you stand. */
+.averify__item { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.averify__link { min-width: 0; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.averify__link:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.averify__item .astate { flex: none; font-size: 14px; }
+
+/* « Ton travail »: one answer per line. */
+.awork { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.awork__row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; align-items: baseline; gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.awork__when { color: var(--ink-3); font-size: 15px; font-variant-numeric: tabular-nums; }
+.awork__what { display: flex; flex-direction: column; min-width: 0; }
+.awork__question { color: var(--ink); overflow-wrap: anywhere; }
+.awork__doc { color: var(--ink-3); font-size: 14px; }
+.awork__verdict { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.awork__verdict--pass { color: var(--live-ink); }
+.awork__verdict--partial { color: var(--caution-ink); }
+.awork__verdict--fail { color: var(--danger-ink); }
+.awork__verdict--ungraded, .awork__verdict--pending { color: var(--ink-3); font-weight: 500; }
+.awork__open { color: var(--signal-ink); font-size: 15px; text-decoration: none; white-space: nowrap; }
+.awork__open:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────────── Progrès: the learning page, without its header ───────────── */
+
+.ap .plearn--embedded .ppage { max-width: calc(1060px + 2 * var(--ap-gutter)); margin: 0; padding: 26px var(--ap-gutter) 64px; }
+.plearn__read { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 18px; color: var(--ink-3); font-size: 14px; }
+
+/* ───────────── Folded: the tree behind a toggle under the tabs ───────────── */
+
+.ap.is-folded .ap__bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+.ap.is-folded .ap__title { padding: 0 6px 13px var(--ap-gutter); border-right: 0; }
+.ap__title { gap: 6px; }
+.ap__fold { flex: none; margin: 0 0 -2px -6px; }
+.ap.is-folded .ap__fold { margin-left: calc(-1 * var(--ap-gutter) + 12px); }
+.ap.is-folded .ap__tabs { padding-left: 22px; }
+.ap.is-folded .ap__body { display: flex; flex-direction: column; }
+.ap.is-folded .ap__tree { flex: none; z-index: 5; overflow: visible; padding: 0 var(--ap-gutter); border-right: 0; border-bottom: 1px solid var(--line); background: var(--canvas); }
+.ap.is-folded .ctree.is-open .ctree__panel {
+  display: flex; position: absolute; left: 0; right: 0; top: 100%; max-height: min(72dvh, 620px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 10px max(12px, calc(var(--ap-gutter) - 14px)) 18px; border-bottom: 1px solid var(--line); background: var(--canvas);
+  box-shadow: 0 22px 36px -22px rgba(30, 24, 15, .35);
+}
+
+/* A phone: 16px gutters, the tabs take the whole bar. */
+@container ap (max-width: 600px) {
+  .ap__title { display: none; }
+  .ap__bar, .ap.is-folded .ap__bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .ap__tabs, .ap.is-folded .ap__tabs { gap: 22px; padding: 0 16px; }
+  .ap__tab { padding-top: 14px; }
+  .ap.is-folded .ap__tree { padding: 0 16px; }
+  .ap.is-folded .ctree.is-open .ctree__panel { padding: 8px 8px 16px; }
+  .ap .ndoc, .ap .ndoc.has-nav, .apage, .ap .plearn--embedded .ppage { padding: 18px 16px 56px; }
+  .apage__title { font-size: 28px; }
+  .awork__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .awork__when { grid-column: 1 / -1; }
+  .awork__open { grid-column: 2; }
+  .adomain__list { columns: 1; }
+}
+
+@media print {
+  .ap__bar, .ap__tree { display: none !important; }
+  .ap__body { display: block; }
+}
+
+/* ───────────── Learn by theme: topics, paths, topic pages, progress ───────────── */
+
+/* The path filter: plain words on a hairline, the chosen one underlined. */
+.atopic-filter { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.atopic-filter__item { position: relative; padding: 4px 0; color: var(--ink-3); font-size: 15px; text-decoration: none; }
+.atopic-filter__item:hover { color: var(--ink); }
+.atopic-filter__item.is-current { color: var(--ink); font-weight: 600; }
+.atopic-filter__item.is-current::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 2px; border-radius: var(--r-sm) var(--r-sm) var(--r-pane) var(--r-pane); background: var(--signal); }
+
+/* Topics of an axis; a group is a muted heading over its own topics, never a link. */
+.atopics { list-style: none; margin: 10px 0 0; padding: 0; columns: 2 300px; column-gap: 44px; }
+.atopics .atopics { columns: 1; margin: 2px 0 6px; padding-left: 14px; border-left: 1px solid var(--line); }
+.atopics__item, .atopics__group { break-inside: avoid; padding: 5px 0; line-height: 1.4; }
+.atopics__link { color: var(--ink); text-decoration: none; }
+.atopics__link:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.atopics__heading { color: var(--ink-3); font-size: 15px; font-weight: 600; }
+.atopics__mark { margin-left: 8px; color: var(--signal-ink); font-size: 14px; }
+.atopics__mark--head { margin-left: 0; }
+
+/* One path's steps, in order. */
+.asteps { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.astep { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.astep__n { display: inline-flex; align-items: baseline; color: var(--ink-3); font: 500 15px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+.astep.is-done .astep__n { color: var(--signal-ink); }
+.astep__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.astep__title { color: var(--ink); font: 600 18px/1.3 var(--font-serif); text-decoration: none; overflow-wrap: anywhere; }
+a.astep__title:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.astep__meta { color: var(--ink-3); font-size: 15px; }
+.astep__next { color: var(--signal-ink); }
+.astep__refs { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 15px; }
+
+/* A topic page. */
+.apage .anote { margin-top: 10px; font-size: 15px; }
+.agoals { margin: 10px 0 0; padding-left: 20px; line-height: 1.55; }
+.agoals li + li { margin-top: 4px; }
+.atopic-step { margin-top: 14px; }
+.atopic-step .aseen__collection { font-size: 15px; }
+.atopic-step .nlesson-steps__of { color: var(--ink-2); font-size: 14px; white-space: normal; text-align: center; text-decoration: none; }
+.atopic-step a.nlesson-steps__of:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* #467: Learn › « Révisions du soir »: each night, then its answers by concept. */
+.night-learn__filtering { margin: 0 0 12px; color: var(--ink-2); font-size: var(--fs-cap); }
+.night-learn__all { border: 0; padding: 0; background: none; color: var(--signal-ink); font: inherit; cursor: pointer; }
+.night-learn__all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.night-learn__night { padding: 14px 0 6px; border-top: 1px solid var(--line); }
+.night-learn__day { margin: 0 0 6px; font: 600 17px/1.3 var(--font-serif); color: var(--ink); }
+.night-learn__day span { font: 400 var(--fs-cap)/1.3 var(--font-sans); color: var(--ink-3); }
+.night-learn__group { margin: 8px 0 12px; }
+.night-learn__concept { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 4px; font-size: 15px; font-weight: 400; }
+.night-learn__filter { border: 1px solid var(--line-2); border-radius: var(--r-pill); padding: 2px 10px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.night-learn__filter:hover { border-color: var(--signal-ink); }
+.night-learn__filter[aria-pressed="true"] { border-color: var(--signal-ink); color: var(--signal-ink); background: color-mix(in srgb, var(--signal) 10%, transparent); }
+.night-learn__open { color: var(--ink-3); font-size: var(--fs-cap); text-decoration: none; }
+.night-learn__open:hover { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.night-learn__answers { list-style: none; margin: 0; padding: 0; }
+/* The result beside the question; in a narrow column (Learn at 900 px keeps about 320 px) it goes on its own line above. */
+.night-learn__answer { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.night-learn__result { flex: 0 0 6rem; }
+.night-learn__body { flex: 1 1 15rem; min-width: 0; }
+.night-learn__answer:last-child { border-bottom: 0; }
+.night-learn__result { color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.5; padding-top: 1px; }
+.night-learn__result--correct { color: var(--signal-ink); font-weight: 600; }
+.night-learn__result--incorrect { color: var(--ink); font-weight: 600; }
+.night-learn__ask { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.night-learn__line { margin: 2px 0 0; color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.45; overflow-wrap: anywhere; }
+.night-learn__from a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.night-learn__from a:hover { color: var(--signal-ink); }
+
+/* Progress: the topics being learned. */
+.atopic-progress .alist__title { font-size: 18px; }
+.atopic-progress__meta { position: relative; z-index: 1; }
+.atopic-progress__link { color: var(--signal-ink); text-decoration: none; }
+.atopic-progress__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.atopic-status { color: var(--ink-2); }
+.atopic-status--unknown { color: var(--ink-3); font-style: italic; }
+/* « réussi seul » keeps the old « reconstruit seul » weight; « réussi » (with help) is the same colour, regular weight. */
+.atopic-status--passed-alone { color: var(--signal-ink); font-weight: 600; }
+.atopic-status--passed { color: var(--signal-ink); }
+/*
+ * Phone: every link of the line has a 44 px touch target (the page of an unmeasured reading, the last answer, the Inbox
+ * card). The hit box is an invisible ::after centred on the link: the text keeps its line height, so a wrapped line keeps
+ * the spacing of the other rows. Inline-block keeps a wrapped link one box, so the hit box covers all of it.
+ */
+.atopic-progress__link { position: relative; }
+@media (max-width: 600px), (pointer: coarse) {
+  .atopic-progress__link { display: inline-block; max-width: 100%; }
+  .atopic-progress__link::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+}
+
+.asteps__resume { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: 15px; }
+/* #467: touch screens: the concept filter and its « Ouvrir » link keep a 44 px target. */
+@media (pointer: coarse) { .night-learn__filter, .night-learn__open { min-height: 44px; display: inline-flex; align-items: center; } }
+
+/* ───────────── Mock rounds tab (#526) ───────────── */
+
+.mr { container: mr / inline-size; width: 100%; box-sizing: border-box; }
+.mr__state { margin: 0; color: var(--ink-2); font-size: 17px; }
+.mr__table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
+.mr__table thead th { padding: 12px 16px 10px 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: 15px; font-weight: 600; text-align: left; }
+.mr__table td { padding: 16px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.mr__table { table-layout: fixed; }
+.mr__table thead th:nth-child(1) { width: 84px; }
+.mr__table thead th:nth-child(2) { width: 140px; }
+.mr__table thead th:nth-child(3) { width: 218px; }
+@container mr (min-width: 900px) {
+  .mr__table thead th:nth-child(1) { width: 110px; }
+  .mr__table thead th:nth-child(2) { width: 180px; }
+  .mr__table thead th:nth-child(3) { width: 300px; }
+}
+.mr__date { white-space: nowrap; }
+.mr__date strong { display: block; font-weight: 600; color: var(--ink); }
+.mr__date span { display: block; color: var(--ink-2); font-size: 15px; }
+.mr__round { color: var(--ink); overflow-wrap: anywhere; }
+.mr__score-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mr__score { display: grid; grid-template-columns: minmax(0, 1fr) 30px 56px; align-items: center; column-gap: 10px; min-height: 28px; }
+.mr__score-name { color: var(--ink-2); font-size: 16px; overflow-wrap: anywhere; }
+.mr__score-n { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mr__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.mr__seg { height: 8px; background: var(--line-2); }
+.mr__seg.is-on { background: var(--ink-2); }
+.mr__gap, .mr__quiet, .mr__debrief { margin: 0 0 8px; }
+.mr__gap { color: var(--ink); overflow-wrap: anywhere; }
+.mr__fold { margin: 0 0 8px; }
+.mr__fold-toggle { display: flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); font: inherit; font-size: 16px; text-align: left; }
+.mr__fold-toggle svg { flex: none; color: var(--ink-3); transition: transform var(--d-1) var(--ease); }
+.mr__fold-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.mr__fold-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The opened list: a sub-row of the round, across the whole table, two columns from a 600px table. */
+.mr__sub td { padding: 14px 16px 16px 0; background: var(--lane); }
+.mr__sub-list { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.4; }
+.mr__sub-list li { break-inside: avoid; padding: 3px 0; overflow-wrap: anywhere; }
+@container mr (min-width: 601px) { .mr__sub-list { columns: 2; column-gap: 24px; } }
+.mr__link { color: var(--ink); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mr__link:hover { color: var(--signal-ink); }
+.mr__link--strong { font-weight: 600; text-decoration-thickness: 2px; }
+.mr__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Under 600px of column (a phone; a 700px window has no side tree): one block per round: date and round, then scores, then weak points. */
+@container mr (max-width: 600px) {
+  .mr__table, .mr__table tbody { display: block; }
+  .mr__table thead { display: none; }
+  .mr__row { display: block; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+  .mr__table td { display: block; width: auto; padding: 0; border: 0; }
+  .mr__date { display: flex; gap: 10px; align-items: baseline; white-space: normal; }
+  .mr__date span { display: inline; }
+  .mr__round { margin: 2px 0 12px; font-weight: 600; }
+  .mr__scores:not(:empty), .mr__weak:not(:empty) { margin-top: 4px; }
+  .mr__scores:not(:empty)::before, .mr__weak:not(:empty)::before { content: attr(data-label); display: block; margin: 8px 0 6px; color: var(--ink-3); font-size: 14px; font-weight: 600; }
+  .mr__score { grid-template-columns: minmax(0, 1fr) 40px 96px; min-height: 32px; column-gap: 12px; }
+  .mr__link { display: inline-block; padding: 10px 0; }
+  .mr__fold-toggle { min-height: 44px; }
+  .mr__sub { display: block; }
+  .mr__sub td { padding: 4px 0 14px; background: none; }
+  .mr__debrief { margin-top: 4px; }
+}
+
+/* ───────────── Courses tab (#526) ───────────── */
+
+.ac { container: ac / inline-size; width: 100%; box-sizing: border-box; }
+.ac__block { margin: 0 0 40px; }
+.ac__now { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 10px; padding: 18px 20px; background: var(--lane); }
+.ac__now-what { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ac__now-text { color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.ac__now-meta { color: var(--ink-3); font-size: 15px; }
+.ac__resume { flex: none; min-height: 44px; padding: 0 22px; display: inline-flex; align-items: center; text-decoration: none; }
+.ac__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+.ac .apage__head { margin-bottom: 28px; }
+.ac__row { border-bottom: 1px solid var(--line); }
+.ac__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 16px 0; color: var(--ink); text-decoration: none; }
+.ac__link--plain { cursor: default; }
+.ac__link:not(.ac__link--plain):hover .ac__title { color: var(--signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.ac__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The chevron sits at the row's right end (the Board's row chevron, class ract__chevron). */
+.ac__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ac__chevron { flex: none; }
+.ac__link:hover .ac__chevron { color: var(--ink-2); }
+.ac__title { font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.ac__sub { color: var(--ink-3); font-size: 15px; overflow-wrap: anywhere; }
+/* Four tabs: the pill keeps all of them in view where the tabs column is narrow (the tree takes the left column; it kept three with a 44px margin each side). */
+@container ap (max-width: 800px) {
+  :root .ap .ap__tabs { margin: 0 12px; gap: 0; }
+  :root .ap .ap__tab { padding: 5px 9px; }
+}
+@container ac (max-width: 520px) {
+  .ac__now { flex-direction: column; align-items: stretch; }
+  .ac__resume { justify-content: center; }
+}

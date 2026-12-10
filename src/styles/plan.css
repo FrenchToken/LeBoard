@@ -1,0 +1,114 @@
+/* Today's plan: tonight's trial slot, dated actions and the Coach. Text stays at 14 px or more. */
+
+.plan { margin-bottom: 40px; }
+.plan__list { display: flex; flex-direction: column; gap: 8px; }
+
+.plan__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.plan__item::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--practice); }
+.plan__item--action::before { background: var(--signal); }
+.plan__item--coach::before { background: var(--line-strong); }
+.plan__item--problem::before { background: var(--danger); }
+/* A linked action: its Open anchor covers the card, so the whole card opens the link and focus outlines the card. */
+.plan__item--link:has(.plan__go:hover) { box-shadow: var(--shadow-pop); }
+.plan__item--link:has(.plan__go:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
+.plan__item--link .plan__go::after { content: ""; position: absolute; inset: 0; }
+.plan__item--link .plan__go:focus-visible { outline: none; }
+
+.plan__icon { flex: none; margin-top: 2px; color: var(--ink-3); }
+.plan__item--slot .plan__icon { color: var(--practice); }
+.plan__item--action .plan__icon { color: var(--signal-ink); }
+
+.plan__body { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.plan__eyebrow { margin: 0; color: var(--ink-3); font-size: 14px; font-weight: 600; }
+.plan__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.plan__text { margin: 0; color: var(--ink-2); font: 400 15px/1.5 var(--font-serif); }
+.plan__text--clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.plan__meta { margin: 0; color: var(--ink-3); font-size: 14px; line-height: 1.45; }
+.plan__meta b { color: var(--ink-2); font-weight: 600; }
+.plan__meta code, .plan__facts code { font: 14px/1.4 var(--font-mono); }
+
+.plan__facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 0; font-size: 14px; }
+.plan__facts div { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.plan__facts dt { color: var(--ink-3); }
+.plan__facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.plan__state {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--r-sm);
+  background: var(--active);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.plan__state--ok { background: var(--live-soft); color: var(--live-ink); }
+.plan__state--warn { background: var(--caution-soft); color: var(--caution-ink); }
+.plan__state--active { background: var(--signal-soft); color: var(--signal-ink); }
+.plan__state--ready { background: var(--practice-soft); color: var(--practice); }
+.plan__state--muted { color: var(--ink-3); }
+
+.plan__trial { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
+.plan__track { display: flex; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.plan__dot { width: 12px; height: 12px; border: 2px solid var(--line-strong); border-radius: var(--r-sm); }
+.plan__dot--ok { border-color: var(--live); background: var(--live); }
+.plan__dot--warn { border-color: var(--caution); background: var(--caution); }
+.plan__dot--muted { background: var(--active); }
+.plan__dot--ready, .plan__dot--active { border-color: var(--practice); }
+.plan__dot--today { border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft); }
+
+.plan__go { flex: none; align-self: center; display: inline-flex; align-items: center; gap: 4px; color: var(--signal-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+
+/* Done / Reopen: above the stretched link, so a click saves and never opens it. */
+.plan__controls { flex: none; align-self: center; display: flex; align-items: center; gap: 14px; }
+.plan__toggle { position: relative; z-index: 1; height: 30px; padding: 0 11px; font-size: 14px; }
+.plan__error { position: relative; z-index: 1; margin: 2px 0 0; color: var(--danger-ink); font-size: 14px; line-height: 1.45; }
+.plan__error--alone {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0; padding: 8px 10px 8px 18px; border-radius: var(--r-lg); background: var(--danger-soft);
+}
+.plan__dismiss { flex: none; height: 28px; font-size: 14px; }
+
+/* Done actions: one compact, collapsed group, each with its Reopen. */
+.plan__done > summary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 6px; border-radius: var(--r-sm);
+  color: var(--ink-3); font-size: 14px; font-weight: 600;
+  list-style: none; cursor: pointer; user-select: none;
+}
+.plan__done > summary::-webkit-details-marker { display: none; }
+.plan__done > summary:hover { background: var(--hover); color: var(--ink-2); }
+.plan__done > summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.plan__chev { transition: transform .15s; }
+.plan__done[open] .plan__chev { transform: rotate(90deg); }
+.plan__done-list { margin: 6px 0 0; padding: 2px 0; list-style: none; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-2); }
+.plan__done-row { display: flex; align-items: center; gap: 12px; padding: 7px 10px 7px 18px; }
+.plan__done-row + .plan__done-row { border-top: 1px solid var(--line); }
+.plan__done-icon { flex: none; color: var(--live-ink); }
+.plan__done-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.plan__done-title { color: var(--ink-2); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.plan__done-link { flex: none; display: inline-flex; padding: 6px; border-radius: var(--r-sm); color: var(--ink-3); }
+.plan__done-link:hover { background: var(--hover); color: var(--signal-ink); }
+.plan__done-link:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+
+@media (max-width: 640px) {
+  .plan__item { flex-wrap: wrap; }
+  .plan__state { order: -1; margin-left: 31px; }
+  .plan__controls { flex: 1 1 100%; margin-left: 31px; }
+  .plan__toggle, .plan__dismiss { height: 40px; }
+  .plan__done-row { flex-wrap: wrap; }
+  .plan__done-row .plan__toggle { margin-left: auto; }
+}

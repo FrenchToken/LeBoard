@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Name Here</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Layout: one reading column, 720 px; figures span the column; prose lines stay under 68 characters.
+   Replace the role names in the comments with your two kinds of data.
+   SVG text size: at 390 px wide, a 600-unit viewBox renders at about 0.55 scale, so use font-size 26 or more. */
+:root {
+  --paper: #F2F1F0; --card: #FFFFFF; --ink: #201E1D; --muted: #6B6461; --line: #D8D3CF;
+  --accent: #E5401C; --accent-tint: #FBE2DA;
+  --role-a: #0E7C86; --role-a-tint: #DCEFF0;   /* first kind of data */
+  --role-b: #B9800E; --role-b-tint: #F6EBD3;   /* second kind of data */
+  --ok: #2C7A43; --ok-tint: #E2F1E6; --bad: #B2362B; --bad-tint: #F8E3E0;
+  --font-display: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151413; --card: #1F1D1C; --ink: #EEECEA; --muted: #A49E9A; --line: #3A3634;
+    --accent: #FF5A33; --accent-tint: #3D1F17;
+    --role-a: #5FC3CC; --role-a-tint: #16302F; --role-b: #E6B45A; --role-b-tint: #33280F;
+    --ok: #6CC08A; --ok-tint: #17291E; --bad: #F08A7E; --bad-tint: #33191A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151413; --card: #1F1D1C; --ink: #EEECEA; --muted: #A49E9A; --line: #3A3634;
+  --accent: #FF5A33; --accent-tint: #3D1F17;
+  --role-a: #5FC3CC; --role-a-tint: #16302F; --role-b: #E6B45A; --role-b-tint: #33280F;
+  --ok: #6CC08A; --ok-tint: #17291E; --bad: #F08A7E; --bad-tint: #33191A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 18px/1.65 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px; }
+article { max-width: 720px; margin: 0 auto; display: grid; gap: 22px; }
+article > p, section > p, section > ul { max-width: 66ch; margin: 0; }
+section { display: grid; gap: 18px; padding-top: 14px; }
+h1, h2 { font-family: var(--font-display); font-weight: 800; margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(40px, 7vw, 60px); letter-spacing: -0.015em; }
+h2 { font-size: clamp(26px, 4vw, 32px); }
+.dek { font-size: 21px; color: var(--muted); max-width: 60ch; margin: 0; }
+/* prose code only: SVG text classes set font and colour, never size (CSS beats the font-size attribute) */
+code { font-family: var(--font-mono); font-size: max(0.95em, 17px); }
+.a { color: var(--role-a); } .b { color: var(--role-b); }
+.small { font-size: 17px; color: var(--muted); }
+/* SVG classes shared by the figures: font and colour only */
+.fig svg .a-fill { fill: var(--role-a-tint); stroke: var(--role-a); stroke-width: 3; }
+.fig svg .b-fill { fill: var(--role-b-tint); stroke: var(--role-b); stroke-width: 3; }
+.fig svg .card { fill: var(--card); stroke: var(--line); stroke-width: 3; }
+.fig svg .accent-text { fill: var(--accent); }
+</style>
+<link rel="stylesheet" href="figure.css">
+<script src="figure.js"></script>
+</head>
+<body>
+
+<article>
+<header style="display:grid;gap:14px">
+  <h1>Page Name Here</h1>
+  <p class="dek">One sentence: the question this page answers, in the reader's words.</p>
+</header>
+
+<p>Two or three sentences that set up the smallest example. Then the first figure.</p>
+
+<section>
+<h2>A mechanism in steps</h2>
+<p>Name the objects the reader will see, with <b class="term a" data-term="thing-a">linked terms</b> in their role colour.</p>
+<figure class="fig" id="fig-steps">
+  <svg viewBox="0 0 600 260" role="img" aria-labelledby="fig-steps-cap">
+    <rect x="20" y="40" width="200" height="80" rx="10" class="a-fill" data-term="thing-a"></rect>
+    <text x="120" y="90" font-size="26" text-anchor="middle" class="mono">thing A</text>
+    <g data-id="token" style="opacity:0">
+      <rect x="-50" y="-22" width="100" height="44" rx="8" class="b-fill"></rect>
+      <text x="0" y="9" font-size="26" text-anchor="middle" class="mono">data</text>
+    </g>
+    <rect x="380" y="40" width="200" height="80" rx="10" class="card"></rect>
+    <text x="480" y="90" font-size="26" text-anchor="middle">thing B</text>
+    <text data-id="say" x="20" y="220" font-size="26" class="bold"></text>
+  </svg>
+  <figcaption id="fig-steps-cap"><b>What the reader sees at the end, in words.</b> Mark anything illustrative here.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>A cost the reader can move</h2>
+<p>A slider is named after the real quantity, with its unit.</p>
+<figure class="fig" id="fig-slider">
+  <svg viewBox="0 0 600 200" role="img" aria-labelledby="fig-slider-cap">
+    <rect x="6" y="20" width="588" height="60" rx="8" class="card"></rect>
+    <rect data-id="bar" x="10" y="24" width="0" height="52" rx="4" class="a-fill"></rect>
+    <text x="6" y="170"><tspan data-id="out" font-size="56" class="mono bold accent-text"></tspan><tspan font-size="28" dx="12">units</tspan></text>
+  </svg>
+  <figcaption id="fig-slider-cap"><b>The result at the default value.</b> Its basis: observed, from code, computed or illustrative.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Sources and limits</h2>
+<ul class="small">
+  <li>Each source with its version (commit, revision, package version) and the date you read it.</li>
+  <li>What the page does not show, and which values are illustrative.</li>
+</ul>
+</section>
+</article>
+
+<script>
+(() => {
+  Fig.create("fig-steps", {
+    duration: 4,
+    steps: [{ at: 2, label: "Leave A" }, { at: 4, label: "Reach B" }],
+    predict: { at: 2, question: "Where does the data go next?", options: ["To B", "Back to A"], answer: 0, explain: "One sentence on why." },
+    draw(s, f) {
+      const p = f.ramp(s.t, 2, 3.6);
+      f.show("token", f.ramp(s.t, 0.3, 0.8));
+      f.move("token", f.lerp(120, 480, p), 160);
+      f.text("say", s.t < 2 ? "The data leaves thing A" : "and reaches thing B");
+    },
+  });
+  Fig.create("fig-slider", {
+    sliders: [{ name: "n", label: "Quantity", unit: "units", min: 1, max: 100, step: 1, value: 40 }],
+    draw(s, f) {
+      f.attr("bar", "width", (580 * s.n) / 100);
+      f.text("out", String(s.n * 2));
+    },
+  });
+})();
+</script>
+</body>
+</html>

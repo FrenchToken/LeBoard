@@ -1,0 +1,62 @@
+/* Figures for a written explainer page (output `page` of the video skill).
+   The page defines the colour tokens (--paper, --card, --ink, --muted, --line, --accent, --role-a,
+   --role-b, --ok, --bad and their tints) for light and dark; this file only uses them. */
+
+.fig { margin: 0; display: grid; gap: 12px; background: var(--card); border: 2px solid var(--line);
+  border-radius: 12px; padding: 18px; min-width: 0; }
+.fig svg { display: block; width: 100%; height: auto; max-width: 100%; overflow: visible; }
+.fig svg text { font-family: var(--font-body); fill: var(--ink); }
+.fig svg .mono { font-family: var(--font-mono); }
+.fig svg .muted { fill: var(--muted); }
+.fig svg .bold { font-weight: 700; }
+.fig figcaption { font-size: 16px; line-height: 1.5; color: var(--muted); }
+.fig figcaption b { color: var(--ink); }
+
+/* controls */
+.fig-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.fig button { font: 600 16px/1 var(--font-body); color: var(--ink); background: var(--paper);
+  border: 2px solid var(--line); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+.fig button:hover { border-color: var(--ink); }
+.fig button:focus-visible, .fig input:focus-visible, .term:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fig .fig-play { background: var(--ink); color: var(--paper); border-color: var(--ink); min-width: 96px; }
+.fig .fig-scrub { flex: 1 1 160px; min-width: 0; accent-color: var(--accent); height: 28px; }
+.fig .fig-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.fig .fig-chip { font-family: var(--font-mono); font-size: 15px; padding: 8px 12px; min-height: 40px; }
+.fig .fig-chip.done { border-color: var(--ink); }
+.fig .fig-chip.now { background: var(--accent-tint); border-color: var(--accent); }
+.fig .fig-slider { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center;
+  gap: 12px; flex: 1 1 100%; font-size: 16px; }
+.fig .fig-slider-name { font-weight: 700; }
+.fig .fig-slider input { width: 100%; accent-color: var(--accent); height: 28px; }
+.fig .fig-slider-value { font: 600 16px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
+@media (max-width: 520px) {
+  .fig { padding: 12px; }
+  .fig .fig-slider { grid-template-columns: 1fr auto; }
+  .fig .fig-slider input { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* prediction */
+.fig-predict { display: grid; gap: 10px; padding: 14px 16px; border-radius: 10px; background: var(--accent-tint);
+  border: 2px solid var(--accent); }
+.fig-predict-q { margin: 0; font-weight: 700; font-size: 18px; }
+.fig-predict-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.fig .fig-option { background: var(--card); }
+.fig .fig-option.right { border-color: var(--ok); background: var(--ok-tint); }
+.fig .fig-option.wrong { border-color: var(--bad); background: var(--bad-tint); }
+.fig .fig-option:disabled { cursor: default; opacity: 1; }
+.fig .fig-skip { justify-self: start; background: none; border: 0; padding: 6px 0; min-height: 0;
+  text-decoration: underline; color: var(--muted); font-weight: 500; }
+.fig-predict-r { margin: 0; font-size: 17px; }
+
+/* linked terms: a word in the prose and the parts of the figures that carry the same data-term */
+.term { font-weight: 700; border-bottom: 3px solid currentColor; cursor: default; border-radius: 2px; }
+.term.lit { background: var(--accent-tint); }
+.fig svg [data-term] { transition: filter .15s; }
+.fig svg [data-term].lit { filter: drop-shadow(0 0 4px var(--accent)); }
+
+@media (prefers-reduced-motion: reduce) { .fig svg [data-term] { transition: none; } }
+
+/* figure@2: the reason field, the hints, and nothing marked data-after-answer before the answer. */
+.fig-why { font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.fig-hint { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--card); border-radius: 6px; font-size: 16px; }
+[data-after-answer][hidden] { display: none !important; }

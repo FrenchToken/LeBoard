@@ -1,0 +1,180 @@
+/* The frame, navigation, shared headers and shell overlays. Page layouts stay outside the system. */
+.sidebar { gap: 6px; padding: 12px 6px 8px; overflow: hidden; }
+.sidebar__top { flex: none; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sidebar__scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 2px; }
+.sidebar__brand { flex: none; min-height: 36px; gap: 6px; padding: 0 6px; align-items: center; }
+.sidebar__brand-text { flex: 1; min-width: 0; }
+.sidebar__brand .sidebar__actions { width: 26px; height: 26px; }
+.sidebar__brand .sidebar__fold { width: 28px; height: 28px; }
+.sidebar__name { font: 600 var(--fs-call)/1.2 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebar__project { display: none; }
+.sidebar__quick { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4px; padding: 0 2px; }
+.sidebar__search {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 7px;
+  gap: 5px;
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--hover) 75%, transparent);
+  font-size: 13px;
+}
+.sidebar__search:hover { background: var(--press); color: var(--ink); }
+.sidebar__search > svg { flex: none; }
+.sidebar__search > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar__search .kbd { flex: none; font-size: 11px; padding: 0; color: var(--text-3); }
+.nav { gap: 0; }
+.nav__main { display: flex; flex-direction: column; gap: 1px; }
+.nav__item { min-height: 32px; height: auto; padding: 5px 10px; font: 400 var(--fs-call)/1.35 var(--font); }
+.nav__item > svg { width: 17px; height: 17px; }
+.nav__item.is-current { font-weight: 600; background: var(--press); color: var(--text); }
+.nav__badge { color: var(--signal-ink); background: none; font-size: var(--fs-cap); font-weight: 600; min-width: 18px; }
+.nav__group { margin-top: 4px; }
+.nav__more-list { border-left: 1px solid var(--line); margin-left: 18px; padding-left: 4px; }
+.nav__row-actions { opacity: 0; pointer-events: none; color: var(--text-3); }
+.nav-entry:hover .nav__row-actions, .nav-entry:focus-within .nav__row-actions { opacity: 1; pointer-events: auto; }
+.nav__practice { font-size: var(--fs-cap); }
+.sidebar__agents { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.side-label { margin: 16px 10px 4px; color: var(--text-3); font: 400 var(--fs-cap)/1.4 var(--font); }
+.nav__item--role { padding-left: 10px; margin-left: 0; }
+.nav__agent-state { color: var(--text-3); font-size: var(--fs-cap); margin-left: auto; flex-shrink: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; }
+.nav__item.is-current .nav__agent-state { color: var(--text-2); }
+.nav__hold { font-size: var(--fs-cap); }
+.nav__item--role .nav__label { min-width: 0; }
+.sidebar__foot { flex: none; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.sidebar__prefs { flex-wrap: wrap; gap: 4px; margin-left: 0; }
+.shell-display { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text-2); font-size: 14px; }
+.shell-display:hover { background: var(--hover); color: var(--text); }
+.sidebar__mobile-display { display: none; }
+.display-menu { display: flex; flex-direction: column; gap: 20px; padding: 8px 24px 24px; }
+.display-menu .btn { justify-content: flex-start; gap: 10px; }
+.display-menu kbd { margin-left: auto; }
+.shortcut-sheet { display: flex; flex-direction: column; gap: 0; padding: 0 24px 24px; }
+.shortcut-sheet > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-call); }
+.shortcut-sheet dd { color: var(--text-3); font-size: var(--fs-cap); }
+.view__head, .page-head { position: sticky; top: 0; z-index: 6; flex: none; min-height: 64px; padding: 22px var(--page-x) 12px; align-items: center; background: var(--bg); border-bottom: 0; }
+.view__title { font: 500 var(--fs-page)/1.12 var(--font-display); letter-spacing: var(--track-display); }
+:root[data-shape="soft"] .sidebar { margin: 10px; border: 0; border-radius: var(--sidebar-radius); background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+:root[data-shape="soft"] .app { column-gap: var(--panel-gap); }
+:root[data-shape="soft"] :is(.view__head, .page-head) { background: var(--glass-strong); backdrop-filter: var(--glass-blur); }
+@media (min-width: 861px) {
+  .app.is-compact-nav .sidebar__agents .side-label, .app.is-compact-nav .nav__agent-state { display: none; }
+  .app.is-compact-nav .shell-display { padding: 6px; }
+  .app.is-compact-nav .shell-display span { display: none; }
+}
+@media (max-width: 860px) {
+  .app, :root[data-shape="soft"] .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0; }
+  .sidebar, :root[data-shape="soft"] .sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px 4px;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--r-square);
+    overflow: visible;
+    z-index: 20;
+    height: auto;
+  }
+  .sidebar__top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    width: 100%;
+  }
+  .sidebar__brand { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; gap: 8px; }
+  .sidebar__brand-text { display: flex; flex: 1; min-width: 0; }
+  .sidebar__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sidebar__brand .sidebar__actions, .sidebar__brand .sidebar__fold { display: none; }
+  .sidebar__quick { display: flex; flex: none; align-items: center; gap: 2px; padding: 0; }
+  .sidebar__search, .sidebar__search.sidebar__clicky {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+  }
+  .sidebar__search .kbd, .sidebar__search span { display: none; }
+  .sidebar__bell { display: flex; flex: none; align-items: center; }
+  .sidebar__mobile-display { display: flex; flex: none; align-items: center; }
+  .sidebar__mobile-display .shell-display { min-width: 44px; min-height: 44px; padding: 0 8px; justify-content: center; }
+  .sidebar__scroll {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: none;
+    min-width: 0;
+    width: 100%;
+    overflow: visible;
+    gap: 2px;
+  }
+  .sidebar__scroll > .nav { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: stretch; overflow: visible; }
+  .nav__main {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 18px;
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  }
+  .nav__main::-webkit-scrollbar { display: none; }
+  .nav-entry { flex: none; }
+  .nav__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; min-width: 60px; min-height: 48px; height: auto; font-size: 13px; }
+  .nav-entry .nav__item { min-width: 60px; padding: 4px 10px; }
+  .nav__label { position: static; width: auto; height: auto; padding: 0; overflow: visible; clip: auto; clip-path: none; white-space: nowrap; }
+  .nav__item .nav__badge { position: absolute; right: 2px; top: 2px; background: var(--sidebar-bg); padding: 0 3px; }
+  .nav__row-actions, .nav__grip, .nav__practice { display: none; }
+  .nav__group { flex: none; margin: 0; position: relative; }
+  .nav__more { min-width: 56px; min-height: 48px; justify-content: center; }
+  .nav__more .nav__count { display: none; }
+  .nav__more-list { position: absolute; right: 0; top: 100%; width: min(300px, calc(100vw - 16px)); max-height: 65dvh; overflow-y: auto; padding: 8px; margin: 4px 0 0; border: 0; border-radius: var(--r-md); background: var(--surface-solid); box-shadow: var(--shadow-pop); z-index: 30; }
+  .nav__more-list .nav__item { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 44px; padding: 6px 10px; }
+  .sidebar__agents { display: none; }
+  .sidebar__agents .nav__item { flex-direction: row; justify-content: flex-start; min-height: 44px; gap: 8px; }
+  .sidebar__agents .nav__label { white-space: normal; }
+  .sidebar__foot, .sidebar__section, .demo-tag { display: none; }
+  .view__head, .page-head { min-height: 64px; height: auto; flex-wrap: wrap; padding: 16px; }
+  .view__title { font-size: 30px; }
+  .shortcut-sheet > div { align-items: flex-start; flex-direction: column; gap: 4px; }
+}
+.nav__item { color: var(--text-2); transition: background var(--d-1) var(--ease), color var(--d-1) var(--ease); }
+.nav__item:hover { background: var(--hover); }
+.nav__item.is-current { background: var(--press); box-shadow: none; font-weight: 500; }
+.nav__item::before { display: none; }
+.nav__badge { text-align: right; font-variant-numeric: tabular-nums; margin-left: auto; }
+.nav__item > svg, .btn > svg { stroke-width: 1.65; }
+/* Executive hairline polish: quiet note-outbox inside non-tree views and subtle rail separation. */
+.alibrary .alibrary__top { flex-wrap: wrap; align-content: center; }
+.alibrary .alibrary__top h1 { flex: none; }
+.alibrary .alibrary__top > .note-outbox__open { position: static; flex: 0 1 auto; max-width: 100%; margin: 0; white-space: nowrap; }
+@media (min-width: 861px) {
+  /* Tonal separation: app sidebar stays quietest, Library space rail sits one whisper lighter toward paper. */
+  .app:has(.alibrary--tree[data-column-folded="false"]) > .sidebar {
+    border-right-color: var(--line);
+  }
+}
+/* #471: « Tool calls » in Display. Its own small label; on a narrow dialog its four choices sit two by two. */
+.display-menu__group { display: flex; flex-direction: column; gap: 8px; }
+.display-menu__label { margin: 0; color: var(--text-2); font-size: var(--fs-call); font-weight: 500; }
+.display-menu__hint { margin: 0; color: var(--text-3); font-size: 14px; line-height: 1.45; }
+@media (max-width: 560px) {
+  .display-menu__group .system-segmented { display: grid; grid-template-columns: 1fr 1fr; }
+  .display-menu__group .system-segmented__lens { display: none; }
+  .display-menu__group .system-segmented > button[aria-checked="true"] { background: var(--surface); box-shadow: var(--shadow-1); }
+}
+
+/* Sound toggle button in the sidebar footer. */
+.sidebar__sound { width: 32px; height: 32px; flex: none; border-radius: var(--r-control); color: var(--text-3); }
+.sidebar__sound.is-on { color: var(--text); background: var(--hover); }

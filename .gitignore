@@ -1,0 +1,33 @@
+node_modules
+dist/
+.local/
+.env
+.env.*
+!.env.example
+output/
+.playwright-cli/
+.playwright-mcp/
+.worktrees/
+.claude/worktrees/
+undefined/
+.DS_Store
+*.log
+__pycache__/
+docs/ui-brief.md
+docs/ui-review.md
+
+# Local privacy rules never belong in a package.
+private-words.json
+
+# Owner-only seeds and lists (#435): copied into the data dir at install, never committed.
+.local-seed/
+# Vendored built LeClicky packages (needed for offline npm ci in service:install)
+!vendor/leclicky/*/dist/
+!vendor/leclicky/*/dist/**
+
+*.sqlite*
+*.db
+*.db-*
+*.jsonl
+*.pem
+*.key

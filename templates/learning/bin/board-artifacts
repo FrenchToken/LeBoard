@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+// Run only the shipped artifact commands, with the app's own dependencies and data path.
+const { existsSync, readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { homedir } = require('node:os');
+const { spawnSync } = require('node:child_process');
+try {
+  const runtime = JSON.parse(readFileSync(join(__dirname, 'board-runtime.json'), 'utf8'));
+  const installed = join(homedir(), 'Library/Application Support/Master Board/app');
+  const app = existsSync(join(installed, 'scripts/artifacts.ts')) ? installed : runtime.app;
+  let dataDir = runtime.dataDir;
+  try { dataDir = JSON.parse(readFileSync(join(runtime.app, '.local/service-data.json'), 'utf8')).directory; }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const args = process.argv.slice(2);
+  if (!['list', 'get', 'register', 'course'].includes(args[0])) throw Error('Use list, get ID, register MANIFEST --bundle DIR, or course FILE.');
+  const result = spawnSync(runtime.node, ['--import', 'tsx', join(app, 'scripts/artifacts.ts'), ...args], {
+    cwd: app, env: { ...process.env, MASTER_BOARD_DATA_DIR: process.env.MASTER_BOARD_DATA_DIR || dataDir }, stdio: 'inherit',
+  });
+  if (result.error) throw result.error;
+  process.exitCode = result.status ?? 1;
+} catch (error) { console.error(error.message); process.exitCode = 1; }

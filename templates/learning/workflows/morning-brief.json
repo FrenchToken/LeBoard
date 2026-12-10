@@ -1,0 +1,41 @@
+{
+  "id": "morning-brief",
+  "title": "Morning brief",
+  "purpose": "Summarize selected sources with dated evidence.",
+  "enabled": false,
+  "trigger": "Only after explicit user activation; no scheduler is installed.",
+  "schedule": {
+    "kind": "daily",
+    "times": [
+      "08:00"
+    ],
+    "timezone": "system"
+  },
+  "execution": {
+    "provider": "claude",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "command": [
+      "python3",
+      "bin/run-routine.py",
+      "morning-brief",
+      "--run-once"
+    ]
+  },
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Morning brief",
+      "actor": "model:claude-haiku-5-5",
+      "trigger": "Explicit user request; scheduled activation adapter pending",
+      "reads": [
+        "Selected source packets"
+      ],
+      "writes": [
+        "Morning report"
+      ],
+      "status": "not built",
+      "does": "Summarize selected sources with dated evidence. The explicit Claude runner is available; Workflows activation is pending."
+    }
+  ]
+}

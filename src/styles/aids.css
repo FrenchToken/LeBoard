@@ -1,0 +1,18 @@
+/*
+ * A question's aids: hint 1, hint 2, then the solution, each opened by the
+ * server. One plain line under the card's reply: the next closed stage and
+ * what opens it. No pills. Text at 14px or more.
+ */
+
+.aidl { display: flex; flex-direction: column; gap: 6px; }
+.aidl__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0; color: var(--ink-3); font-size: 15px; line-height: 1.5; }
+.aidl__link {
+  display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none;
+  color: var(--signal-ink); font-size: 15px; line-height: 1.5; cursor: pointer;
+}
+.aidl__link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.aidl__link:disabled { opacity: .55; cursor: default; }
+.aidl__link--strong { font-weight: 600; }
+.aidl__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.aidl__confirm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.aidl__warn { flex-basis: 100%; color: var(--caution-ink); font-size: 14px; }

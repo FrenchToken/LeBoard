@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PR explainer storyboard",
+  "type": "object",
+  "required": ["version", "pr", "head_sha", "kind", "title", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "pr": {"type": "string", "pattern": "^[^/\\s]+/[^#\\s]+#[0-9]+$"},
+    "head_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "kind": {"enum": ["behavior", "refactor", "infra", "ui", "docs", "trivial"]},
+    "title": {"type": "string", "minLength": 3, "maxLength": 80},
+    "voice": {"type": "string"},
+    "speed": {"type": "number", "minimum": 0.7, "maximum": 1.3},
+    "beats": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/beat"}}
+  },
+  "$defs": {
+    "state": {"enum": ["neutral", "ok", "bad", "new", "removed"]},
+    "beat": {
+      "type": "object",
+      "required": ["id", "chapter", "narration", "scene"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "chapter": {"type": "string", "minLength": 2, "maxLength": 48},
+        "narration": {"type": "string", "minLength": 3},
+        "scene": {"$ref": "#/$defs/scene"},
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "code_refs": {"type": "array", "items": {"type": "string"}},
+        "hypothesis": {"type": "boolean"},
+        "min_seconds": {"type": "number", "minimum": 0, "maximum": 60}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {"type": {"enum": ["title", "flow", "code", "diff", "evidence", "compare", "points", "video", "recap"]}},
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "title"}}}, "then": {"required": ["title"], "properties": {"title": {"type": "string"}, "subtitle": {"type": "string"}}}},
+        {"if": {"properties": {"type": {"const": "flow"}}}, "then": {"required": ["nodes"], "properties": {
+          "nodes": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "object", "required": ["id", "label"], "properties": {
+            "id": {"type": "string"}, "label": {"type": "string", "maxLength": 40}, "note": {"type": "string", "maxLength": 60}, "state": {"$ref": "#/$defs/state"}}}},
+          "edges": {"type": "array", "items": {"type": "object", "required": ["from", "to"], "properties": {
+            "from": {"type": "string"}, "to": {"type": "string"}, "label": {"type": "string", "maxLength": 32}, "state": {"$ref": "#/$defs/state"}}}},
+          "caption": {"type": "string"}}}},
+        {"if": {"properties": {"type": {"const": "code"}}}, "then": {"required": ["ref"], "properties": {
+          "ref": {"type": "string"}, "highlight": {"type": "array", "items": {"type": "integer"}}, "caption": {"type": "string"}}}},
+        {"if": {"properties": {"type": {"const": "diff"}}}, "then": {"required": ["file"], "properties": {
+          "file": {"type": "string"}, "hunk": {"type": "integer", "minimum": 0}, "max_lines": {"type": "integer", "minimum": 4, "maximum": 30}, "caption": {"type": "string"}}}},
+        {"if": {"properties": {"type": {"const": "evidence"}}}, "then": {"required": ["id"], "properties": {"id": {"type": "string"}, "caption": {"type": "string"}}}},
+        {"if": {"properties": {"type": {"const": "compare"}}}, "then": {"required": ["before", "after"]}},
+        {"if": {"properties": {"type": {"const": "points"}}}, "then": {"required": ["items"]}},
+        {"if": {"properties": {"type": {"const": "video"}}}, "then": {"required": ["src"], "properties": {"src": {"type": "string"}, "caption": {"type": "string"}}}},
+        {"if": {"properties": {"type": {"const": "recap"}}}, "then": {"required": ["items"]}}
+      ]
+    }
+  }
+}

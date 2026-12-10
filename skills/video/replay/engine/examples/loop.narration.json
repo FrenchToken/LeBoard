@@ -1,0 +1,82 @@
+{
+  "voice": "bf_emma",
+  "speed": 0.95,
+  "target_wpm": 145,
+  "scheme": "dark",
+  "lead_s": 0.6,
+  "line_gap_s": 0.18,
+  "beat_gap_s": 0.2,
+  "reveal_hold_s": 1.2,
+  "tail_s": 0.6,
+  "display": [],
+  "beats": [
+    {
+      "id": "overview",
+      "chapter": "One fit, four operations",
+      "part": "example",
+      "kind": "signpost",
+      "lines": [
+        "First, fit the same three data points. The model predicts a line. The squared gaps become the loss. Reading its slope tells the update which way to move."
+      ]
+    },
+    {
+      "id": "loss",
+      "chapter": "Measure the squared gaps",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The loop {change1}reaches the error calculation. Each column has the height of one squared gap. Their mean is fifteen at the initial weight of zero."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "slope",
+      "chapter": "Read the loss slope",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Next, {change2}read the slope of the error curve. A negative slope means moving right reduces the error. This is a calculation on the same three points."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "update",
+      "chapter": "Change the weight",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The update {change3}multiplies that slope by the learning rate and subtracts it. The weight moves from zero to about zero point eight three. The data does not change."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "return",
+      "chapter": "Return to the model",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "Now {change4}return to the model. The second circuit uses the new weight. Its line moves closer to the points, and the mean squared error drops."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "again",
+      "chapter": "The same cycle runs again",
+      "part": "example",
+      "kind": "reveal",
+      "lines": [
+        "The same operations {change5}produce another update. The weight moves to about one point two eight. The loop keeps the model, the data, and the learning rate fixed."
+      ],
+      "hold_s": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap: same actors, new state",
+      "part": "example",
+      "kind": "recap",
+      "lines": [
+        "Quick recap. A training step predicts, measures, and updates. Returning to the same model starts another step with a changed weight. The data stays in place."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+/*
+ * Map and River (Owner, 2 Nov 2026). Calm, a little luminous. The same space
+ * colours as Line; an amber ring or notch marks a page where a card waits.
+ */
+
+.aline { --aline-ask: var(--ink-2); }
+:root[data-theme="dark"] .aline { --aline-ask: var(--ink-2); }
+
+.aview-tip { position: absolute; z-index: 30; pointer-events: none; display: flex; align-items: baseline; gap: 10px; max-width: 520px; padding: 7px 12px; border-radius: var(--r-sm);
+  transform: translate(-50%, calc(-100% - 12px)); background: color-mix(in srgb, var(--surface-raised) 94%, transparent); border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); backdrop-filter: blur(10px); white-space: nowrap; }
+.aview-tip__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: 600; color: var(--ink); }
+.aview-tip__d { flex: none; font-size: var(--fs-cap); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* ───────────── Map ───────────── */
+
+.avmap { position: relative; flex: 1; min-height: 0; margin-top: 14px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.avmap__regions { display: grid; gap: 12px; min-height: 100%; }
+/* Map and River draw each page in its group's colour: there the colour is the legend, not decoration (the List has none). */
+.aline { --sp-work: var(--ink-2); --sp-harness: var(--ink-2); --sp-learning: var(--ink-2); --sp-other: var(--ink-2); }
+:root[data-theme="dark"] .aline { --sp-work: var(--ink-2); --sp-harness: var(--ink-2); --sp-learning: var(--ink-2); --sp-other: var(--ink-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .aline { --sp-work: var(--ink-2); --sp-harness: var(--ink-2); --sp-learning: var(--ink-2); --sp-other: var(--ink-2); } }
+.avmap__region { --rc: var(--sp-other); position: relative; min-width: 0; padding: 12px 12px 18px; border-radius: var(--r-sm); border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 30%, color-mix(in srgb, var(--rc) 7%, transparent), transparent 70%); }
+.avmap__region--work { --rc: var(--sp-work); } .avmap__region--harness { --rc: var(--sp-harness); } .avmap__region--learning { --rc: var(--sp-learning); }
+.avmap__region--other { --rc: var(--sp-other); }
+.avmap__rl { margin: 0 0 6px 4px; font-size: var(--fs-cap); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--rc); }
+.avmap__clusters { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 22px; }
+.avmap__cl { display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; }
+.avmap__clusters > .avmap__cl { flex: 0 1 auto; }
+.avmap__cll { display: flex; align-items: baseline; gap: 6px; max-width: min(240px, 100%); margin: 8px 0 2px; font-size: 15px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.avmap__cls { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.avmap__clk { flex: none; font: var(--fs-cap) var(--font-mono); color: var(--ink-3); }
+.avmap__cl:hover .avmap__cll { color: var(--ink); }
+.avmap__field { position: relative; flex: none; }
+.avmap__n { --col: var(--sp-other); position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 0; padding: 0; border-radius: var(--r-sm); background: transparent; cursor: pointer; outline: none; }
+.avmap__n--work { --col: var(--sp-work); } .avmap__n--harness { --col: var(--sp-harness); } .avmap__n--learning { --col: var(--sp-learning); } .avmap__n--other { --col: var(--sp-other); }
+.avmap__c { pointer-events: none; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: var(--r-sm);
+  background: var(--col); box-shadow: 0 0 10px color-mix(in srgb, var(--col) 70%, transparent), 0 0 22px color-mix(in srgb, var(--col) 30%, transparent); transition: transform .16s, box-shadow .2s, background .2s; }
+.avmap__n.is-read .avmap__c { background: color-mix(in srgb, var(--col) 20%, var(--canvas)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--col) 60%, transparent); }
+.avmap__n.is-fold { opacity: .8; }
+.avmap__n.is-hidden .avmap__c { background: var(--ink-3); box-shadow: none; opacity: .6; }
+.avmap__n.is-old .avmap__c { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.avmap__ring { position: absolute; left: 50%; top: 50%; width: calc(var(--d) + 10px); height: calc(var(--d) + 10px); margin: calc((var(--d) + 10px) / -2) 0 0 calc((var(--d) + 10px) / -2);
+  border-radius: var(--r-sm); border: 1.5px solid var(--aline-ask); pointer-events: none; }
+.avmap__ring::after { content: ""; position: absolute; inset: -1.5px; border-radius: var(--r-sm); border: 1.5px solid var(--aline-ask); animation: avmap-ping 3.2s cubic-bezier(.2, .6, .3, 1) infinite; }
+.avmap__n:hover .avmap__c, .avmap__n:focus-visible .avmap__c { transform: scale(1.35); }
+.avmap__n.is-cur::before { pointer-events: none; content: ""; position: absolute; inset: -4px; border-radius: var(--r-sm); border: 2px solid var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent); }
+.avmap__n.is-cur .avmap__c { transform: scale(1.3); }
+.avmap__empty { margin: 8px 0; font-size: 14px; color: var(--ink-3); }
+@keyframes avmap-ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+:root:not([data-theme="dark"]) .avmap__n:not(.is-read):not(.is-hidden):not(.is-old) .avmap__c { box-shadow: 0 1px 3px color-mix(in srgb, var(--col) 50%, transparent); }
+:root:not([data-theme="dark"]) .avmap__n.is-read .avmap__c { background: color-mix(in srgb, var(--col) 16%, var(--canvas)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--col) 75%, transparent); }
+@container aline-view (max-width: 900px) { .avmap__regions { grid-template-columns: 1fr 1fr !important; } }
+
+/* ───────────── River ───────────── */
+
+.ariver { position: relative; flex: 1; min-height: 0; margin-top: 14px; display: flex; flex-direction: column; }
+.ariver__zoom { position: absolute; top: -52px; left: 0; z-index: 4; display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-sm); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.ariver__zb { display: grid; place-items: center; width: 30px; height: 28px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-3); cursor: pointer; }
+.ariver__zb:hover:not(:disabled) { color: var(--ink); background: var(--hover); }
+.ariver__zb:disabled { opacity: .35; cursor: default; }
+.ariver__scroll { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border-radius: var(--r-sm); border: 1px solid var(--line); cursor: grab; scrollbar-width: thin; }
+.ariver__scroll:active { cursor: grabbing; }
+.ariver__canvas { position: relative; margin-left: 40px; }
+.ariver__lane { --rc: var(--sp-other); position: absolute; left: -40px; right: 0; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 6%, transparent), transparent 40%); }
+.ariver__lane--work { --rc: var(--sp-work); } .ariver__lane--harness { --rc: var(--sp-harness); } .ariver__lane--learning { --rc: var(--sp-learning); }
+.ariver__ll { position: sticky; left: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 100%; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: var(--fs-cap); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--rc); background: linear-gradient(90deg, var(--canvas) 70%, transparent); z-index: 3; }
+.ariver__col { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); pointer-events: none; }
+.ariver__col.is-today { background: color-mix(in srgb, var(--aline-acc) 5%, transparent); border-left-color: color-mix(in srgb, var(--aline-acc) 30%, transparent); }
+.ariver__strands { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ariver__strand { fill: none; stroke-width: 1.4; opacity: .5; stroke: var(--sp-other); }
+.ariver__strand--work { stroke: var(--sp-work); } .ariver__strand--harness { stroke: var(--sp-harness); } .ariver__strand--learning { stroke: var(--sp-learning); }
+.ariver__pill { --col: var(--sp-other); position: absolute; z-index: 2; display: flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--r-sm);
+  border: 1px solid color-mix(in srgb, var(--col) 60%, transparent); background: color-mix(in srgb, var(--col) 12%, var(--canvas));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--col) 22%, transparent); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: transform .12s, border-color .12s; }
+.ariver__pill--work { --col: var(--sp-work); } .ariver__pill--harness { --col: var(--sp-harness); } .ariver__pill--learning { --col: var(--sp-learning); } .ariver__pill--other { --col: var(--sp-other); }
+.ariver__pt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ariver__pill.is-read { border-color: var(--line-strong); background: var(--surface); box-shadow: none; color: var(--ink-2); font-weight: 400; }
+.ariver__pill.is-fold { opacity: .85; }
+.ariver__pill.is-hidden { opacity: .45; border-style: dashed; }
+.ariver__pill:hover { transform: translateY(-1px); border-color: var(--col); }
+.ariver__pill.is-cur { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ariver__pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ariver__notch { position: absolute; top: -3px; right: 14px; width: 14px; height: 6px; border-radius: var(--r-sm); background: var(--aline-ask); box-shadow: 0 0 8px var(--aline-ask); }
+.ariver__axis { position: sticky; bottom: 0; z-index: 3; height: 30px; margin-left: 40px; background: linear-gradient(to bottom, color-mix(in srgb, var(--canvas) 40%, transparent), var(--canvas) 35%); }
+.ariver__day { position: absolute; bottom: 6px; padding-left: 8px; font-size: var(--fs-cap); color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ariver__day.is-today { color: var(--ink); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .avmap__ring::after { animation: none; } }

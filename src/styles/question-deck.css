@@ -1,0 +1,163 @@
+/*
+ * The question deck (#153): one part at a time, fixed beside the screen, the next parts as edges
+ * behind it. Monochrome; the one blue accent marks the active question, a chosen option and Send
+ * when it can go. Square edges, hairlines, nothing under 14 px.
+ */
+.qdeck { --qdeck-accent: var(--focus); --qdeck-radius: var(--r-control); font-size: 17px; color: var(--ink); }
+.qdeck__inner { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.qdeck__card-title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* Part states (#209): To answer, Draft (chosen, not sent), Skipped, Sent. Colours from the approved mock-up. */
+.qdeck, .page-outline__parts {
+  --qdeck-todo-ink: var(--accent); --qdeck-todo-soft: var(--accent-soft); --qdeck-todo-bar: var(--press);
+  --qdeck-draft: #b7791f; --qdeck-draft-ink: #8a5a12; --qdeck-draft-soft: rgb(183 121 31 / .12);
+  --qdeck-sent: #2e9d6a; --qdeck-sent-ink: #1f7650; --qdeck-sent-soft: rgb(46 157 106 / .12);
+  --qdeck-skip-ink: var(--ink-3); --qdeck-skip-soft: var(--press); --qdeck-skip-bar: var(--ink-4);
+}
+:root[data-theme="dark"] :is(.qdeck, .page-outline__parts) {
+  --qdeck-draft: #e0a84a; --qdeck-draft-ink: #ebbd6c; --qdeck-draft-soft: rgb(224 168 74 / .14);
+  --qdeck-sent: #3fbf83; --qdeck-sent-ink: #63d59f; --qdeck-sent-soft: rgb(63 191 131 / .14);
+}
+.qdeck__chip { flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--r-control); font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.qdeck__chip--to-answer { color: var(--qdeck-todo-ink); background: var(--qdeck-todo-soft); }
+.qdeck__chip--draft { color: var(--qdeck-draft-ink); background: var(--qdeck-draft-soft); }
+.qdeck__chip--skipped { color: var(--qdeck-skip-ink); background: var(--qdeck-skip-soft); }
+.qdeck__chip--sent { color: var(--qdeck-sent-ink); background: var(--qdeck-sent-soft); }
+.qdeck__meter { flex: none; display: inline-flex; gap: 3px; }
+.qdeck__meter i { width: 16px; height: 5px; border-radius: var(--r-xs); background: var(--qdeck-todo-bar); }
+.qdeck__meter i[data-state="draft"] { background: var(--qdeck-draft); }
+.qdeck__meter i[data-state="sent"] { background: var(--qdeck-sent); }
+.qdeck__meter i[data-state="skipped"] { background: var(--qdeck-skip-bar); }
+
+.qdeck__head { display: grid; gap: 6px; }
+.qdeck__progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.qdeck__chosen { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* The one part list: number, title on one line, state. Never one word per line. */
+.qdeck__parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; }
+.qdeck__part { appearance: none; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 36px;
+  padding: 6px 8px; border: 0; border-radius: var(--r-control); background: none; font: inherit; font-size: 15px; line-height: 1.4; color: var(--ink-2); text-align: left; cursor: pointer; }
+.qdeck__part:hover { background: var(--hover); color: var(--ink); }
+.qdeck__part[aria-current="step"] { background: var(--surface-raised); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--line-strong); }
+.qdeck__part:focus-visible { outline: 1px solid var(--qdeck-accent, var(--focus)); outline-offset: 1px; }
+.qdeck__part-no { font: 14px var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.qdeck__part-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qdeck__legend { display: grid; gap: 6px; margin: 12px 0 0; padding: 12px 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.qdeck__legend div { display: flex; align-items: center; gap: 8px; }
+.qdeck__legend dt, .qdeck__legend dd { margin: 0; }
+.qdeck__position { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* In the left column of the reader, in place of a part list under Contents. */
+.page-outline__parts { font-size: 15px; }
+.page-outline__parts:not(:empty) { margin-bottom: 20px; }
+.page-outline__parts:not(:empty)::before { content: attr(aria-label); display: block; padding: 0 8px 8px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+/* On a phone: "3/5 · Inbox" opens the list above the sheet. */
+.qdeck__picker-row { position: relative; display: flex; align-items: center; gap: 12px; }
+.qdeck__picker { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; height: 36px; padding: 0 10px;
+  border: 0; border-radius: var(--r-control); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+.qdeck__picker-label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qdeck__picker svg { flex: none; color: var(--ink-3); }
+.qdeck__picker-row { gap: 8px; }
+.qdeck__picker-row .qdeck__back { margin-left: auto; }
+.qdeck__picker-row .btn { flex: none; }
+.qdeck__menu > .qdeck__meter { padding: 0 8px; }
+.qdeck__menu { position: absolute; z-index: 40; left: 0; right: 0; bottom: calc(100% + 8px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-height: min(60vh, 420px); overflow-y: auto;
+  padding: 12px; border-radius: var(--r-card); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-pop); }
+.qdeck__menu-head { display: flex; min-width: 0; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 8px; font-size: 14px; color: var(--ink-2); }
+.qdeck__menu-head .qdeck__chosen { flex: none; }
+.qdeck__menu-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--ink); }
+.qdeck__menu .qdeck__part { min-height: 40px; font-size: 16px; }
+
+/* The stack: the active card on top, up to three edges below it, each a little narrower. */
+.qdeck__stack { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 0; padding-bottom: calc(var(--qdeck-behind, 0) * 7px); }
+.qdeck__card { position: relative; z-index: 20; min-height: 0; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box;
+  padding: 2px 20px 18px; border: 0.5px solid var(--line-strong); border-radius: var(--qdeck-radius); background: var(--surface); }
+.qdeck__card:focus { outline: none; }
+.qdeck__card[data-state="idle"] { display: none; }
+.qdeck__card[data-state="leaving"] { position: absolute; inset: 0 0 auto 0; z-index: 30; pointer-events: none; }
+.qdeck__edge { position: absolute; z-index: calc(10 - var(--qdeck-edge)); left: calc(var(--qdeck-edge) * 10px); right: calc(var(--qdeck-edge) * 10px);
+  bottom: calc((var(--qdeck-behind) - var(--qdeck-edge)) * 7px); height: 28px; box-sizing: border-box;
+  border: 0.5px solid var(--line-strong); border-top: 0; border-radius: var(--r-pane) var(--r-pane) var(--qdeck-radius) var(--qdeck-radius); background: var(--surface-muted); }
+
+/* The part inside a card. */
+.qdeck .qpart { margin: 0; padding: 16px 0 0; border: 0; min-width: 0; font-size: 17px; }
+.qdeck .qpart__heading { font-size: 17px; margin-bottom: 12px; }
+.qdeck .qpart__ask { font-size: 15px; }
+.qdeck .qopts__item { border-width: 0.5px; border-radius: var(--qdeck-radius); padding: 10px 12px; }
+.qdeck .qopts__label { font-size: 17px; font-weight: 500; }
+.qdeck .qopts__line, .qdeck .qopts__rec, .qdeck .field__label, .qdeck .qopts__reveal,
+.qdeck .qpart__skip, .qdeck .qpart__skipped, .qdeck .qparts__status, .qdeck .kbd, .qdeck .form-error { font-size: 14px; }
+.qdeck .qopts__item.is-checked { border-color: var(--qdeck-accent); box-shadow: 0 0 0 0.5px var(--qdeck-accent); }
+.qdeck .qopts__item.is-checked .qopts__label { color: var(--qdeck-accent); }
+.qdeck .textarea { border-radius: var(--qdeck-radius); min-height: 64px; font-size: 15px; }
+.qdeck .qpart__show { display: none; }
+.qdeck .btn { border-radius: var(--qdeck-radius); font-size: 14px; height: 30px; }
+
+.qdeck__nav { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.qdeck__keys { margin-right: auto; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* One Send for the whole deck. It turns blue only when every part is answered or skipped. */
+.qdeck__bar:empty { display: none; }
+.qdeck__bar { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 0.5px solid var(--line-strong); }
+.qdeck__bar .qform__bar { flex-wrap: wrap; }
+.qdeck__bar .qform__send:not(:disabled) { background: var(--qdeck-accent); border-color: var(--qdeck-accent); color: #fff; }
+
+/* An answered card: the receipt, then the answers, each one a way back to its step. */
+.qdeck__label { margin: 4px 0 0; font-size: 14px; color: var(--ink-3); }
+.qdeck__answers { list-style: none; margin: 0; padding: 0; min-height: 0; overflow-y: auto; border-top: 0.5px solid var(--line-strong); }
+.qdeck__answers li { border-bottom: 0.5px solid var(--line); }
+.qdeck__answer { appearance: none; display: grid; gap: 2px; width: 100%; padding: 10px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.qdeck__answer:hover .qdeck__answer-value { text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 3px; }
+.qdeck__answer:focus-visible { outline: 1px solid var(--qdeck-accent); outline-offset: 2px; }
+.qdeck__answer-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-3); }
+.qdeck__answer-value { font-size: 17px; font-weight: 500; overflow-wrap: anywhere; }
+.qdeck__answer-note { font-size: 15px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+.qreceipt-line { display: grid; gap: 4px; padding: 12px 14px; border: 0.5px solid var(--line-strong); border-radius: var(--qdeck-radius, var(--r-control)); background: var(--surface); }
+.qreceipt-line p { margin: 0; overflow-wrap: anywhere; }
+.qreceipt-line__head { font-size: 15px; font-weight: 600; color: var(--ink); }
+.qreceipt-line__outcome { font-size: 15px; line-height: 1.45; color: var(--ink); }
+.qreceipt-line__note { font-size: 14px; color: var(--ink-3); }
+.qreceipt-line--not-read .qreceipt-line__head, .qreceipt-line--read .qreceipt-line__outcome { color: var(--ink-2); }
+.qreceipt-line--needs-clarification .qreceipt-line__outcome { color: var(--focus); }
+
+@media (min-width: 1200px) {
+  /* The column runs the page's whole height; the deck inside it stays in the middle of the screen. */
+  .reader-side-slot[data-mode] > .reader-side-slot__side { align-self: stretch; }
+  .qdeck { position: sticky; top: var(--qdeck-top, 0px); height: var(--qdeck-view, 100vh); display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 16px 0; }
+  .qdeck__inner { max-height: 100%; }
+  .qdeck--panel .qdeck__inner { overflow: hidden; }
+}
+
+@media (max-width: 1199px) {
+  /* A sheet docked at the bottom of the screen; the page scrolls above it. */
+  .reader-side-slot[data-mode="deck"] > .reader-side-slot__side { position: sticky; bottom: 0; z-index: 6; padding: 0; border-top: 0.5px solid var(--line-strong);
+    background: var(--canvas); box-shadow: 0 -16px 32px -24px rgba(0, 0, 0, .35);
+    /* The sheet scrolls inside itself; the part card never clips its options (#209). */
+    max-height: calc(var(--reader-view-h, 100vh) * .46); overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 56px; }
+  .reader-side-slot[data-mode="deck"] .qdeck { padding: 0 16px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__picker-row { position: sticky; top: 0; z-index: 35; padding: 10px 0 8px; margin-bottom: -8px; background: var(--canvas); }
+  .reader-side-slot[data-mode="deck"] .qdeck__bar { padding-bottom: 12px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__menu { position: fixed; left: 16px; right: 16px; bottom: var(--qdeck-menu-bottom, 50vh); }
+  .reader-side-slot[data-mode="deck"] .qdeck__inner { gap: 8px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__card-title, .reader-side-slot[data-mode="deck"] .qdeck__keys,
+  .reader-side-slot[data-mode="deck"] .qform__keys { display: none; }
+  .reader-side-slot[data-mode="deck"] .qdeck__card { max-height: none; overflow: visible; padding: 0 14px 12px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__picker { height: 32px; }
+  .reader-side-slot[data-mode="deck"] .qdeck .qpart { padding-top: 10px; }
+  .reader-side-slot[data-mode="deck"] .qdeck .qpart__heading { margin-bottom: 8px; }
+  .reader-side-slot[data-mode="deck"] .qdeck .qpart .field { margin-top: 8px; }
+  .reader-side-slot[data-mode="deck"] .qdeck .textarea { min-height: 44px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__bar { padding-top: 8px; gap: 6px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__nav { justify-content: flex-end; }
+  /* The floating assistant button sits over the sheet's bottom right corner: Send stays clear of it. */
+  .reader-side-slot[data-mode="deck"] .qdeck__bar .qform__bar { padding-right: 60px; }
+  .reader-side-slot[data-mode="deck"] .qdeck__bar .qform__send { flex: 1 1 100%; justify-content: center; }
+  .reader-side-slot[data-mode="deck"] .qdeck__back { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qdeck__card[data-state="leaving"] { display: none; }
+}

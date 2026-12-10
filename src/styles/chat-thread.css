@@ -1,0 +1,52 @@
+/*
+ * Chat type tokens (#220): one scale for the agent page, a docked chat and a group.
+ * Every chat surface reads these variables; none sets its own px for messages.
+ * All text stays at 14 px or more (docs/design-direction.md).
+ */
+:root {
+  --chat-body: var(--chat-size);    /* 16 px message text (tokens.css) */
+  --chat-lh: var(--chat-leading);
+  --chat-name: var(--fs-call);      /* 15 px author name */
+  --chat-meta: var(--fs-cap);       /* 14 px time, model, badges, notes */
+  --chat-title: 17px;               /* agent or group name in a header */
+  --chat-measure: 72ch;             /* body line length */
+  /* --chat-column (680 px) also lives in tokens.css. */
+  --chat-face: 20px;
+  --chat-gap: 18px;                 /* between two messages */
+}
+
+.tmsg, .msg.tmsg { display: flex; flex-direction: column; min-width: 0; padding: 0; margin: 0 0 var(--chat-gap); font-size: var(--chat-body); line-height: var(--chat-lh); }
+.tmsg.is-continued { margin-top: calc(var(--chat-gap) * -0.6); }
+.tmsg__meta, .msg .msg__meta.tmsg__meta { position: static; opacity: 1; pointer-events: auto; display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0 0 4px; color: var(--text-3); font-size: var(--chat-meta); line-height: 1.3; }
+.tmsg__face { display: inline-grid; flex: none; place-items: center; }
+.tmsg__who, .msg .msg__who.tmsg__who { position: static; width: auto; height: auto; clip: auto; color: var(--text); font-size: var(--chat-name); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tmsg__extra { color: var(--text-3); white-space: nowrap; }
+.tmsg__time, .tmsg time { font-variant-numeric: tabular-nums; color: var(--text-3); }
+.msg.tmsg--agent .msg__meta time { opacity: 1; }
+.tmsg__acts { display: inline-flex; gap: 2px; margin-left: auto; opacity: 0; transition: opacity .12s var(--ease); }
+.tmsg:hover .tmsg__acts, .tmsg:focus-within .tmsg__acts { opacity: 1; }
+.tmsg__body { min-width: 0; max-width: var(--chat-measure); font-size: var(--chat-body); line-height: var(--chat-lh); overflow-wrap: anywhere; }
+.tmsg__body .md, .tmsg__body .md p, .tmsg__body .md li { font-size: var(--chat-body); line-height: var(--chat-lh); }
+.tmsg--mine { align-items: flex-end; }
+.tmsg__bubble, .tmsg--mine .msg__content.tmsg__bubble { max-width: min(78%, var(--chat-measure)); padding: 9px 14px; background: var(--bubble); border-radius: var(--r-card) var(--r-card) var(--r-control) var(--r-card); font-size: var(--chat-body); line-height: 1.5; overflow-wrap: anywhere; }
+.tmsg__bubble .md, .tmsg__bubble .md p { font-size: var(--chat-body); line-height: 1.5; }
+.tmsg__foot { display: flex; align-items: center; gap: 6px; min-height: 22px; margin: 4px 2px 0; color: var(--text-3); font-size: var(--chat-meta); }
+
+/* Done / Failed / Running: an icon and a word; the colour only repeats them. */
+.tbadge { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 22px; padding: 0 7px; border-radius: var(--r-control); font-size: var(--chat-meta); font-weight: 500; line-height: 1; white-space: nowrap; }
+.tbadge--ok { background: var(--live-soft); color: var(--live-ink); }
+.tbadge--failed { background: var(--danger-soft); color: var(--danger-ink); }
+.tbadge--running { background: var(--press); color: var(--text-2); }
+.tbadge__spin { animation: tbadge-spin 1s linear infinite; }
+@keyframes tbadge-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tbadge__spin { animation: none; } .tmsg__acts { transition: none; } }
+
+.tnote { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 var(--chat-gap); color: var(--text-3); font-size: var(--chat-meta); line-height: 1.4; text-align: center; }
+.tnote__icon { display: inline-grid; place-items: center; }
+
+@media (max-width: 700px) {
+  .tmsg__acts { opacity: 1; }
+  .tmsg__bubble, .tmsg--mine .msg__content.tmsg__bubble { max-width: 88%; }
+}
+
+@media (hover: none) { .msg .tmsg__acts { opacity: 1; } }

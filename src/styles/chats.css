@@ -1,0 +1,529 @@
+/* ───────────────────────── Chats: list, conversation, graph ───────────────────────── */
+
+/*
+ * Two panes like a chat app: the list of chats on the left, the open
+ * conversation on the right. The list reads like the sidebar (same surfaces,
+ * same selected treatment as navigation), one line per chat, a second line only
+ * when it tells you something. Nothing here can widen the page: long names
+ * ellipsize, menus are clamped to the viewport, wide graphs scroll in place.
+ */
+
+.view.chats {
+  display: grid;
+  grid-template-columns: minmax(272px, 324px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.crail {
+  --rail: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--rail);
+  border-right: 1px solid var(--line);
+}
+.crail__head { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px 12px 12px; border-bottom: 1px solid var(--line); }
+.crail__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.crail__title { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.crail__more { width: 32px; height: 32px; color: var(--ink-2); }
+.crail__more[aria-expanded="true"] { background: var(--active); color: var(--ink); }
+/* One search and one Filters button, on one line. */
+.crail__find { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.crail__find .chat-search { flex: 1; }
+.chat-views .segmented__item { height: 28px; padding: 0 10px; gap: 5px; font-size: 14px; }
+.chat-search { height: 34px; padding-right: 4px; }
+.chats .chat-search input, .cgraph .chat-search input { font-size: 14px; }
+.chat-search input::-webkit-search-cancel-button { display: none; }
+.chat-search__clear { width: 24px; height: 24px; }
+.chat-tool { flex: none; min-width: 0; height: 34px; border-color: var(--line-strong); background: transparent; color: var(--ink-2); font-size: 14px; }
+.chat-tool:not(:disabled):hover { background: var(--hover); color: var(--ink); }
+.chat-tool.is-active, .chat-tool[aria-expanded="true"] { background: var(--surface); border-color: var(--ink-4); color: var(--ink); box-shadow: var(--shadow-1); }
+.chat-tool__label { overflow: hidden; text-overflow: ellipsis; }
+.chat-tool__count {
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-sm);
+  background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; line-height: 20px; text-align: center;
+}
+.chat-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.chat-chips li { min-width: 0; max-width: 100%; }
+.chat-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 28px; padding: 0 8px 0 11px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); font-size: 14px;
+}
+.chat-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-chip:hover { color: var(--ink); border-color: var(--ink-4); }
+
+.crail__body { flex: 1; min-height: 0; padding: 0 6px 18px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.crail__list { padding-top: 4px; }
+
+/* Projects. The header stays in view while its chats scroll under it. */
+.cgroup__head {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 2px; padding: 8px 0 2px;
+  background: var(--rail); font: inherit;
+}
+.cgroup__toggle {
+  display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; height: 32px; padding: 0 8px 0 6px;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3); font-size: 14px; font-weight: 600; text-align: left;
+}
+.cgroup__toggle:hover { background: var(--hover); color: var(--ink); }
+.cgroup__toggle > svg { flex: none; color: var(--ink-3); }
+.cgroup__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cgroup__count { flex: none; color: var(--ink-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* A project holding only subagents or background jobs, shown because you asked or searched. */
+.cgroup__tag { flex: none; color: var(--ink-3); font-size: 14px; font-weight: 400; }
+.cgroup__only { opacity: 0; transition: opacity .12s; }
+.cgroup__head:hover .cgroup__only, .cgroup__only:focus-visible { opacity: 1; }
+.cgroup__label { display: flex; align-items: center; gap: 6px; padding: 10px 8px 4px; color: var(--ink-3); font-size: 14px; font-weight: 600; }
+.cgroup--pinned { padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+.cgroup__more { display: block; margin: 2px 0 6px 26px; padding: 4px 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3); font-size: 14px; }
+.cgroup__more:hover { background: var(--hover); color: var(--ink); }
+
+/* One chat: one status dot, the name, a short time. The whole row opens it; the disclosure and the menu sit above. */
+.crow { --band: var(--other); position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; border-radius: var(--r-sm); }
+.crow--claude { --band: var(--claude); }
+.crow--codex { --band: var(--codex); }
+.crow:hover { background: var(--hover); }
+.crow.is-selected { background: var(--active); }
+.crow__link {
+  grid-column: 2; grid-row: 1;
+  display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; grid-template-areas: "dot title aside" ". sub sub";
+  align-items: center; column-gap: 10px; row-gap: 1px; min-width: 0; min-height: 36px; padding: 7px 8px 7px 2px;
+  color: var(--ink-2); font-size: 15px; line-height: 1.35;
+}
+.crow__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-sm); }
+.crow__link:focus-visible { outline: none; }
+.crow__link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+.crow__link:hover, .crow.is-selected .crow__link { color: var(--ink); }
+/* The one status dot: something waits for you (filled), waits in its subagents (ring), or a process holds it (green). No dot: nothing to say. */
+.crow__dot { grid-area: dot; flex: none; width: 8px; height: 8px; border-radius: var(--r-sm); }
+.crow__dot.is-needs { background: var(--badge); }
+.crow__dot.is-below { box-shadow: inset 0 0 0 1.5px var(--badge); }
+.crow__dot.is-working { background: var(--live); }
+/* A process holds it, and nothing says it works: quiet, so green always means running. */
+.crow__dot.is-open { box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.cgroup__toggle .crow__dot { margin-left: 2px; }
+/* The graph's nodes keep the provider mark, the open process and the count waiting for you. */
+.crail__count { flex: 1; min-width: 0; overflow: hidden; color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.crow__glyph { position: relative; display: inline-flex; color: var(--band); }
+.crow__glyph .provider-glyph { color: inherit; }
+.crow__live { position: absolute; right: -3px; bottom: -2px; width: 6px; height: 6px; border-radius: var(--r-sm); background: var(--live); box-shadow: 0 0 0 1.5px var(--rail, var(--surface)); }
+.crow__need {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 17px; height: 17px; padding: 0 5px;
+  border-radius: var(--r-sm); background: var(--badge); color: #fff; font-size: var(--fs-cap); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.crow__title { grid-area: title; min-width: 0; overflow: hidden; font-weight: 450; text-overflow: ellipsis; white-space: nowrap; }
+.crow.is-selected .crow__title { font-weight: 550; }
+.crow.is-context .crow__title, .crow.is-archived .crow__title { color: var(--ink-3); font-weight: 400; }
+.crow__aside { grid-area: aside; display: inline-flex; align-items: center; gap: 6px; }
+.crow__time { min-width: 30px; color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.crow__time.is-fallback { font-style: italic; }
+/* The quiet second line: where it lives (grouping off), or what tells two chats of the same name apart. */
+.crow__sub { grid-area: sub; display: flex; min-width: 0; overflow: hidden; color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+.crow__fact { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.crow__fact + .crow__fact::before { content: "·"; padding: 0 6px; }
+.crow__toggle, .crow__spacer { grid-column: 1; grid-row: 1; }
+.crow__toggle {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin-top: 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-3);
+}
+.crow__toggle:hover { background: var(--active); color: var(--ink); }
+.crow__menu {
+  position: absolute; z-index: 1; top: 6px; right: 4px; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border: 0; border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2); box-shadow: var(--shadow-1);
+  opacity: 0; transition: opacity .12s;
+}
+.crow__menu:hover { color: var(--ink); }
+.crow:hover .crow__menu, .crow:focus-within .crow__menu, .crow__menu[aria-expanded="true"] { opacity: 1; }
+.crow:hover .crow__time, .crow:focus-within .crow__time { visibility: hidden; }
+.crow__rename { grid-column: 2; grid-row: 1; padding: 3px 6px 3px 2px; }
+
+.crow-children { margin: 0 0 2px 10px; border-left: 1px solid var(--line); }
+/* Past three levels the list stops stepping in: the relation stays in each row's own line. */
+.crow-children .crow-children .crow-children { margin-left: 0; border-left: 0; }
+.cstub {
+  display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 8px 3px 22px;
+  border-radius: var(--r-sm); color: var(--ink-3); font-size: 14px;
+}
+.cstub:hover { background: var(--hover); color: var(--ink); }
+.cstub > svg { flex: none; }
+.cstub__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cstub__note { flex: none; font-style: italic; }
+
+.crail__empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 16px; color: var(--ink-3); font-size: 14px; text-align: center; }
+.crail__empty-title { color: var(--ink-2); font-size: 15px; font-weight: 600; }
+
+/* The foot speaks only when something needs you: a source down, archived chats. */
+.crail__foot { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
+.crail__sources { display: flex; flex: 1; flex-wrap: wrap; gap: 2px 10px; min-width: 0; }
+.crail__source { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.crail__source > i { width: 6px; height: 6px; border-radius: var(--r-sm); background: var(--live); }
+.crail__source.is-down { color: var(--caution-ink); }
+.crail__archived { flex: none; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.crail__archived:hover { color: var(--ink); }
+
+/* Renaming in place. */
+.rename { display: flex; flex: 1; min-width: 0; }
+.rename__input {
+  width: 100%; min-width: 0; height: 30px; padding: 3px 8px;
+  border: 1px solid var(--focus); border-radius: var(--r-sm); outline: none; background: var(--surface); color: var(--ink);
+  font-size: 15px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
+}
+.rename--head .rename__input { height: 34px; font-size: 18px; font-weight: 600; }
+
+/* The open conversation. */
+.chats__pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.chats__pane > .view { flex: 1; }
+.chats .agent-head__back { display: none; }
+/*
+ * One quiet header: the name and one status word, then at most one primary
+ * action and the menu; the provider and model on a quiet line below. The name
+ * is read whole: it wraps to two lines before anything is cut, and the actions
+ * move to their own line when the bar is too narrow.
+ */
+.chats .agent-head { box-shadow: none; }
+.chats .agent-head__bar { flex-wrap: nowrap; gap: 12px; min-height: 56px; padding: 12px 16px 0 24px; }
+/* The name takes the room the actions leave: it wraps (and the status word moves under it) rather than pushing the actions to a line of their own. */
+.agent-head__name { display: flex; flex: 1 1 0; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; max-width: 100%; }
+.chats .agent-head__name .agent-head__title {
+  flex: 0 1 auto; font-size: 18px; letter-spacing: -.01em; white-space: normal; overflow-wrap: anywhere; cursor: default;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+.chats .agent-head__actions { flex: none; flex-wrap: nowrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.agent-head__primary { font-size: 14px; }
+.agent-head__more { width: 34px; height: 34px; color: var(--ink-2); }
+.agent-head__more[aria-expanded="true"] { background: var(--active); color: var(--ink); }
+.agent-head__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 2px 24px 12px; color: var(--ink-3); font-size: 14px; }
+.agent-head__sub .provider-glyph { color: var(--band); }
+.agent-head__state { margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--line-strong); }
+.chats .agent-head__taskonly, .chats .agent-head__notes { margin-left: 24px; font-size: 14px; }
+
+/* The status word: the native chat's own, or presence. One dot, one or two words. */
+.chats .agent-head .nchat-status, .head-status { display: inline-flex; flex: none; align-items: center; gap: 6px; color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.chats .agent-head .nchat-status__dot, .head-status > i { width: 8px; height: 8px; }
+.head-status > i { flex: none; border-radius: var(--r-sm); background: var(--ink-4); }
+.head-status.is-open { color: var(--live-ink); }
+.head-status.is-open > i { background: var(--live); }
+.head-status.is-seen > i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.head-status.is-held { color: var(--caution-ink); }
+.head-status.is-held > i { background: var(--caution-ink); }
+
+.chats .agent-tabs { padding: 0 24px; }
+.chats .agent-tabs > button { font-size: 14px; }
+.chats .agent-questions { padding: 10px 24px; }
+.chats .agent-questions li, .chats .agent-questions__note { font-size: 14px; }
+/* The conversation's own small print reads at 14 px on this page too (day, author, time, read-again line, the foot's notes). */
+.chats .agent-workspace :is(.transcript__day, .msg__meta, .msg__who, .msg__meta time, .transcript__read, .transcript__reread, .readonly,
+  .nchat-start__text, .nchat-note, .nchat-wait, .nchat-settings, .composer__hint, .continue-note) { font-size: 14px; }
+
+/*
+ * Details: a panel beside the conversation, not a band above it. Every
+ * identifier, the channel, the work and the relations, in sections divided by
+ * hairlines. It scrolls on its own; Escape or the close button closes it.
+ */
+.agent-workspace { position: relative; }
+.agent-drawer {
+  position: absolute; z-index: 20; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(400px, 100%);
+  border-left: 1px solid var(--line); background: var(--surface-raised, var(--surface)); box-shadow: var(--shadow-pop); font-size: 14px;
+}
+.agent-drawer__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 12px 20px; border-bottom: 1px solid var(--line); }
+.agent-drawer__title { font-size: 16px; font-weight: 600; }
+.agent-drawer__body { flex: 1; min-height: 0; padding: 0 20px 24px; overflow-y: auto; overscroll-behavior: contain; }
+.agent-drawer .agent-details__group { padding: 16px 0; border-bottom: 1px solid var(--line); gap: 10px; }
+.agent-drawer .agent-details__group:last-child { border-bottom: 0; }
+.agent-drawer .agent-details__group h3 { color: var(--ink-3); font-size: 14px; font-weight: 600; }
+.agent-drawer :is(.agent-control__hint, .agent-signal, .native__hint, .native__lineage, .nchat-facts, .nchat-settings, .agent-details__work, .agent-details__children, .ids__list, .ids__row, .ids__command, .muted, code, .mono) { font-size: 14px; }
+.agent-drawer__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0; color: var(--ink-2); }
+.agent-drawer__line { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.agent-drawer__line > svg { flex: none; color: var(--ink-3); }
+.agent-drawer .agent-head__fact { white-space: normal; }
+.agent-details__names { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; font-size: 14px; }
+.agent-details__names > div { display: contents; }
+.agent-details__names dt { color: var(--ink-3); }
+.agent-details__names dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* With no chat open: what waits for you, or one quiet line. */
+.chats-overview__inner { width: 100%; max-width: 980px; padding: 32px 32px 56px; }
+.chats-overview__waiting { margin-bottom: 28px; }
+.chats-overview__title { margin-bottom: 10px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.chats-overview__pick { margin: 0; color: var(--ink-3); font-size: 15px; }
+.chats-overview .presence-sources { margin-top: 24px; font-size: 14px; }
+.chats-overview__list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.chats-overview__item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.chats-overview__item:hover { background: var(--hover); }
+.chats-overview__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chats-overview__count { flex: none; color: var(--ink-3); font-size: 14px; }
+.chats-overview__links { margin-top: 28px; font-size: 14px; }
+/* The graph's own help panel reuses this list of keys. */
+.chats-overview__keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 20px; }
+.chats-overview__keys > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.chats-overview__keys dt { flex: none; min-width: 64px; }
+.chats-overview__keys dd { color: var(--ink-2); font-size: 14px; }
+
+/*
+ * Menus and panels, placed on the page so a scrolling list never clips them.
+ * Dense like a desktop menu: one 28px line per action, a short tag at the end
+ * when two choices are close, longer explanations in the tooltip and for
+ * assistive technology. Touch screens get taller lines (see the end).
+ */
+.floating { position: fixed; z-index: 60; }
+.cmenu {
+  min-width: 200px; max-width: min(320px, calc(100vw - 16px)); max-height: min(72dvh, 520px); overflow-y: auto;
+  padding: 4px; border-radius: var(--r-sm); background: var(--surface-raised); box-shadow: var(--shadow-pop);
+}
+.cmenu--sub { min-width: 220px; z-index: 61; }
+.cmenu__item {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 4px 8px;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); font-size: var(--fs-cap); line-height: 1.3; text-align: left;
+}
+.cmenu__item:hover, .cmenu__item:focus-visible, .cmenu__item.is-open { background: var(--active); outline: none; }
+.cmenu__item[aria-disabled="true"] { color: var(--ink-3); cursor: default; }
+.cmenu__item[aria-disabled="true"]:hover { background: transparent; }
+.cmenu__item[aria-disabled="true"]:focus-visible { background: var(--hover); }
+.cmenu__item.is-danger { color: var(--danger-ink); }
+.cmenu__icon { display: inline-flex; flex: none; justify-content: center; width: 15px; color: var(--ink-3); }
+.cmenu__icon:empty { visibility: hidden; }
+.cmenu__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A consequence a few menus must state stays visible, and wraps. */
+.cmenu__label:has(.cmenu__detail) { white-space: normal; overflow-wrap: anywhere; }
+.cmenu__item:has(.cmenu__detail) .cmenu__icon { align-self: flex-start; margin-top: 1px; }
+.cmenu__detail { display: block; margin-top: 1px; color: var(--ink-3); font-size: var(--fs-cap); line-height: 1.35; }
+.cmenu__item[aria-disabled="true"] .cmenu__detail { color: var(--ink-4); }
+.cmenu__tag {
+  flex: none; max-width: 40%; overflow: hidden; padding: 0 5px; border-radius: var(--r-sm); background: var(--active);
+  color: var(--ink-3); font-size: var(--fs-cap); font-weight: 500; line-height: 16px; text-overflow: ellipsis; white-space: nowrap;
+}
+.cmenu__tag.is-mono { padding: 0; background: none; font: 400 var(--fs-cap)/16px var(--font-mono); }
+.cmenu__item[aria-disabled="true"] .cmenu__tag { color: var(--ink-4); }
+.cmenu__chev { flex: none; margin-right: -3px; color: var(--ink-3); }
+.cmenu__kbd { flex: none; color: var(--ink-3); font: 500 var(--fs-cap)/1 var(--font-sans); }
+.cmenu__sep { height: 1px; margin: 4px 4px; background: var(--line); }
+.cmenu__heading { padding: 6px 8px 2px; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+
+.cfilters {
+  display: flex; flex-direction: column; gap: 14px; width: min(300px, calc(100vw - 16px)); max-height: min(80dvh, 560px); overflow-y: auto;
+  padding: 14px; border-radius: var(--r-sm); background: var(--surface-raised); box-shadow: var(--shadow-pop);
+}
+.cfilters__set { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cfilters__set legend, .cfilters__field > span { margin-bottom: 6px; padding: 0; color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.cfilters__field { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.cfilters__field .select { width: 100%; min-width: 0; }
+.cfilters__check { display: flex; align-items: center; gap: 8px; font-size: var(--fs-cap); }
+.cfilters__check input { width: 15px; height: 15px; margin: 0; accent-color: var(--ink); }
+.cfilters__clear { align-self: flex-start; }
+.cfilters .segmented__item { flex: 1; gap: 4px; padding: 0 6px; }
+
+/* On this page, menus and the Filters panel read at 14 px or more, like the rest of it. */
+.chats .cmenu, .cgraph .cmenu { min-width: 220px; }
+:is(.chats, .cgraph) .cmenu__item { min-height: 34px; padding: 6px 10px; font-size: 14px; }
+:is(.chats, .cgraph) :is(.cmenu__detail, .cmenu__kbd) { font-size: 14px; }
+:is(.chats, .cgraph) .cmenu__tag, :is(.chats, .cgraph) .cmenu__tag.is-mono { font-size: 14px; line-height: 20px; }
+:is(.chats, .cgraph) .cmenu__heading { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+:is(.chats, .cgraph) .cfilters { width: min(320px, calc(100vw - 16px)); gap: 16px; }
+:is(.chats, .cgraph) :is(.cfilters__set legend, .cfilters__field > span) { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+:is(.chats, .cgraph) :is(.cfilters__check, .cfilters .select, .cfilters .segmented__item) { font-size: 14px; }
+.cfilters__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+
+/* The main agents, as rows like the list below them rather than raised cards. */
+.crail .mainagents { margin: 0; }
+.crail .mainagents__list { gap: 0; }
+.crail .mainagents__row { padding: 8px 10px 8px 14px; border-radius: var(--r-sm); background: transparent; box-shadow: none; }
+.crail .mainagents__row:hover { background: var(--hover); box-shadow: none; }
+.crail .mainagents__row.is-selected { background: var(--active); outline: 0; }
+.crail .mainagents__name { font-size: 15px; }
+
+/* ───────────── Graph ───────────── */
+
+.view.cgraph { display: flex; flex-direction: column; min-height: 0; }
+.cgraph__head { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 14px 20px 10px; border-bottom: 1px solid var(--line); }
+.cgraph__head .crail__top { max-width: 100%; }
+.cgraph__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.cgraph__search { flex: 1 1 220px; min-width: 0; max-width: 360px; }
+.cgraph__project { min-width: 0; }
+.cgraph__project .select { max-width: 240px; }
+.cgraph__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; color: var(--ink-3); font-size: var(--fs-cap); }
+.cgraph__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.cgraph__legend-note { font-style: italic; }
+.cgraph__main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 0; }
+.cgraph__body { min-width: 0; min-height: 0; padding: 0 20px 32px; overflow: auto; }
+.cgraph__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.cgraph__note { margin-top: 10px; color: var(--ink-3); font-size: var(--fs-cap); }
+.cgraph__inline { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+
+.gband { margin-top: 6px; }
+.gband__head { position: sticky; top: 0; left: 0; z-index: 3; display: flex; align-items: center; gap: 2px; padding: 8px 0 4px; background: var(--canvas); font: inherit; }
+.gband__head .cgroup__toggle { flex: 0 1 auto; }
+.gband__scroll { padding: 8px 2px 12px; overflow-x: auto; overflow-y: hidden; }
+.gband__canvas { position: relative; }
+.gband__edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+
+.gedge { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+.gedge--inside { stroke: var(--ink-3); stroke-dasharray: 1.5 4; stroke-linecap: round; stroke-width: 1.7; }
+.gedge--fork { stroke: var(--caution); stroke-dasharray: 6 4; }
+.gedge--more { stroke: var(--ink-4); stroke-dasharray: 2 3; }
+/* A copy, not shared history: dash-dot, so it never reads as a fork. */
+.gedge--continue { stroke: var(--ink-2); stroke-dasharray: 8 3 1.5 3; }
+.gedge--continue.is-near { stroke: var(--ink); }
+.gedge.is-near { stroke-width: 2.2; }
+.gedge--spawn.is-near, .gedge--inside.is-near { stroke: var(--ink); }
+.gedge.is-faded { opacity: .3; }
+.gedge__head { fill: var(--ink-3); }
+.gedge__head--fork { fill: var(--caution); }
+.gedge__head--continue { fill: var(--ink-2); }
+
+.gnode {
+  --band: var(--other);
+  position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 7px 10px 7px 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font-size: var(--fs-cap); text-align: left;
+  box-shadow: var(--shadow-1), inset 3px 0 0 var(--band);
+  transition: border-color .12s, box-shadow .12s, opacity .12s;
+}
+.gnode--claude { --band: var(--claude); }
+.gnode--codex { --band: var(--codex); }
+.gnode:hover { border-color: var(--ink-4); box-shadow: var(--shadow-2), inset 3px 0 0 var(--band); }
+.gnode.is-related { border-color: var(--ink-3); }
+.gnode.is-selected { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--shadow-2), inset 3px 0 0 var(--band); }
+.gnode.is-dim { background: var(--surface-muted); color: var(--ink-2); }
+.gnode.is-faded { opacity: .45; }
+.gnode.is-faded:hover, .gnode.is-faded:focus-visible { opacity: 1; }
+.gnode__top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gnode__title { flex: 1; min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.gnode__pin { flex: none; color: var(--ink-3); }
+.gnode__meta { display: flex; align-items: center; gap: 8px; min-width: 0; padding-left: 18px; color: var(--ink-3); font-size: var(--fs-cap); font-variant-numeric: tabular-nums; }
+.gnode__meta .is-fallback { font-style: italic; }
+.gnode--more { align-items: center; border-style: dashed; background: transparent; box-shadow: none; color: var(--ink-2); font-size: var(--fs-cap); }
+.gnode--more:hover { background: var(--hover); box-shadow: none; }
+
+.cgraph__drawer { min-width: 0; min-height: 0; padding: 16px; overflow-y: auto; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--sidebar) 50%, var(--canvas)); }
+.cgraph__drawer-head { display: flex; align-items: flex-start; gap: 4px; }
+.cgraph__drawer-title { flex: 1; min-width: 0; font: 500 18px/1.3 var(--font-serif); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.cgraph__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 12px; color: var(--ink-3); font-size: var(--fs-cap); }
+.cgraph__details .agent-id { margin-bottom: 14px; }
+.cgraph__rels { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-cap); }
+.cgraph__rels p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cgraph__rels ul { display: flex; flex-direction: column; gap: 1px; margin-top: 4px; }
+.cgraph__rel-head { color: var(--ink-3); font-size: var(--fs-cap); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.cgraph__rel-link {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 6px;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); font-size: var(--fs-cap); text-align: left; overflow-wrap: anywhere;
+}
+.cgraph__rel-link:hover { background: var(--hover); }
+.cgraph__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.cgraph__need { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: var(--fs-cap); }
+.cgraph__hint { margin-top: 14px; font-size: var(--fs-cap); }
+.cgraph__intro p { margin: 6px 0 14px; color: var(--ink-2); font-size: var(--fs-cap); }
+.cgraph__intro .chats-overview__keys { grid-template-columns: minmax(0, 1fr); }
+
+/* ───────────── Narrower ───────────── */
+
+/*
+ * These follow the width the page actually has (`main`), not the window: the
+ * docked assistant narrows the page without the window changing.
+ */
+@container main (max-width: 880px) {
+  .view.chats { grid-template-columns: minmax(250px, 290px) minmax(0, 1fr); }
+  .cgraph__main { grid-template-columns: minmax(0, 1fr) 260px; }
+}
+
+/* One pane at a time: the list, or the open chat with its way back. */
+@container main (max-width: 760px) {
+  .view.chats { grid-template-columns: minmax(0, 1fr); }
+  .chats.has-selection .crail { display: none; }
+  .chats:not(.has-selection) .chats__pane { display: none; }
+  .chats .agent-head__back { display: inline-flex; }
+  .crail { border-right: 0; }
+  .cgraph__main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .cgraph__drawer { max-height: 42dvh; border-top: 1px solid var(--line); border-left: 0; }
+}
+
+@media (max-width: 860px) {
+  .chats .agent-head__bar { padding: 8px 10px 0 8px; }
+  .agent-head__sub { padding: 0 14px 10px 18px; }
+  .chats .agent-head__taskonly, .chats .agent-head__notes { margin-left: 18px; }
+  .chats .agent-tabs { padding: 0 18px; }
+  .agent-head__more { width: 40px; height: 40px; }
+  .agent-drawer { width: 100%; border-left: 0; }
+  .crail__head { padding: 12px 12px 10px; }
+  .crow__link { min-height: 42px; }
+  .crow__toggle { width: 28px; height: 28px; margin-top: 7px; }
+  .view.chats .crow { grid-template-columns: 28px minmax(0, 1fr); }
+  .cgroup__toggle { height: 36px; }
+  .chats-overview__inner { padding: 24px 18px 48px; }
+  .cgraph__head { padding: 12px 14px 10px; }
+  .cgraph__body { padding: 0 14px 24px; }
+  .cgraph__search { flex-basis: 100%; max-width: none; }
+  .cgraph__project, .cgraph__project .select { flex: 1; max-width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .chat-views__label, .chat-tool__label, .agent-head__primary > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .agent-head__primary { width: 40px; height: 40px; padding: 0; justify-content: center; }
+}
+
+/* A finger needs taller menu lines than a pointer, whatever the window width. */
+@media (pointer: coarse) {
+  .cmenu__item, :is(.chats, .cgraph) .cmenu__item { min-height: 40px; padding: 8px 10px; font-size: 14px; }
+}
+
+/* Touch: no hover to reveal the menu, so it is always there, beside the time. */
+@media (hover: none) {
+  .crow__menu { opacity: 1; background: transparent; box-shadow: none; }
+  .crow__link { padding-right: 34px; }
+  .crow:hover .crow__time, .crow:focus-within .crow__time { visibility: visible; }
+  .cgroup__only { opacity: 1; }
+}
+
+/* Folded list (Owner, 1/11): a thin strip with the one button that opens it again. */
+.crail__fold { flex: none; margin-left: -4px; color: var(--ink-2); }
+.crail__top { justify-content: flex-start; }
+.crail__top .crail__title { flex: 1; min-width: 0; }
+@container main (min-width: 761px) {
+  .view.chats.is-folded { grid-template-columns: 48px minmax(0, 1fr); }
+  .chats.is-folded .crail__head { padding: 14px 8px; border-bottom: 0; }
+  .chats.is-folded .crail__head > :not(.crail__top),
+  .chats.is-folded .crail__top > :not(.crail__fold),
+  .chats.is-folded .crail > :not(.crail__head) { display: none; }
+  .chats.is-folded .crail__fold { margin-left: 0; }
+}
+@container main (max-width: 760px) { .crail__fold { display: none; } }
+
+/* Open in (Owner, 1/11): one split button in the header. The click answers in the same frame; the arrow lists the other places. */
+.open-in { display: inline-flex; flex: none; align-items: stretch; min-width: 0; }
+.open-in__main { border-top-right-radius: var(--r-pane); border-bottom-right-radius: var(--r-pane); font-size: 14px; }
+.open-in__more { width: 28px; padding: 0; justify-content: center; margin-left: -1px; border-top-left-radius: var(--r-pane); border-bottom-left-radius: var(--r-pane); }
+.open-in__main[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+@media (max-width: 860px) {
+  .open-in__main > .native__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* The control room: every agent, grouped by what it needs from him. */
+.ctrl { display: flex; flex-direction: column; gap: 26px; }
+.ctrl__none { color: var(--ink-3); font-size: 15px; }
+.ctrl__head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.ctrl__count { color: var(--ink-3); font-weight: 400; }
+.ctrl__hint { margin: 0 0 6px; color: var(--ink-3); font-size: 14px; }
+.ctrl__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ctrl__row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; border-bottom: 1px solid var(--line); }
+.ctrl__row:hover { background: var(--hover); }
+.ctrl__main { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; }
+.ctrl__dot { flex: none; width: 8px; height: 8px; border-radius: var(--r-sm); background: var(--ink-4); }
+.ctrl__dot--needs-you { background: var(--signal); }
+.ctrl__dot--blocked { background: var(--danger); }
+.ctrl__dot--waiting { background: var(--practice); }
+.ctrl__dot--working { position: relative; background: var(--live); }
+.ctrl__dot--working::after { content: ""; position: absolute; inset: -3px; border-radius: var(--r-sm); border: 1.5px solid var(--live); opacity: 0; animation: pulse 2.2s var(--ease) infinite; }
+.ctrl__name { flex: 0 1 auto; max-width: 42%; overflow: hidden; font-size: 15px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.ctrl__line { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--ink-3); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.ctrl__row--quiet .ctrl__name { color: var(--ink-2); font-weight: 400; }
+.ctrl__tickets { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 40%; }
+.ctrl__ticket { overflow: hidden; max-width: 240px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface-2, var(--active)); color: var(--ink-2); font-size: 14px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.ctrl__ticket strong { font-weight: 600; color: var(--ink); }
+.ctrl__ticket:hover { color: var(--ink); }
+.ctrl__more { flex: none; color: var(--ink-3); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .ctrl__dot--working::after { animation: none; } }
+@container main (max-width: 760px) {
+  .ctrl__row { flex-wrap: wrap; padding: 6px 8px; }
+  .ctrl__tickets { max-width: 100%; }
+  .ctrl__name { max-width: 60%; }
+}
