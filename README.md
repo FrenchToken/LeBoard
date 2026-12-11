@@ -167,6 +167,10 @@ npx playwright install chromium
 
 ---
 
+## AI Transparency
+
+LeBoard is built in symbiosis with AI coding agents (Claude Code, Codex, and Gemini 4 Neon). I steer the product design, architecture, invariants, and reviews; agents help implement features, write tests, and explore alternatives. All benchmarks, log counts, and workflow metrics shared in the companion essays come directly from real local runs, never fabricated.
+
 ## License & citation
 
 Licensed under the **MIT License**: see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
